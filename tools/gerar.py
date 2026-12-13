@@ -12,6 +12,20 @@ RESPONSAVEL = 'Francisco Guedes'
 ADSENSE = 'ca-pub-5194189885671918'
 HOJE = datetime.date(2026, 12, 13)
 
+# Anúncios da Google (AdSense, anúncios automáticos). O script entra em todas as páginas com conteúdo;
+# a Google só mostra anúncios depois de aprovar o site, e o pedido de consentimento (RGPD) é a
+# mensagem de privacidade configurada no próprio AdSense, em "Privacidade e mensagens".
+ADSENSE_ATIVO = True
+
+# Patrocínios vendidos por nós: aparecem nos espaços marcados "Patrocinado". Sem nenhum ativo, o espaço
+# convida a anunciar. Cada um: nome de quem paga, imagem em img/patrocinios/ (1200×300), endereço,
+# texto alternativo, onde aparece ('inicio', 'jogos', 'aprender') e até quando (inclusive).
+# A data só conta quando se volta a gerar o site: no último dia, gera-se de novo e faz-se push.
+PATROCINIOS = [
+    # {'nome': 'Loja Exemplo', 'img': 'img/patrocinios/loja.jpg', 'url': 'https://exemplo.pt',
+    #  'alt': 'Loja Exemplo: acessórios para jogar', 'onde': ['inicio', 'jogos'], 'ate': datetime.date(2027, 1, 31)},
+]
+
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 e = html.escape
 
@@ -188,14 +202,23 @@ th,td{text-align:left;padding:11px 14px;border-bottom:1px solid var(--line)}th{c
 .ceu .caixa b{display:block;margin-bottom:4px;color:var(--ink)}.ceu .caixa small{color:var(--ac);font-weight:700;font-size:12.5px;text-transform:uppercase;letter-spacing:.05em}
 footer{border-top:1px solid var(--line);padding:34px 0 50px;color:var(--mut);font-size:15px}
 footer .w{display:flex;flex-wrap:wrap;gap:16px 28px;align-items:center}footer nav{display:flex;gap:18px;flex-wrap:wrap}footer a{text-decoration:none}footer a:hover{color:var(--ink)}
+.patro{margin:0 0 40px}.patro .rot{font-size:12.5px;color:var(--mut);margin:0 0 6px;letter-spacing:.02em}
+.patro a.ban img{width:100%;height:auto;aspect-ratio:4/1;object-fit:cover;border-radius:14px;border:1px solid var(--line)}
+.patro .conv{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;padding:22px 24px;border-radius:14px;border:1px dashed rgba(255,176,46,.55);background:linear-gradient(100deg,rgba(255,176,46,.10),rgba(255,79,163,.08) 50%,rgba(123,92,255,.10))}
+.patro .conv b{font-size:19px;display:block}.patro .conv span{color:var(--mut);font-size:15px}
+.precos{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}
+.precos .caixa ul{margin:10px 0 0;padding-left:18px;color:var(--mut);font-size:15px}
+footer button.lnk{background:none;border:0;color:inherit;font:inherit;padding:0;cursor:pointer}footer button.lnk:hover{color:var(--ink)}
 .migalhas{font-size:14px;color:var(--mut);padding-top:22px}.migalhas a{text-decoration:none}
 :focus-visible{outline:3px solid var(--ac);outline-offset:3px;border-radius:6px}
 """
 
 
-def pagina(caminho, titulo, descricao, corpo, ativo='', imagem='img/partilha.png', extra_head='', raiz=None):
+def pagina(caminho, titulo, descricao, corpo, ativo='', imagem='img/partilha.png', extra_head='', raiz=None, anuncios=True):
     prof = caminho.count('/')                    # 'jogos/x/' -> 2
     r = raiz if raiz is not None else '../' * prof
+    adsense = (f'<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client={ADSENSE}" crossorigin="anonymous"></script>\n'
+               if ADSENSE_ATIVO and anuncios else '')
     url = BASE + '/' + caminho
     cores = ''.join(f'<b style="background:{j["cor"]}"></b>' for j in JOGOS)
     def nav(href, txt, chave, cls=''):
@@ -221,7 +244,7 @@ def pagina(caminho, titulo, descricao, corpo, ativo='', imagem='img/partilha.png
 <link rel="icon" type="image/png" href="{r}img/favicon.png">
 <link rel="apple-touch-icon" href="{r}img/icone-180.png">
 <style>{CSS}</style>
-{extra_head}</head>
+{adsense}{extra_head}</head>
 <body>
 <header class="top"><div class="w">
   <a class="marca" href="{r}"><i aria-hidden="true">{cores}</i>{e(NOME)}</a>
@@ -232,11 +255,28 @@ def pagina(caminho, titulo, descricao, corpo, ativo='', imagem='img/partilha.png
 </main>
 <footer><div class="w">
   <span>© {HOJE.year} {e(NOME)} · {e(RESPONSAVEL)}</span>
-  <nav aria-label="Rodapé"><a href="{r}">Jogos</a><a href="{r}aprender/">Aprender</a><a href="{r}sobre/">Sobre</a><a href="{r}contacto/">Contacto</a><a href="{r}privacidade/">Privacidade</a></nav>
+  <nav aria-label="Rodapé"><a href="{r}">Jogos</a><a href="{r}aprender/">Aprender</a><a href="{r}sobre/">Sobre</a><a href="{r}contacto/">Contacto</a><a href="{r}anunciar/">Anunciar</a><a href="{r}privacidade/">Privacidade</a><button class="lnk" id="privAds" type="button" hidden>Cookies e anúncios</button></nav>
 </div></footer>
+<script>
+// Volta a abrir a mensagem de consentimento da Google (só existe depois de o AdSense a carregar).
+{{const b=document.getElementById('privAds');window.googlefc=window.googlefc||{{}};googlefc.callbackQueue=googlefc.callbackQueue||[];
+googlefc.callbackQueue.push({{CONSENT_API_READY:()=>{{b.hidden=false}}}});b.onclick=()=>{{try{{googlefc.showRevocationMessage()}}catch(e){{}}}}}}
+</script>
 </body>
 </html>
 """
+
+
+def espaco(onde, r):
+    """Espaço patrocinado: o patrocínio ativo para esta zona, ou o convite a anunciar."""
+    ativos = [p for p in PATROCINIOS if onde in p['onde'] and p['ate'] >= HOJE]
+    if ativos:
+        p = ativos[HOJE.toordinal() % len(ativos)]
+        return (f'<aside class="patro" aria-label="Patrocinado"><p class="rot">Patrocinado · {e(p["nome"])}</p>'
+                f'<a class="ban" href="{e(p["url"])}" rel="sponsored noopener"><img src="{r}{p["img"]}" alt="{e(p["alt"])}" loading="lazy" width="1200" height="300"></a></aside>')
+    return (f'<aside class="patro" aria-label="Espaço publicitário"><div class="conv"><div><b>Este espaço pode ser teu</b>'
+            f'<span>Anuncia a tua marca, a tua loja ou o teu jogo a quem joga em português.</span></div>'
+            f'<a class="bt p" style="--c:#ffb02e" href="{r}anunciar/">Anunciar no {e(NOME)}</a></div></aside>')
 
 
 def cartao(j, r):
@@ -263,6 +303,7 @@ def inicio():
   <ul class="pilulas"><li>Telemóvel e computador</li><li>Em português</li><li>Sem descarregar nada</li><li>{len(JOGOS)} jogos</li></ul>
 </section>
 <div class="grelha">{''.join(cartao(j, '') for j in JOGOS)}</div>
+{espaco('inicio', '')}
 </div>
 <section class="b"><div class="w" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:34px;align-items:start">
   <div><h2>Aprende enquanto jogas</h2><p class="mut">No Skytravellers cada estrela do mapa existe mesmo. O jogo separa sempre o que a ciência sabe daquilo que é ficção — e juntámos os factos todos numa página.</p>
@@ -324,7 +365,7 @@ def pagina_jogo(j):
     <li>O ícone fica no ecrã e o jogo abre em ecrã inteiro, como uma app.</li></ol></div>
   <div><h2>Idade e privacidade</h2><p class="mut">{e(j['idade'])}. {e(j['notas'])}{legal}</p></div>
 </div></section>
-<section class="b"><div class="w"><h2>Outros jogos</h2><div class="grelha">{outros}</div></div></section>"""
+<section class="b"><div class="w">{espaco('jogos', r)}<h2>Outros jogos</h2><div class="grelha">{outros}</div></div></section>"""
     ld = {"@context": "https://schema.org", "@type": "VideoGame", "name": j['nome'], "url": j['url'],
           "description": j['resumo'], "genre": j['genero'], "inLanguage": "pt-PT", "gamePlatform": ["Navegador", "Android", "iOS", "Windows", "macOS"],
           "applicationCategory": "Game", "operatingSystem": "Qualquer (navegador)", "image": f"{BASE}/{j['capa']}",
@@ -346,6 +387,7 @@ def aprender():
 <section style="padding:20px 0 40px"><h2>Estrelas que se visitam no jogo</h2>
   <p class="mut texto">A distância é em anos-luz: a distância que a luz percorre num ano, perto de 9,5 biliões de quilómetros. A estrela mais perto, Proxima Centauri, fica a 4,2 anos-luz — a luz dela que vemos hoje partiu há mais de quatro anos.</p>
   <div class="ceu">{est}</div></section>
+{espaco('aprender', '../')}
 <section class="b"><h2>Nebulosas, enxames e galáxias</h2>
   <p class="mut texto">Quando um salto passa perto de um destes objetos, o jogo pára cinco segundos para mostrar uma fotografia verdadeira, tirada por telescópios como o Hubble e os do ESO. Os códigos M vêm do catálogo de Charles Messier, de 1781.</p>
   <div class="ceu">{obj}</div></section>
@@ -384,14 +426,43 @@ def contacto():
     return pagina('contacto/', f'Contacto | {NOME}', f'Como contactar quem faz os jogos de {NOME}.', corpo, 'contacto')
 
 
+def anunciar():
+    jogos = ', '.join(j['nome'] for j in JOGOS)
+    corpo = f"""<div class="w"><section class="hero" style="padding-bottom:20px">
+<h1>Anunciar no {e(NOME)}</h1>
+<p class="lead">Chega a quem joga no telemóvel e no computador, em português. A tua marca aparece ao lado dos nossos jogos ({e(jogos)}), num espaço marcado e sem confusão com o conteúdo.</p>
+</section>
+<section style="padding:10px 0 40px"><h2>Onde pode aparecer</h2><div class="precos">
+  <div class="caixa"><h3>Destaque na página inicial</h3><p>Uma faixa larga logo a seguir aos jogos, a primeira coisa que se vê depois de escolher.</p><ul><li>Imagem 1200 × 300 (JPG ou PNG)</li><li>Uma ligação para o teu site</li></ul></div>
+  <div class="caixa"><h3>Páginas dos jogos</h3><p>A mesma faixa no fim de cada página de jogo, onde se decide o que jogar a seguir.</p><ul><li>Imagem 1200 × 300</li><li>Nas três páginas ao mesmo tempo</li></ul></div>
+  <div class="caixa"><h3>Página Aprender</h3><p>Para quem gosta de ciência: a faixa fica entre as estrelas e as galáxias.</p><ul><li>Imagem 1200 × 300</li><li>Bom para escolas, livros, telescópios e museus</li></ul></div>
+  <div class="caixa"><h3>O teu jogo em destaque</h3><p>Fazes jogos para o navegador? O teu jogo pode ter um cartão e uma página aqui, como os nossos.</p><ul><li>Imagem, descrição e ligação</li><li>Combinamos a duração</li></ul></div>
+</div></section>
+<section class="b"><div class="texto">
+<h2>Como funciona</h2>
+<ol class="passos" style="--c:#ffb02e">
+<li>Escreves-nos para <a href="mailto:{EMAIL}?subject=Anunciar%20no%20{e(NOME).replace(' ', '%20')}">{EMAIL}</a> com o que queres anunciar, o espaço e as datas.</li>
+<li>Respondemos com o preço e a disponibilidade. Os espaços vendem-se à semana ou ao mês.</li>
+<li>Envias a imagem e a ligação. O anúncio entra no dia combinado, com a etiqueta «Patrocinado» e o teu nome.</li>
+</ol>
+<h2 style="margin-top:34px">O que aceitamos</h2>
+<p class="mut">Os nossos jogos são vistos por pessoas a partir dos 13 anos, por isso não aceitamos anúncios de apostas e jogos de fortuna ou azar, álcool, tabaco e vapes, conteúdo para adultos, armas, produtos de saúde com promessas de cura, esquemas de dinheiro rápido ou criptomoedas, nem propaganda política. Um anúncio diz com verdade o que oferece e leva a um site seguro. Podemos recusar um anúncio, ou retirá-lo, se não cumprir estas regras.</p>
+<p class="mut">Os espaços patrocinados não usam cookies nem seguem quem os vê. Também há anúncios automáticos da Google no site, que são geridos pela Google e não fazem parte destes espaços.</p>
+<p style="margin-top:22px"><a class="bt p" style="--c:#ffb02e" href="mailto:{EMAIL}">Pedir preços</a></p>
+<p class="mut" style="font-size:14px">Se o botão não abrir o email, escreve para {EMAIL}.</p>
+</div></section>
+<div style="height:30px"></div></div>"""
+    return pagina('anunciar/', f'Anunciar no {NOME}', f'Espaços publicitários no {NOME}: destaque na página inicial, nas páginas dos jogos e na página Aprender.', corpo, 'anunciar')
+
+
 def privacidade():
     corpo = f"""<div class="w texto"><section class="hero">
 <h1>Privacidade</h1>
-<p class="lead">Este site é uma montra: mostra os jogos e leva-te até eles. Não tem contas, não tem formulários e não usa cookies.</p>
+<p class="lead">Este site é uma montra: mostra os jogos e leva-te até eles. Não tem contas nem formulários. Os únicos cookies são os dos anúncios da Google, e só com o teu consentimento.</p>
 </section>
 <p class="mut">Versão de {HOJE.day} de dezembro de {HOJE.year}.</p>
 <h2>O que este site guarda</h2>
-<p>Nada sobre ti. As páginas são ficheiros estáticos, servidos pela Cloudflare (Cloudflare Pages). Como qualquer servidor, a Cloudflare trata o endereço IP e os dados técnicos do pedido para entregar a página e proteger o serviço contra abusos; não os usamos para mais nada.</p>
+<p>Nós não guardamos nada sobre ti. As páginas são ficheiros estáticos, servidos pela Cloudflare (Cloudflare Pages). Como qualquer servidor, a Cloudflare trata o endereço IP e os dados técnicos do pedido para entregar a página e proteger o serviço contra abusos; não os usamos para mais nada.</p>
 <h2>Os jogos</h2>
 <p>Cada jogo abre no seu próprio endereço e tem a sua política de privacidade, que é a que conta quando estás a jogar:</p>
 <ul>
@@ -400,18 +471,19 @@ def privacidade():
 <li><b>Human Kagoshico</b>: <a href="https://kagoshico.net/privacidade.html">política de privacidade</a>.</li>
 </ul>
 <h2>Publicidade</h2>
-<p>Se no futuro este site mostrar anúncios, esta página será atualizada antes disso, e o consentimento será pedido onde a lei o exige.</p>
+<p><b>Anúncios da Google.</b> O site usa o Google AdSense para mostrar anúncios, o que nos ajuda a manter os jogos grátis. A Google, como responsável pelo tratamento, pode usar cookies e identificadores do aparelho para mostrar anúncios, medir o seu desempenho e evitar fraude. Na primeira visita aparece a mensagem de consentimento da Google: podes aceitar, recusar ou escolher por finalidade. Se recusares, podem aparecer anúncios não personalizados, que usam só cookies para limitar repetições e detetar fraude. Podes mudar a escolha a qualquer momento em «Cookies e anúncios», no fundo de cada página. Saber mais: <a href="https://policies.google.com/technologies/partner-sites?hl=pt-PT">como a Google usa os dados dos sites parceiros</a>.</p>
+<p><b>Patrocínios.</b> Os espaços marcados «Patrocinado» são vendidos por nós e mostram sempre quem pagou. São imagens com uma ligação: não usam cookies nem nos dizem quem as viu.</p>
 <h2>Responsável e contacto</h2>
 <p>{e(RESPONSAVEL)} · <a href="mailto:{EMAIL}">{EMAIL}</a>. Tens o direito de apresentar reclamação à Comissão Nacional de Proteção de Dados (CNPD).</p>
 <div style="height:40px"></div></div>"""
-    return pagina('privacidade/', f'Privacidade | {NOME}', f'Como {NOME} trata os dados: sem contas, sem cookies.', corpo)
+    return pagina('privacidade/', f'Privacidade | {NOME}', f'Como {NOME} trata os dados: sem contas; cookies só dos anúncios, com consentimento.', corpo)
 
 
 def nao_encontrada():
     corpo = f"""<div class="w"><section class="hero"><h1>Esta página perdeu-se no espaço.</h1>
 <p class="lead">O endereço não existe, ou mudou de sítio.</p><a class="bt p" href="/">Ver os jogos</a></section>
 <div class="grelha">{''.join(cartao(j, '/') for j in JOGOS)}</div></div>"""
-    p = pagina('', f'Página não encontrada | {NOME}', 'Página não encontrada.', corpo, raiz='/')
+    p = pagina('', f'Página não encontrada | {NOME}', 'Página não encontrada.', corpo, raiz='/', anuncios=False)
     return p.replace(f'<link rel="canonical" href="{BASE}/">', '<meta name="robots" content="noindex">')
 
 
@@ -465,8 +537,9 @@ def main():
     escrever('sobre/index.html', sobre())
     escrever('contacto/index.html', contacto())
     escrever('privacidade/index.html', privacidade())
+    escrever('anunciar/index.html', anunciar())
     escrever('404.html', nao_encontrada())
-    urls = [''] + [f'jogos/{j["slug"]}/' for j in JOGOS] + ['aprender/', 'sobre/', 'contacto/', 'privacidade/']
+    urls = [''] + [f'jogos/{j["slug"]}/' for j in JOGOS] + ['aprender/', 'sobre/', 'contacto/', 'anunciar/', 'privacidade/']
     escrever('sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
              ''.join(f'  <url><loc>{BASE}/{u}</loc><lastmod>{HOJE.isoformat()}</lastmod></url>\n' for u in urls) + '</urlset>\n')
     escrever('robots.txt', f'User-agent: *\nAllow: /\n\nSitemap: {BASE}/sitemap.xml\n')

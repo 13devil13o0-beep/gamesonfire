@@ -71,9 +71,17 @@ th,td{text-align:left;padding:11px 14px;border-bottom:1px solid var(--line)}th{c
 .ceu .caixa b{display:block;margin-bottom:4px;color:var(--ink)}.ceu .caixa small{color:var(--ac);font-weight:700;font-size:12.5px;text-transform:uppercase;letter-spacing:.05em}
 footer{border-top:1px solid var(--line);padding:34px 0 50px;color:var(--mut);font-size:15px}
 footer .w{display:flex;flex-wrap:wrap;gap:16px 28px;align-items:center}footer nav{display:flex;gap:18px;flex-wrap:wrap}footer a{text-decoration:none}footer a:hover{color:var(--ink)}
+.patro{margin:0 0 40px}.patro .rot{font-size:12.5px;color:var(--mut);margin:0 0 6px;letter-spacing:.02em}
+.patro a.ban img{width:100%;height:auto;aspect-ratio:4/1;object-fit:cover;border-radius:14px;border:1px solid var(--line)}
+.patro .conv{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;padding:22px 24px;border-radius:14px;border:1px dashed rgba(255,176,46,.55);background:linear-gradient(100deg,rgba(255,176,46,.10),rgba(255,79,163,.08) 50%,rgba(123,92,255,.10))}
+.patro .conv b{font-size:19px;display:block}.patro .conv span{color:var(--mut);font-size:15px}
+.precos{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}
+.precos .caixa ul{margin:10px 0 0;padding-left:18px;color:var(--mut);font-size:15px}
+footer button.lnk{background:none;border:0;color:inherit;font:inherit;padding:0;cursor:pointer}footer button.lnk:hover{color:var(--ink)}
 .migalhas{font-size:14px;color:var(--mut);padding-top:22px}.migalhas a{text-decoration:none}
 :focus-visible{outline:3px solid var(--ac);outline-offset:3px;border-radius:6px}
 </style>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5194189885671918" crossorigin="anonymous"></script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoGame", "name": "Human Kagoshico", "url": "https://kagoshico.net", "description": "Um humano virtual cresce em tempo real, cuidado por jogadores de verdade: do biberão à escola, da adolescência à vida adulta, com conversas que mudam com a idade.", "genre": "Simulação de vida", "inLanguage": "pt-PT", "gamePlatform": ["Navegador", "Android", "iOS", "Windows", "macOS"], "applicationCategory": "Game", "operatingSystem": "Qualquer (navegador)", "image": "https://gamesonfire.pages.dev/img/human-kagoshico.jpg", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}</script>
 </head>
 <body>
@@ -106,7 +114,7 @@ footer .w{display:flex;flex-wrap:wrap;gap:16px 28px;align-items:center}footer na
     <li>O ícone fica no ecrã e o jogo abre em ecrã inteiro, como uma app.</li></ol></div>
   <div><h2>Idade e privacidade</h2><p class="mut">Maiores de 13 anos. Entra-se com um link enviado por email, sem palavra-passe. Está em testes: pode ser preciso um convite. Menores de 18 anos não fazem compras com dinheiro real. As regras do jogo estão nos <a href="https://kagoshico.net/termos.html">termos</a> e na <a href="https://kagoshico.net/privacidade.html">política de privacidade</a> dele.</p></div>
 </div></section>
-<section class="b"><div class="w"><h2>Outros jogos</h2><div class="grelha"><article class="cartao" style="--c:#ffb02e">
+<section class="b"><div class="w"><aside class="patro" aria-label="Espaço publicitário"><div class="conv"><div><b>Este espaço pode ser teu</b><span>Anuncia a tua marca, a tua loja ou o teu jogo a quem joga em português.</span></div><a class="bt p" style="--c:#ffb02e" href="../../anunciar/">Anunciar no Games on Fire</a></div></aside><h2>Outros jogos</h2><div class="grelha"><article class="cartao" style="--c:#ffb02e">
   <span class="etq">Novo · protótipo</span>
   <a href="../../jogos/skytravellers/" aria-label="Skytravellers: saber mais"><img class="capa" src="../../img/skytravellers-combate.jpg" alt="" loading="lazy" width="1200" height="630"></a>
   <div class="corpo">
@@ -128,7 +136,12 @@ footer .w{display:flex;flex-wrap:wrap;gap:16px 28px;align-items:center}footer na
 </main>
 <footer><div class="w">
   <span>© 2026 Games on Fire · Francisco Guedes</span>
-  <nav aria-label="Rodapé"><a href="../../">Jogos</a><a href="../../aprender/">Aprender</a><a href="../../sobre/">Sobre</a><a href="../../contacto/">Contacto</a><a href="../../privacidade/">Privacidade</a></nav>
+  <nav aria-label="Rodapé"><a href="../../">Jogos</a><a href="../../aprender/">Aprender</a><a href="../../sobre/">Sobre</a><a href="../../contacto/">Contacto</a><a href="../../anunciar/">Anunciar</a><a href="../../privacidade/">Privacidade</a><button class="lnk" id="privAds" type="button" hidden>Cookies e anúncios</button></nav>
 </div></footer>
+<script>
+// Volta a abrir a mensagem de consentimento da Google (só existe depois de o AdSense a carregar).
+{const b=document.getElementById('privAds');window.googlefc=window.googlefc||{};googlefc.callbackQueue=googlefc.callbackQueue||[];
+googlefc.callbackQueue.push({CONSENT_API_READY:()=>{b.hidden=false}});b.onclick=()=>{try{googlefc.showRevocationMessage()}catch(e){}}}
+</script>
 </body>
 </html>
