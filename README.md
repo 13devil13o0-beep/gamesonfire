@@ -15,6 +15,9 @@ As páginas geradas entram no repositório: a Cloudflare Pages publica-as como e
 
 ## Publicar (Cloudflare Pages)
 
+No ar em https://gamesonfire.net (projeto Pages `gamesonfire`, domínios gamesonfire.net e www.gamesonfire.net).
+
+
 - Ligar o repositório em Workers & Pages → Create → Pages → Connect to Git.
 - Framework: None. Build command: vazio. Output directory: `/`.
 - Cada push no `main` publica.
