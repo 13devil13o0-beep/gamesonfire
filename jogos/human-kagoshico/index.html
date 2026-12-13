@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Human Kagoshico — Cuida de um humano virtual desde o biberão até aos 21 anos. | Games on Fire</title>
+<meta name="description" content="Um humano virtual cresce em tempo real, cuidado por jogadores de verdade: do biberão à escola, da adolescência à vida adulta, com conversas que mudam com a idade.">
+<link rel="canonical" href="https://gamesonfire.pages.dev/jogos/human-kagoshico/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Games on Fire">
+<meta property="og:title" content="Human Kagoshico — Cuida de um humano virtual desde o biberão até aos 21 anos. | Games on Fire">
+<meta property="og:description" content="Um humano virtual cresce em tempo real, cuidado por jogadores de verdade: do biberão à escola, da adolescência à vida adulta, com conversas que mudam com a idade.">
+<meta property="og:url" content="https://gamesonfire.pages.dev/jogos/human-kagoshico/">
+<meta property="og:image" content="https://gamesonfire.pages.dev/img/human-kagoshico.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#07091a">
+<meta name="google-adsense-account" content="ca-pub-5194189885671918">
+<link rel="icon" type="image/png" href="../../img/favicon.png">
+<link rel="apple-touch-icon" href="../../img/icone-180.png">
+<style>
+:root{color-scheme:dark;--bg:#07091a;--bg2:#0e1330;--ink:#eef1ff;--mut:#a3abcf;--line:rgba(160,175,240,.18);--ac:#ffb02e;--r:18px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(1200px 600px at 80% -10%,#24184d 0,transparent 60%),radial-gradient(900px 500px at -10% 20%,#0f2a4a 0,transparent 55%),var(--bg);
+  color:var(--ink);font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit}img{max-width:100%;display:block}
+.w{max-width:1120px;margin:0 auto;padding:0 20px}
+header.top{position:sticky;top:0;z-index:5;backdrop-filter:blur(10px);background:rgba(7,9,26,.72);border-bottom:1px solid var(--line)}
+header.top .w{display:flex;align-items:center;gap:18px;height:62px}
+.marca{white-space:nowrap;display:flex;align-items:center;gap:10px;font-weight:800;font-size:19px;text-decoration:none;letter-spacing:-.01em}
+.marca i{display:flex;gap:4px}.marca i b{width:10px;height:10px;border-radius:50%}
+nav.m{margin-left:auto;display:flex;gap:4px}nav.m a{text-decoration:none;color:var(--mut);padding:8px 12px;border-radius:10px;font-size:15px}
+nav.m a:hover,nav.m a[aria-current]{color:var(--ink);background:rgba(255,255,255,.06)}
+@media(max-width:560px){nav.m a.sec{display:none}.marca{font-size:17px}nav.m a{padding:8px 9px}}
+h1,h2,h3{line-height:1.15;letter-spacing:-.02em;margin:0 0 .4em}
+h1{font-size:clamp(34px,6vw,58px);font-weight:850}h2{font-size:clamp(26px,3.6vw,36px);font-weight:800}h3{font-size:20px}
+p{margin:0 0 1em}.mut{color:var(--mut)}
+.hero{padding:64px 0 36px}.hero p.lead{font-size:clamp(18px,2.2vw,21px);color:var(--mut);max-width:640px}
+.pilulas{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0;padding:0;list-style:none}
+.pilulas li{border:1px solid var(--line);border-radius:999px;padding:5px 12px;font-size:14px;color:var(--mut)}
+.grelha{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:20px;margin:10px 0 50px}
+.cartao{position:relative;display:flex;flex-direction:column;background:var(--bg2);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;transition:transform .2s,border-color .2s}
+.cartao:hover{transform:translateY(-3px);border-color:var(--c)}
+.cartao .capa{aspect-ratio:1200/630;object-fit:cover;width:100%;height:auto;border-bottom:1px solid var(--line)}
+.cartao .corpo{padding:18px 18px 20px;display:flex;flex-direction:column;gap:8px;flex:1}
+.cartao .cab{display:flex;align-items:center;gap:12px}.cartao .cab img{width:46px;height:46px;border-radius:12px}
+.cartao h3{margin:0}.cartao .gen{font-size:13px;color:var(--c);font-weight:700;text-transform:uppercase;letter-spacing:.06em}
+.cartao .acoes{display:flex;gap:10px;margin-top:auto;padding-top:8px}
+.etq{position:absolute;top:12px;left:12px;background:rgba(7,9,26,.85);border:1px solid var(--c);color:var(--ink);font-size:13px;font-weight:700;padding:4px 10px;border-radius:999px}
+.bt{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 20px;border-radius:12px;font-weight:750;text-decoration:none;font-size:16px;border:1px solid transparent}
+.bt.p{background:var(--c,var(--ac));color:#140d00}.bt.p:hover{filter:brightness(1.08)}
+.bt.s{border-color:var(--line);color:var(--ink);background:rgba(255,255,255,.03)}.bt.s:hover{border-color:var(--c,var(--ac))}
+.bt.g{min-height:56px;font-size:18px;padding:0 28px}
+section.b{padding:46px 0;border-top:1px solid var(--line)}
+.tres{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.caixa{background:var(--bg2);border:1px solid var(--line);border-radius:var(--r);padding:20px}
+.caixa h3{color:var(--c,var(--ac));font-size:17px;margin-bottom:6px}.caixa p{margin:0;color:var(--mut);font-size:15.5px}
+.facto{border-left:3px solid var(--ac);padding:2px 0 2px 16px;margin:0 0 18px}.facto b{display:block}
+.jogo-hero{padding:40px 0 30px;display:grid;grid-template-columns:1.05fr 1fr;gap:34px;align-items:center}
+@media(max-width:860px){.jogo-hero{grid-template-columns:1fr}}
+.jogo-hero img.capa{border-radius:var(--r);border:1px solid var(--line);width:100%;height:auto;aspect-ratio:1200/630;object-fit:cover}
+.ficha{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;margin:18px 0 22px;font-size:15.5px}.ficha dt{color:var(--mut)}.ficha dd{margin:0;font-weight:650}
+table{width:100%;border-collapse:collapse;font-size:15.5px;background:var(--bg2);border-radius:var(--r);overflow:hidden}
+th,td{text-align:left;padding:11px 14px;border-bottom:1px solid var(--line)}th{color:var(--mut);font-weight:600;font-size:14px}
+.galeria{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+.galeria figure{margin:0}.galeria img{border-radius:14px;border:1px solid var(--line);width:100%;max-height:520px;object-fit:cover}
+.galeria figcaption{font-size:14px;color:var(--mut);margin-top:6px}
+.passos{counter-reset:p;list-style:none;padding:0;margin:0;display:grid;gap:12px}
+.passos li{counter-increment:p;position:relative;padding-left:44px}.passos li:before{content:counter(p);position:absolute;left:0;top:0;width:30px;height:30px;border-radius:50%;background:var(--c,var(--ac));color:#140d00;font-weight:800;display:grid;place-items:center;font-size:15px}
+.texto{max-width:760px}.texto p{font-size:17.5px}
+.ceu{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+.ceu .caixa b{display:block;margin-bottom:4px;color:var(--ink)}.ceu .caixa small{color:var(--ac);font-weight:700;font-size:12.5px;text-transform:uppercase;letter-spacing:.05em}
+footer{border-top:1px solid var(--line);padding:34px 0 50px;color:var(--mut);font-size:15px}
+footer .w{display:flex;flex-wrap:wrap;gap:16px 28px;align-items:center}footer nav{display:flex;gap:18px;flex-wrap:wrap}footer a{text-decoration:none}footer a:hover{color:var(--ink)}
+.migalhas{font-size:14px;color:var(--mut);padding-top:22px}.migalhas a{text-decoration:none}
+:focus-visible{outline:3px solid var(--ac);outline-offset:3px;border-radius:6px}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoGame", "name": "Human Kagoshico", "url": "https://kagoshico.net", "description": "Um humano virtual cresce em tempo real, cuidado por jogadores de verdade: do biberão à escola, da adolescência à vida adulta, com conversas que mudam com a idade.", "genre": "Simulação de vida", "inLanguage": "pt-PT", "gamePlatform": ["Navegador", "Android", "iOS", "Windows", "macOS"], "applicationCategory": "Game", "operatingSystem": "Qualquer (navegador)", "image": "https://gamesonfire.pages.dev/img/human-kagoshico.jpg", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}</script>
+</head>
+<body>
+<header class="top"><div class="w">
+  <a class="marca" href="../../"><i aria-hidden="true"><b style="background:#ffb02e"></b><b style="background:#ff4fa3"></b><b style="background:#7b5cff"></b></i>Games on Fire</a>
+  <nav class="m" aria-label="Principal"><a class="" href="../../">Jogos</a><a class="" href="../../aprender/">Aprender</a><a class="sec" href="../../sobre/">Sobre</a><a class="sec" href="../../contacto/">Contacto</a></nav>
+</div></header>
+<main>
+<div class="w" style="--c:#7b5cff">
+<div class="migalhas"><a href="../../">Jogos</a> › Human Kagoshico</div>
+<section class="jogo-hero">
+  <div>
+    <div class="gen" style="color:#7b5cff;font-weight:800;text-transform:uppercase;letter-spacing:.07em;font-size:14px">Simulação de vida · Em testes (beta)</div>
+    <h1>Human Kagoshico</h1>
+    <p class="lead mut" style="font-size:19px">Um humano virtual cresce em tempo real, cuidado por jogadores de verdade: do biberão à escola, da adolescência à vida adulta, com conversas que mudam com a idade.</p>
+    <dl class="ficha"><dt>Preço</dt><dd>Grátis, com Premium opcional</dd><dt>Idade</dt><dd>Maiores de 13 anos</dd><dt>Onde</dt><dd>Telemóvel e computador, no navegador</dd><dt>Endereço</dt><dd>kagoshico.net</dd></dl>
+    <a class="bt p g" href="https://kagoshico.net" rel="noopener">Jogar agora</a>
+  </div>
+  <img class="capa" src="../../img/human-kagoshico.jpg" alt="Human Kagoshico" width="1200" height="630">
+</section>
+</div>
+<section class="b" style="--c:#7b5cff"><div class="w"><h2>Sobre o jogo</h2><div class="texto"><p>No Human Kagoshico cuidas de uma criança virtual ao longo da vida inteira, que dura cerca de 107 dias reais. Ao início, é dar o biberão, mudar a fralda e acompanhar os marcos de saúde. Depois vêm o jardim de infância, a escola por ciclos, os exames, a mesada, o primeiro emprego e a carta de condução.</p><p>A partir de um ano a criança fala contigo, de acordo com a idade e a personalidade, e lembra-se do que lhe ensinas. Na adolescência tem estilo próprio e pode recusar o que não gosta. Aos 18 anos decide entre a universidade e o trabalho, e aos 21 recebe a Nota do Adulto: saúde, educação, autonomia, relações, felicidade e finanças.</p><p>Pode-se cuidar a dois, com um código de convite. Quem desiste ou se descuida perde a criança, e outro jogador pode acolhê-la para a vida continuar. Todos os meses há uma geração nova, com classificação por apelido.</p></div></div></section>
+<section class="b" style="--c:#7b5cff"><div class="w"><h2>O que tem de especial</h2><div class="tres"><div class="caixa"><h3>Vida inteira</h3><p>Do biberão aos 21 anos, em cerca de 107 dias reais.</p></div><div class="caixa"><h3>Conversas</h3><p>A criança fala contigo conforme a idade e lembra-se do que lhe ensinas.</p></div><div class="caixa"><h3>Escola e trabalho</h3><p>Ciclos, exames, explicações, mesada, emprego e carta.</p></div><div class="caixa"><h3>Cuidar a dois</h3><p>Convida outra pessoa para tomar conta contigo.</p></div><div class="caixa"><h3>Acolhimento</h3><p>Uma criança abandonada pode ser acolhida por outro jogador.</p></div><div class="caixa"><h3>Gerações mensais</h3><p>Classificação por apelido, emblemas e herança.</p></div></div></div></section>
+<div style="--c:#7b5cff"></div>
+
+<section class="b" style="--c:#7b5cff"><div class="w" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:34px">
+  <div><h2>Instalar no telemóvel</h2><ol class="passos">
+    <li>Abre <a href="https://kagoshico.net">kagoshico.net</a> no navegador do telemóvel.</li>
+    <li><b>Android:</b> toca em «Instalar» no jogo ou no menu do Chrome. <b>iPhone:</b> no Safari, toca em Partilhar e em «Adicionar ao ecrã principal».</li>
+    <li>O ícone fica no ecrã e o jogo abre em ecrã inteiro, como uma app.</li></ol></div>
+  <div><h2>Idade e privacidade</h2><p class="mut">Maiores de 13 anos. Entra-se com um link enviado por email, sem palavra-passe. Está em testes: pode ser preciso um convite. Menores de 18 anos não fazem compras com dinheiro real. As regras do jogo estão nos <a href="https://kagoshico.net/termos.html">termos</a> e na <a href="https://kagoshico.net/privacidade.html">política de privacidade</a> dele.</p></div>
+</div></section>
+<section class="b"><div class="w"><h2>Outros jogos</h2><div class="grelha"><article class="cartao" style="--c:#ffb02e">
+  <span class="etq">Novo · protótipo</span>
+  <a href="../../jogos/skytravellers/" aria-label="Skytravellers: saber mais"><img class="capa" src="../../img/skytravellers-combate.jpg" alt="" loading="lazy" width="1200" height="630"></a>
+  <div class="corpo">
+    <div class="cab"><img src="../../img/skytravellers-icone.png" alt="" width="46" height="46"><div><div class="gen">Aventura espacial</div><h3>Skytravellers</h3></div></div>
+    <p class="mut" style="margin:0">Viaja pelas estrelas verdadeiras e aprende o que lá existe.</p>
+    <ul class="pilulas" style="margin:4px 0 0"><li>Grátis, sem conta</li><li>Para todas as idades</li></ul>
+    <div class="acoes"><a class="bt p" href="https://skytravellers.pages.dev" rel="noopener">Jogar agora</a><a class="bt s" href="../../jogos/skytravellers/">Saber mais</a></div>
+  </div>
+</article><article class="cartao" style="--c:#ff4fa3">
+  <span class="etq">Disponível</span>
+  <a href="../../jogos/calor-invictus/" aria-label="Calor Invictus: saber mais"><img class="capa" src="../../img/calor-invictus.jpg" alt="" loading="lazy" width="1200" height="630"></a>
+  <div class="corpo">
+    <div class="cab"><img src="../../img/calor-icone.png" alt="" width="46" height="46"><div><div class="gen">Ação em mundo aberto</div><h3>Calor Invictus</h3></div></div>
+    <p class="mut" style="margin:0">Foge à polícia numa cidade inventada ou na tua cidade real.</p>
+    <ul class="pilulas" style="margin:4px 0 0"><li>Grátis, com compras opcionais</li><li>Maiores de 13 anos</li></ul>
+    <div class="acoes"><a class="bt p" href="https://invictus.stream" rel="noopener">Jogar agora</a><a class="bt s" href="../../jogos/calor-invictus/">Saber mais</a></div>
+  </div>
+</article></div></div></section>
+</main>
+<footer><div class="w">
+  <span>© 2026 Games on Fire · Francisco Guedes</span>
+  <nav aria-label="Rodapé"><a href="../../">Jogos</a><a href="../../aprender/">Aprender</a><a href="../../sobre/">Sobre</a><a href="../../contacto/">Contacto</a><a href="../../privacidade/">Privacidade</a></nav>
+</div></footer>
+</body>
+</html>

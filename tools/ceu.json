@@ -1,0 +1,218 @@
+{
+ "lug": [
+  {
+   "n": "Sol",
+   "r": "A nossa estrela, com cerca de 4600 milhões de anos. Tem oito planetas, e a Terra é o único onde se conhece vida."
+  },
+  {
+   "n": "Proxima Centauri",
+   "r": "É a estrela mais perto do Sol, a 4,2 anos-luz. Esta anã vermelha lança erupções fortes, e tem pelo menos dois planetas confirmados: Proxima b, na zona habitável, e Proxima d, mais pequeno e mais quente."
+  },
+  {
+   "n": "Rigil Kentaurus",
+   "r": "Uma estrela muito parecida com o Sol, a 4,4 anos-luz. Forma um par com Toliman, e Proxima gira à volta dos dois, muito mais longe."
+  },
+  {
+   "n": "Toliman",
+   "r": "A companheira laranja de Rigil Kentaurus: as duas estrelas dão uma volta uma à outra em cerca de 80 anos."
+  },
+  {
+   "n": "Barnard's Star",
+   "r": "Anã vermelha a 6 anos-luz, a estrela que mais depressa se move no nosso céu. Em 2024 e 2025 descobriram-se-lhe pequenos planetas rochosos, muito perto dela e muito quentes."
+  },
+  {
+   "n": "Wolf 359",
+   "r": "Uma anã vermelha pequena e fraca, a 7,9 anos-luz, que tem erupções frequentes."
+  },
+  {
+   "n": "Lalande 21185",
+   "r": "Anã vermelha a 8,3 anos-luz, só visível com binóculos, com pelo menos um planeta conhecido."
+  },
+  {
+   "n": "Sirius",
+   "r": "A estrela mais brilhante do céu noturno, a 8,6 anos-luz. Tem uma companheira anã branca, Sirius B, do tamanho da Terra mas com quase a massa do Sol."
+  },
+  {
+   "n": "Ran",
+   "r": "Também chamada Épsilon Eridani: uma estrela jovem, parecida com o Sol, a 10,5 anos-luz, rodeada de cinturas de poeira e com um planeta gigante, Aegir."
+  },
+  {
+   "n": "Procyon",
+   "r": "Estrela branco-amarelada a 11,5 anos-luz, com uma anã branca companheira, Procyon B."
+  },
+  {
+   "n": "Ross 128",
+   "r": "Anã vermelha calma, a 11 anos-luz, com um planeta temperado, Ross 128 b. É das mais sossegadas da vizinhança: quase não tem erupções."
+  },
+  {
+   "n": "Luyten's Star",
+   "r": "Anã vermelha a 12,3 anos-luz com um planeta na zona habitável. Em 2017 enviou-se para lá, da Terra, uma mensagem de rádio com música."
+  },
+  {
+   "n": "Kapteyn's Star",
+   "r": "Uma das estrelas mais velhas perto de nós, com mais de 11 mil milhões de anos. Veio do halo da Galáxia e atravessa o disco a grande velocidade."
+  },
+  {
+   "n": "Altair",
+   "r": "A 16,7 anos-luz, roda tão depressa, uma volta em menos de nove horas, que é achatada nos polos."
+  },
+  {
+   "n": "Vega",
+   "r": "A 25 anos-luz, foi a estrela polar há cerca de 14 mil anos e voltará a ser. Está rodeada por um grande disco de poeira."
+  },
+  {
+   "n": "Fomalhaut",
+   "r": "A 25 anos-luz, tem à volta um anel de poeira e gelo, como uma cintura de cometas gigante."
+  },
+  {
+   "n": "61 Cyg",
+   "r": "Foi a primeira estrela cuja distância se mediu, por Friedrich Bessel, em 1838. São duas anãs laranja a 11,4 anos-luz."
+  },
+  {
+   "n": "Pollux",
+   "r": "Gigante laranja a 34 anos-luz, com um planeta gigante, Thestias."
+  },
+  {
+   "n": "Arcturus",
+   "r": "Gigante vermelha a 37 anos-luz, uma das estrelas mais brilhantes do céu, muito mais velha do que o Sol."
+  },
+  {
+   "n": "Capella",
+   "r": "Parece uma só, mas são quatro estrelas: duas gigantes amarelas e duas anãs vermelhas, a 43 anos-luz."
+  },
+  {
+   "n": "Castor",
+   "r": "Um só ponto de luz que esconde seis estrelas, a 51 anos-luz."
+  },
+  {
+   "n": "Aldebaran",
+   "r": "O olho do Touro: gigante laranja a 65 anos-luz, cerca de 44 vezes maior do que o Sol."
+  },
+  {
+   "n": "Regulus",
+   "r": "A 79 anos-luz, roda tão depressa que quase se desfaz."
+  },
+  {
+   "n": "Algol",
+   "r": "A estrela do diabo: perde brilho a cada 2,9 dias, quando uma companheira passa à frente dela."
+  },
+  {
+   "n": "Mizar",
+   "r": "Na Ursa Maior, forma com Alcor um par famoso, e ela própria é um sistema de quatro estrelas."
+  }
+ ],
+ "mes": [
+  {
+   "id": "M42",
+   "n": "Nebulosa de Órion",
+   "c": "Órion",
+   "d": "1344 anos-luz",
+   "tx": "Uma maternidade de estrelas: gás iluminado por quatro estrelas jovens muito quentes, o Trapézio. Vê-se a olho nu na espada de Órion.",
+   "k": "neb"
+  },
+  {
+   "id": "M45",
+   "n": "Plêiades",
+   "c": "Touro",
+   "d": "444 anos-luz",
+   "tx": "As Sete Irmãs: um enxame de estrelas azuis jovens, envolto em poeira que reflete a sua luz.",
+   "k": "oc"
+  },
+  {
+   "id": "M1",
+   "n": "Nebulosa do Caranguejo",
+   "c": "Touro",
+   "d": "6500 anos-luz",
+   "tx": "Os restos de uma estrela que explodiu em 1054, vista de dia durante semanas. No centro gira um pulsar 30 vezes por segundo.",
+   "k": "sn"
+  },
+  {
+   "id": "M16",
+   "n": "Nebulosa da Águia",
+   "c": "Serpente",
+   "d": "5700 anos-luz",
+   "tx": "Aqui estão os Pilares da Criação: colunas de gás e poeira com anos-luz de altura, onde nascem estrelas.",
+   "k": "neb"
+  },
+  {
+   "id": "M57",
+   "n": "Nebulosa do Anel",
+   "c": "Lira",
+   "d": "2300 anos-luz",
+   "tx": "Uma estrela como o Sol no fim da vida: soltou as camadas exteriores num anel de gás, e o núcleo ficou como anã branca.",
+   "k": "pn"
+  },
+  {
+   "id": "M8",
+   "n": "Nebulosa da Lagoa",
+   "c": "Sagitário",
+   "d": "4100 anos-luz",
+   "tx": "Uma nuvem enorme de hidrogénio cortada por uma faixa escura de poeira, na direção do centro da Galáxia.",
+   "k": "neb"
+  },
+  {
+   "id": "M13",
+   "n": "Enxame de Hércules",
+   "c": "Hércules",
+   "d": "22 200 anos-luz",
+   "tx": "Centenas de milhares de estrelas muito antigas apertadas numa bola. Em 1974 foi para lá enviada a mensagem de Arecibo.",
+   "k": "gc"
+  },
+  {
+   "id": "M27",
+   "n": "Nebulosa do Haltere",
+   "c": "Raposa",
+   "d": "1360 anos-luz",
+   "tx": "Outra estrela a morrer devagar, com o gás expulso em dois lóbulos, como um haltere.",
+   "k": "pn"
+  },
+  {
+   "id": "M31",
+   "n": "Galáxia de Andrómeda",
+   "c": "Andrómeda",
+   "d": "2,5 milhões de anos-luz",
+   "tx": "A grande galáxia vizinha, com um bilião de estrelas. Vem na nossa direção e junta-se à Via Láctea daqui a uns 4 mil milhões de anos.",
+   "k": "gxy"
+  },
+  {
+   "id": "NGC 3372",
+   "n": "Nebulosa da Carina",
+   "c": "Quilha",
+   "d": "8500 anos-luz",
+   "tx": "Uma das maiores nebulosas da Galáxia, quatro vezes maior do que a de Órion. Esconde Eta Carinae, uma estrela gigante instável que pode explodir.",
+   "k": "neb"
+  },
+  {
+   "id": "NGC 5139",
+   "n": "Ómega Centauri",
+   "c": "Centauro",
+   "d": "17 000 anos-luz",
+   "tx": "O maior enxame globular da Via Láctea: uns dez milhões de estrelas. Pode ser o coração de uma galáxia anã engolida.",
+   "k": "gc"
+  },
+  {
+   "id": "GNM",
+   "n": "Grande Nuvem de Magalhães",
+   "c": "Dourado",
+   "d": "160 000 anos-luz",
+   "tx": "Uma galáxia anã que orbita a nossa, visível a olho nu no hemisfério sul. Os navegadores de Fernão de Magalhães descreveram-na.",
+   "k": "gxy"
+  },
+  {
+   "id": "PNM",
+   "n": "Pequena Nuvem de Magalhães",
+   "c": "Tucano",
+   "d": "200 000 anos-luz",
+   "tx": "A irmã mais pequena da Grande Nuvem, ligada a ela por uma ponte de gás.",
+   "k": "gxy"
+  },
+  {
+   "id": "M51",
+   "n": "Galáxia do Remoinho",
+   "c": "Cães de Caça",
+   "d": "23 milhões de anos-luz",
+   "tx": "Uma espiral perfeita vista de frente, a puxar por uma galáxia companheira mais pequena.",
+   "k": "gxy"
+  }
+ ]
+}

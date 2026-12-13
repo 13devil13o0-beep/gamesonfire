@@ -1,0 +1,478 @@
+# Gera o site inteiro a partir dos dados deste ficheiro.
+# O nome do site, o endereço e os jogos vivem só aqui: mudar o nome é mudar NOME e BASE e correr
+#   python3 tools/gerar.py
+# Sem dependências para o HTML; a imagem de partilha usa o cairocffi (pip install cairocffi).
+import json, os, html, datetime
+
+NOME = 'Games on Fire'                     # o nome do site; muda-se só aqui
+BASE = 'https://gamesonfire.pages.dev'     # muda quando houver domínio
+LEMA = 'Jogos grátis para jogar no telemóvel e no computador, sem instalar nada.'
+EMAIL = 'calorinvictus.stream@gmail.com'
+RESPONSAVEL = 'Francisco Guedes'
+ADSENSE = 'ca-pub-5194189885671918'
+HOJE = datetime.date(2026, 12, 13)
+
+RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+e = html.escape
+
+JOGOS = [
+    {
+        'slug': 'skytravellers', 'nome': 'Skytravellers', 'cor': '#ffb02e', 'cor2': '#5fd4ff',
+        'url': 'https://skytravellers.pages.dev', 'icone': 'img/skytravellers-icone.png',
+        'capa': 'img/skytravellers-combate.jpg',
+        'lema': 'Viaja pelas estrelas verdadeiras e aprende o que lá existe.',
+        'genero': 'Aventura espacial', 'estado': 'Novo · protótipo', 'idade': 'Para todas as idades',
+        'preco': 'Grátis, sem conta',
+        'resumo': 'Uma frota humana em fuga salta de estrela em estrela pelo céu real que rodeia o Sol. '
+                  'Cada estrela do mapa existe mesmo, no sítio certo, e cada viagem ensina alguma coisa sobre ela.',
+        'texto': [
+            'O Skytravellers junta um jogo de naves a uma viagem pelo universo verdadeiro. O mapa tem 4060 estrelas reais até 100 anos-luz do Sol, '
+            'tiradas do catálogo científico HYG, e roda-se com o dedo como um planetário. A Arca, a nave-mãe da frota, salta de estrela em estrela, '
+            'e cada salto gasta uma célula quântica e deixa um rasto que as máquinas do Coro seguem.',
+            'Ao chegar, o diário de bordo separa sempre duas coisas: o facto real, que diz o que a ciência sabe daquela estrela (Proxima Centauri tem um planeta na zona habitável, '
+            'Sirius tem uma companheira anã branca, Algol escurece a cada 2,9 dias), e a história do jogo, que é ficção e está marcada como tal. '
+            'Quando o salto passa perto de uma nebulosa ou galáxia, o jogo pára cinco segundos para mostrar uma fotografia verdadeira, tirada por telescópios.',
+            'Em cada sistema pode-se aterrar nos planetas rochosos, gelados ou oceânicos e explorá-los a pé. Nas anãs vermelhas há erupções estelares, como na realidade, '
+            'e é preciso abrigar-se atrás das rochas. As criaturas que lá vivem são inventadas, e o jogo diz isso mesmo. No espaço, os combates contra o Coro mudam de tática: '
+            'as máquinas aprendem com cada batalha.',
+        ],
+        'destaques': [
+            ('Céu verdadeiro', '4060 estrelas reais, com distâncias, cores e constelações certas.'),
+            ('Aprende a jogar', 'Factos reais sobre cerca de 25 estrelas famosas, sempre separados da ficção.'),
+            ('Fotografias reais', 'Nebulosas e galáxias fotografadas por telescópios, guardadas num Atlas do céu.'),
+            ('Aterrar a pé', 'Planetas rochosos, gelados e oceânicos, com erupções e criaturas novas.'),
+            ('Inimigos que aprendem', 'O Coro lembra-se das tuas táticas e responde na batalha seguinte.'),
+            ('Voz, som e vibração', 'Missões faladas em português, música gerada pelo jogo e vibração no telemóvel.'),
+        ],
+        'controlos': [
+            ('Andar ou voar', 'W A S D ou setas', 'polegar esquerdo'),
+            ('Apontar e disparar', 'rato', 'polegar direito'),
+            ('Míssil', 'Espaço', 'botão Míssil'),
+            ('Turbo / correr', 'Shift', 'botão Turbo / Correr'),
+            ('Rodar o mapa', 'arrastar', 'arrastar; dois dedos para aproximar'),
+        ],
+        'galeria': [('img/skytravellers-combate.jpg', 'Combate junto a um buraco negro, com a Arca em baixo'),
+                    ('img/skytravellers-mapa.jpg', 'O mapa 3D das estrelas reais à volta do Sol'),
+                    ('img/skytravellers-planeta.jpg', 'Exploração a pé na superfície de Marte')],
+        'privacidade': None,
+        'notas': 'Não pede conta nem guarda dados fora do teu aparelho: o progresso fica no próprio navegador. '
+                 'As fotografias vêm da Wikimedia Commons, com os créditos de cada uma.',
+    },
+    {
+        'slug': 'calor-invictus', 'nome': 'Calor Invictus', 'cor': '#ff4fa3', 'cor2': '#2fd6c4',
+        'url': 'https://invictus.stream', 'icone': 'img/calor-icone.png', 'capa': 'img/calor-invictus.jpg',
+        'lema': 'Foge à polícia numa cidade inventada ou na tua cidade real.',
+        'genero': 'Ação em mundo aberto', 'estado': 'Disponível', 'idade': 'Maiores de 13 anos',
+        'preco': 'Grátis, com compras opcionais',
+        'resumo': 'Ação vista de cima, em mundo aberto: assaltos, perseguições e uma polícia que se lembra de ti. '
+                  'Joga-se nas Sete Colinas, uma cidade com a alma de Lisboa, ou em qualquer cidade real do mapa.',
+        'texto': [
+            'O Calor Invictus é um jogo de ação em mundo aberto, visto de cima, para o telemóvel e o computador. O objetivo é juntar 10 000 euros '
+            'com assaltos e missões, sem acabar no Forte da Ilha. A polícia não se limita a perseguir: guarda uma descrição de ti, a cor do carro e a roupa que vestes. '
+            'Mudar de roupa, pintar o carro ou trocar de veículo faz com que só te reconheçam de perto.',
+            'As testemunhas ligam à polícia, e a chamada demora uns segundos: se fugires a tempo, só fica o local. O rádio da polícia é falado em português e diz o que '
+            'eles sabem, com o nome das ruas. Há dia e noite, chuva, quatro tipos de veículo com condução própria, rádio no carro com três estações e missões da Rita.',
+            'No ecrã inicial podes trocar a cidade inventada por uma cidade real: escreves um lugar, como "Alfama, Lisboa", e o jogo constrói as ruas e os prédios '
+            'verdadeiros a partir do OpenStreetMap, num raio de 5 km. Tudo é ficção: nada no jogo incentiva comportamentos reais deste tipo.',
+        ],
+        'destaques': [
+            ('A tua cidade', 'Ruas e prédios reais de qualquer lugar, a partir do OpenStreetMap.'),
+            ('Polícia com memória', 'Lembra-se do carro e da roupa; muda de visual para a despistar.'),
+            ('Rádio falado', 'A polícia fala em português e diz o nome das ruas por onde vais.'),
+            ('Dia, noite e chuva', 'À noite e à chuva todos veem pior, e a cidade muda.'),
+            ('Quatro veículos', 'Carro, mota, carrinha e desportivo, cada um com a sua condução.'),
+            ('Em 14 línguas', 'Português, inglês, espanhol, francês e mais dez.'),
+        ],
+        'controlos': [
+            ('Mover / conduzir', 'W A S D ou setas', 'polegar esquerdo'),
+            ('Apontar e disparar', 'rato', 'polegar direito'),
+            ('Roubar carro, vestir, pintar', 'E', 'botão rosa'),
+            ('Correr a pé', 'Shift', 'joystick até ao fundo'),
+            ('Pausa e guia rápido', 'P e H', 'botões de pausa e ?'),
+        ],
+        'galeria': [('img/calor-invictus-rua.jpg', 'Perseguição de carro pelas ruas da cidade'),
+                    ('img/calor-invictus.jpg', 'Calor Invictus')],
+        'privacidade': 'https://invictus.stream/privacidade.html',
+        'termos': 'https://invictus.stream/termos.html',
+        'notas': 'Joga-se sem conta. A conta, que é opcional, guarda o progresso; entre os 13 e os 17 anos as compras precisam de autorização de um tutor. '
+                 'Na versão grátis pode haver anúncios.',
+    },
+    {
+        'slug': 'human-kagoshico', 'nome': 'Human Kagoshico', 'cor': '#7b5cff', 'cor2': '#ffb3c7',
+        'url': 'https://kagoshico.net', 'icone': 'img/kagoshico-icone.png', 'capa': 'img/human-kagoshico.jpg',
+        'lema': 'Cuida de um humano virtual desde o biberão até aos 21 anos.',
+        'genero': 'Simulação de vida', 'estado': 'Em testes (beta)', 'idade': 'Maiores de 13 anos',
+        'preco': 'Grátis, com Premium opcional',
+        'resumo': 'Um humano virtual cresce em tempo real, cuidado por jogadores de verdade: do biberão à escola, '
+                  'da adolescência à vida adulta, com conversas que mudam com a idade.',
+        'texto': [
+            'No Human Kagoshico cuidas de uma criança virtual ao longo da vida inteira, que dura cerca de 107 dias reais. Ao início, é dar o biberão, mudar a fralda '
+            'e acompanhar os marcos de saúde. Depois vêm o jardim de infância, a escola por ciclos, os exames, a mesada, o primeiro emprego e a carta de condução.',
+            'A partir de um ano a criança fala contigo, de acordo com a idade e a personalidade, e lembra-se do que lhe ensinas. Na adolescência tem estilo próprio e pode '
+            'recusar o que não gosta. Aos 18 anos decide entre a universidade e o trabalho, e aos 21 recebe a Nota do Adulto: saúde, educação, autonomia, relações, felicidade e finanças.',
+            'Pode-se cuidar a dois, com um código de convite. Quem desiste ou se descuida perde a criança, e outro jogador pode acolhê-la para a vida continuar. '
+            'Todos os meses há uma geração nova, com classificação por apelido.',
+        ],
+        'destaques': [
+            ('Vida inteira', 'Do biberão aos 21 anos, em cerca de 107 dias reais.'),
+            ('Conversas', 'A criança fala contigo conforme a idade e lembra-se do que lhe ensinas.'),
+            ('Escola e trabalho', 'Ciclos, exames, explicações, mesada, emprego e carta.'),
+            ('Cuidar a dois', 'Convida outra pessoa para tomar conta contigo.'),
+            ('Acolhimento', 'Uma criança abandonada pode ser acolhida por outro jogador.'),
+            ('Gerações mensais', 'Classificação por apelido, emblemas e herança.'),
+        ],
+        'controlos': None,
+        'galeria': [('img/human-kagoshico.jpg', 'Human Kagoshico')],
+        'privacidade': 'https://kagoshico.net/privacidade.html',
+        'termos': 'https://kagoshico.net/termos.html',
+        'notas': 'Entra-se com um link enviado por email, sem palavra-passe. Está em testes: pode ser preciso um convite. '
+                 'Menores de 18 anos não fazem compras com dinheiro real.',
+    },
+]
+
+CEU = json.load(open(os.path.join(RAIZ, 'tools', 'ceu.json'), encoding='utf-8'))
+TIPOS = {'neb': 'Nebulosa', 'pn': 'Nebulosa planetária', 'sn': 'Resto de supernova', 'gc': 'Enxame globular',
+         'oc': 'Enxame aberto', 'gxy': 'Galáxia'}
+
+CSS = """
+:root{color-scheme:dark;--bg:#07091a;--bg2:#0e1330;--ink:#eef1ff;--mut:#a3abcf;--line:rgba(160,175,240,.18);--ac:#ffb02e;--r:18px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(1200px 600px at 80% -10%,#24184d 0,transparent 60%),radial-gradient(900px 500px at -10% 20%,#0f2a4a 0,transparent 55%),var(--bg);
+  color:var(--ink);font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit}img{max-width:100%;display:block}
+.w{max-width:1120px;margin:0 auto;padding:0 20px}
+header.top{position:sticky;top:0;z-index:5;backdrop-filter:blur(10px);background:rgba(7,9,26,.72);border-bottom:1px solid var(--line)}
+header.top .w{display:flex;align-items:center;gap:18px;height:62px}
+.marca{white-space:nowrap;display:flex;align-items:center;gap:10px;font-weight:800;font-size:19px;text-decoration:none;letter-spacing:-.01em}
+.marca i{display:flex;gap:4px}.marca i b{width:10px;height:10px;border-radius:50%}
+nav.m{margin-left:auto;display:flex;gap:4px}nav.m a{text-decoration:none;color:var(--mut);padding:8px 12px;border-radius:10px;font-size:15px}
+nav.m a:hover,nav.m a[aria-current]{color:var(--ink);background:rgba(255,255,255,.06)}
+@media(max-width:560px){nav.m a.sec{display:none}.marca{font-size:17px}nav.m a{padding:8px 9px}}
+h1,h2,h3{line-height:1.15;letter-spacing:-.02em;margin:0 0 .4em}
+h1{font-size:clamp(34px,6vw,58px);font-weight:850}h2{font-size:clamp(26px,3.6vw,36px);font-weight:800}h3{font-size:20px}
+p{margin:0 0 1em}.mut{color:var(--mut)}
+.hero{padding:64px 0 36px}.hero p.lead{font-size:clamp(18px,2.2vw,21px);color:var(--mut);max-width:640px}
+.pilulas{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0;padding:0;list-style:none}
+.pilulas li{border:1px solid var(--line);border-radius:999px;padding:5px 12px;font-size:14px;color:var(--mut)}
+.grelha{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:20px;margin:10px 0 50px}
+.cartao{position:relative;display:flex;flex-direction:column;background:var(--bg2);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;transition:transform .2s,border-color .2s}
+.cartao:hover{transform:translateY(-3px);border-color:var(--c)}
+.cartao .capa{aspect-ratio:1200/630;object-fit:cover;width:100%;height:auto;border-bottom:1px solid var(--line)}
+.cartao .corpo{padding:18px 18px 20px;display:flex;flex-direction:column;gap:8px;flex:1}
+.cartao .cab{display:flex;align-items:center;gap:12px}.cartao .cab img{width:46px;height:46px;border-radius:12px}
+.cartao h3{margin:0}.cartao .gen{font-size:13px;color:var(--c);font-weight:700;text-transform:uppercase;letter-spacing:.06em}
+.cartao .acoes{display:flex;gap:10px;margin-top:auto;padding-top:8px}
+.etq{position:absolute;top:12px;left:12px;background:rgba(7,9,26,.85);border:1px solid var(--c);color:var(--ink);font-size:13px;font-weight:700;padding:4px 10px;border-radius:999px}
+.bt{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 20px;border-radius:12px;font-weight:750;text-decoration:none;font-size:16px;border:1px solid transparent}
+.bt.p{background:var(--c,var(--ac));color:#140d00}.bt.p:hover{filter:brightness(1.08)}
+.bt.s{border-color:var(--line);color:var(--ink);background:rgba(255,255,255,.03)}.bt.s:hover{border-color:var(--c,var(--ac))}
+.bt.g{min-height:56px;font-size:18px;padding:0 28px}
+section.b{padding:46px 0;border-top:1px solid var(--line)}
+.tres{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.caixa{background:var(--bg2);border:1px solid var(--line);border-radius:var(--r);padding:20px}
+.caixa h3{color:var(--c,var(--ac));font-size:17px;margin-bottom:6px}.caixa p{margin:0;color:var(--mut);font-size:15.5px}
+.facto{border-left:3px solid var(--ac);padding:2px 0 2px 16px;margin:0 0 18px}.facto b{display:block}
+.jogo-hero{padding:40px 0 30px;display:grid;grid-template-columns:1.05fr 1fr;gap:34px;align-items:center}
+@media(max-width:860px){.jogo-hero{grid-template-columns:1fr}}
+.jogo-hero img.capa{border-radius:var(--r);border:1px solid var(--line);width:100%;height:auto;aspect-ratio:1200/630;object-fit:cover}
+.ficha{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;margin:18px 0 22px;font-size:15.5px}.ficha dt{color:var(--mut)}.ficha dd{margin:0;font-weight:650}
+table{width:100%;border-collapse:collapse;font-size:15.5px;background:var(--bg2);border-radius:var(--r);overflow:hidden}
+th,td{text-align:left;padding:11px 14px;border-bottom:1px solid var(--line)}th{color:var(--mut);font-weight:600;font-size:14px}
+.galeria{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+.galeria figure{margin:0}.galeria img{border-radius:14px;border:1px solid var(--line);width:100%;max-height:520px;object-fit:cover}
+.galeria figcaption{font-size:14px;color:var(--mut);margin-top:6px}
+.passos{counter-reset:p;list-style:none;padding:0;margin:0;display:grid;gap:12px}
+.passos li{counter-increment:p;position:relative;padding-left:44px}.passos li:before{content:counter(p);position:absolute;left:0;top:0;width:30px;height:30px;border-radius:50%;background:var(--c,var(--ac));color:#140d00;font-weight:800;display:grid;place-items:center;font-size:15px}
+.texto{max-width:760px}.texto p{font-size:17.5px}
+.ceu{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+.ceu .caixa b{display:block;margin-bottom:4px;color:var(--ink)}.ceu .caixa small{color:var(--ac);font-weight:700;font-size:12.5px;text-transform:uppercase;letter-spacing:.05em}
+footer{border-top:1px solid var(--line);padding:34px 0 50px;color:var(--mut);font-size:15px}
+footer .w{display:flex;flex-wrap:wrap;gap:16px 28px;align-items:center}footer nav{display:flex;gap:18px;flex-wrap:wrap}footer a{text-decoration:none}footer a:hover{color:var(--ink)}
+.migalhas{font-size:14px;color:var(--mut);padding-top:22px}.migalhas a{text-decoration:none}
+:focus-visible{outline:3px solid var(--ac);outline-offset:3px;border-radius:6px}
+"""
+
+
+def pagina(caminho, titulo, descricao, corpo, ativo='', imagem='img/partilha.png', extra_head='', raiz=None):
+    prof = caminho.count('/')                    # 'jogos/x/' -> 2
+    r = raiz if raiz is not None else '../' * prof
+    url = BASE + '/' + caminho
+    cores = ''.join(f'<b style="background:{j["cor"]}"></b>' for j in JOGOS)
+    def nav(href, txt, chave, cls=''):
+        cur = ' aria-current="page"' if chave == ativo else ''
+        return f'<a class="{cls}" href="{r}{href}"{cur}>{txt}</a>'
+    return f"""<!doctype html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{e(titulo)}</title>
+<meta name="description" content="{e(descricao)}">
+<link rel="canonical" href="{url}">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="{e(NOME)}">
+<meta property="og:title" content="{e(titulo)}">
+<meta property="og:description" content="{e(descricao)}">
+<meta property="og:url" content="{url}">
+<meta property="og:image" content="{BASE}/{imagem}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#07091a">
+<meta name="google-adsense-account" content="{ADSENSE}">
+<link rel="icon" type="image/png" href="{r}img/favicon.png">
+<link rel="apple-touch-icon" href="{r}img/icone-180.png">
+<style>{CSS}</style>
+{extra_head}</head>
+<body>
+<header class="top"><div class="w">
+  <a class="marca" href="{r}"><i aria-hidden="true">{cores}</i>{e(NOME)}</a>
+  <nav class="m" aria-label="Principal">{nav('', 'Jogos', 'inicio')}{nav('aprender/', 'Aprender', 'aprender')}{nav('sobre/', 'Sobre', 'sobre', 'sec')}{nav('contacto/', 'Contacto', 'contacto', 'sec')}</nav>
+</div></header>
+<main>
+{corpo}
+</main>
+<footer><div class="w">
+  <span>© {HOJE.year} {e(NOME)} · {e(RESPONSAVEL)}</span>
+  <nav aria-label="Rodapé"><a href="{r}">Jogos</a><a href="{r}aprender/">Aprender</a><a href="{r}sobre/">Sobre</a><a href="{r}contacto/">Contacto</a><a href="{r}privacidade/">Privacidade</a></nav>
+</div></footer>
+</body>
+</html>
+"""
+
+
+def cartao(j, r):
+    return f"""<article class="cartao" style="--c:{j['cor']}">
+  <span class="etq">{e(j['estado'])}</span>
+  <a href="{r}jogos/{j['slug']}/" aria-label="{e(j['nome'])}: saber mais"><img class="capa" src="{r}{j['capa']}" alt="" loading="lazy" width="1200" height="630"></a>
+  <div class="corpo">
+    <div class="cab"><img src="{r}{j['icone']}" alt="" width="46" height="46"><div><div class="gen">{e(j['genero'])}</div><h3>{e(j['nome'])}</h3></div></div>
+    <p class="mut" style="margin:0">{e(j['lema'])}</p>
+    <ul class="pilulas" style="margin:4px 0 0"><li>{e(j['preco'])}</li><li>{e(j['idade'])}</li></ul>
+    <div class="acoes"><a class="bt p" href="{j['url']}" rel="noopener">Jogar agora</a><a class="bt s" href="{r}jogos/{j['slug']}/">Saber mais</a></div>
+  </div>
+</article>"""
+
+
+def inicio():
+    factos = [f for f in CEU['lug'] if f['n'] in ('Proxima Centauri', 'Algol', '61 Cyg')]
+    nomes = {'61 Cyg': '61 Cygni', "Barnard's Star": 'Estrela de Barnard', "Luyten's Star": 'Estrela de Luyten', "Kapteyn's Star": 'Estrela de Kapteyn'}
+    fx = ''.join(f'<div class="facto"><b>{e(nomes.get(f["n"], f["n"]))}</b><span class="mut">{e(f["r"])}</span></div>' for f in factos)
+    corpo = f"""<div class="w">
+<section class="hero">
+  <h1>Escolhe um jogo e começa já.</h1>
+  <p class="lead">{e(LEMA)} Todos abrem no navegador, e todos se podem instalar no telemóvel como uma app.</p>
+  <ul class="pilulas"><li>Telemóvel e computador</li><li>Em português</li><li>Sem descarregar nada</li><li>{len(JOGOS)} jogos</li></ul>
+</section>
+<div class="grelha">{''.join(cartao(j, '') for j in JOGOS)}</div>
+</div>
+<section class="b"><div class="w" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:34px;align-items:start">
+  <div><h2>Aprende enquanto jogas</h2><p class="mut">No Skytravellers cada estrela do mapa existe mesmo. O jogo separa sempre o que a ciência sabe daquilo que é ficção — e juntámos os factos todos numa página.</p>
+  <a class="bt s" href="aprender/" style="--c:#ffb02e">Ver os factos do céu</a></div>
+  <div>{fx}</div>
+</div></section>
+<section class="b"><div class="w">
+  <h2>Como uma app, sem loja</h2>
+  <p class="mut texto">Os nossos jogos são aplicações web: abrem logo no navegador e, se quiseres, ficam com ícone no ecrã do telemóvel e abrem em ecrã inteiro.</p>
+  <div class="tres" style="margin-top:18px">
+    <div class="caixa"><h3>Android e computador</h3><p>No Chrome, Edge ou Samsung Internet, abre o jogo e toca em «Instalar» (no ecrã inicial do jogo ou no menu do navegador).</p></div>
+    <div class="caixa"><h3>iPhone e iPad</h3><p>No Safari, abre o jogo, toca em Partilhar e depois em «Adicionar ao ecrã principal».</p></div>
+    <div class="caixa"><h3>Sem conta, se quiseres</h3><p>O Skytravellers e o Calor Invictus jogam-se sem criar conta. O progresso fica no teu aparelho.</p></div>
+  </div>
+</div></section>"""
+    ld = {"@context": "https://schema.org", "@type": "ItemList", "name": NOME,
+          "itemListElement": [{"@type": "ListItem", "position": i + 1, "url": f"{BASE}/jogos/{j['slug']}/", "name": j['nome']} for i, j in enumerate(JOGOS)]}
+    return pagina('', f'{NOME} — jogos grátis no telemóvel e no computador',
+                  f'{LEMA} Skytravellers, Calor Invictus e Human Kagoshico: escolhe e joga.', corpo, 'inicio',
+                  extra_head=f'<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>\n')
+
+
+def pagina_jogo(j):
+    r = '../../'
+    texto = ''.join(f'<p>{e(t)}</p>' for t in j['texto'])
+    dest = ''.join(f'<div class="caixa"><h3>{e(a)}</h3><p>{e(b)}</p></div>' for a, b in j['destaques'])
+    ctrl = ''
+    if j['controlos']:
+        linhas = ''.join(f'<tr><td>{e(a)}</td><td>{e(b)}</td><td>{e(c)}</td></tr>' for a, b, c in j['controlos'])
+        ctrl = f"""<section class="b"><div class="w"><h2>Como se joga</h2>
+<div style="overflow-x:auto"><table><thead><tr><th></th><th>Computador</th><th>Telemóvel</th></tr></thead><tbody>{linhas}</tbody></table></div></div></section>"""
+    gal = ''.join(f'<figure><img src="{r}{s}" alt="{e(a)}" loading="lazy"><figcaption>{e(a)}</figcaption></figure>' for s, a in j['galeria'] if s != j['capa'])
+    gal = f'<section class="b"><div class="w"><h2>Imagens</h2><div class="galeria">{gal}</div></div></section>' if gal else ''
+    legal = ''
+    if j.get('privacidade'):
+        legal = f' As regras do jogo estão nos <a href="{j["termos"]}">termos</a> e na <a href="{j["privacidade"]}">política de privacidade</a> dele.'
+    outros = ''.join(cartao(o, r) for o in JOGOS if o is not j)
+    corpo = f"""<div class="w" style="--c:{j['cor']}">
+<div class="migalhas"><a href="{r}">Jogos</a> › {e(j['nome'])}</div>
+<section class="jogo-hero">
+  <div>
+    <div class="gen" style="color:{j['cor']};font-weight:800;text-transform:uppercase;letter-spacing:.07em;font-size:14px">{e(j['genero'])} · {e(j['estado'])}</div>
+    <h1>{e(j['nome'])}</h1>
+    <p class="lead mut" style="font-size:19px">{e(j['resumo'])}</p>
+    <dl class="ficha"><dt>Preço</dt><dd>{e(j['preco'])}</dd><dt>Idade</dt><dd>{e(j['idade'])}</dd><dt>Onde</dt><dd>Telemóvel e computador, no navegador</dd><dt>Endereço</dt><dd>{e(j['url'].replace('https://', ''))}</dd></dl>
+    <a class="bt p g" href="{j['url']}" rel="noopener">Jogar agora</a>
+  </div>
+  <img class="capa" src="{r}{j['capa']}" alt="{e(j['nome'])}" width="1200" height="630">
+</section>
+</div>
+<section class="b" style="--c:{j['cor']}"><div class="w"><h2>Sobre o jogo</h2><div class="texto">{texto}</div></div></section>
+<section class="b" style="--c:{j['cor']}"><div class="w"><h2>O que tem de especial</h2><div class="tres">{dest}</div></div></section>
+<div style="--c:{j['cor']}">{ctrl}</div>
+{gal}
+<section class="b" style="--c:{j['cor']}"><div class="w" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:34px">
+  <div><h2>Instalar no telemóvel</h2><ol class="passos">
+    <li>Abre <a href="{j['url']}">{e(j['url'].replace('https://', ''))}</a> no navegador do telemóvel.</li>
+    <li><b>Android:</b> toca em «Instalar» no jogo ou no menu do Chrome. <b>iPhone:</b> no Safari, toca em Partilhar e em «Adicionar ao ecrã principal».</li>
+    <li>O ícone fica no ecrã e o jogo abre em ecrã inteiro, como uma app.</li></ol></div>
+  <div><h2>Idade e privacidade</h2><p class="mut">{e(j['idade'])}. {e(j['notas'])}{legal}</p></div>
+</div></section>
+<section class="b"><div class="w"><h2>Outros jogos</h2><div class="grelha">{outros}</div></div></section>"""
+    ld = {"@context": "https://schema.org", "@type": "VideoGame", "name": j['nome'], "url": j['url'],
+          "description": j['resumo'], "genre": j['genero'], "inLanguage": "pt-PT", "gamePlatform": ["Navegador", "Android", "iOS", "Windows", "macOS"],
+          "applicationCategory": "Game", "operatingSystem": "Qualquer (navegador)", "image": f"{BASE}/{j['capa']}",
+          "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}
+    return pagina(f'jogos/{j["slug"]}/', f'{j["nome"]} — {j["lema"]} | {NOME}', j['resumo'], corpo, imagem=j['capa'],
+                  extra_head=f'<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>\n')
+
+
+def aprender():
+    nomes = {'61 Cyg': '61 Cygni', "Barnard's Star": 'Estrela de Barnard', "Luyten's Star": 'Estrela de Luyten',
+             "Kapteyn's Star": 'Estrela de Kapteyn', 'Ran': 'Ran (Épsilon Eridani)'}
+    est = ''.join(f'<div class="caixa"><b>{e(nomes.get(f["n"], f["n"]))}</b><p>{e(f["r"])}</p></div>' for f in CEU['lug'])
+    obj = ''.join(f'<div class="caixa"><small>{e(TIPOS.get(m["k"], ""))} · {e(m["id"])}</small><b>{e(m["n"])}</b><p>{e(m["tx"])} Fica a {e(m["d"])} da Terra, na constelação {e(m["c"])}.</p></div>' for m in CEU['mes'])
+    corpo = f"""<div class="w">
+<section class="hero" style="padding-bottom:10px">
+  <h1>Aprender o céu a jogar</h1>
+  <p class="lead">Tudo o que o Skytravellers ensina numa só página: as estrelas vizinhas do Sol e as nebulosas e galáxias que aparecem nas viagens. São factos reais, resumidos por nós; a ficção do jogo fica de fora.</p>
+</section>
+<section style="padding:20px 0 40px"><h2>Estrelas que se visitam no jogo</h2>
+  <p class="mut texto">A distância é em anos-luz: a distância que a luz percorre num ano, perto de 9,5 biliões de quilómetros. A estrela mais perto, Proxima Centauri, fica a 4,2 anos-luz — a luz dela que vemos hoje partiu há mais de quatro anos.</p>
+  <div class="ceu">{est}</div></section>
+<section class="b"><h2>Nebulosas, enxames e galáxias</h2>
+  <p class="mut texto">Quando um salto passa perto de um destes objetos, o jogo pára cinco segundos para mostrar uma fotografia verdadeira, tirada por telescópios como o Hubble e os do ESO. Os códigos M vêm do catálogo de Charles Messier, de 1781.</p>
+  <div class="ceu">{obj}</div></section>
+<section class="b"><h2>De onde vêm os dados</h2>
+  <p class="mut texto">As posições, cores e distâncias das 4060 estrelas vêm do catálogo HYG (astronexus, licença CC BY-SA 4.0), que junta os dados do satélite Hipparcos, do catálogo Yale e do Gliese. As fotografias vêm da Wikimedia Commons, com o crédito de cada observatório no próprio jogo.</p>
+  <a class="bt p" style="--c:#ffb02e" href="https://skytravellers.pages.dev">Viajar no Skytravellers</a></section>
+</div>"""
+    return pagina('aprender/', f'Aprender o céu a jogar: estrelas, nebulosas e galáxias | {NOME}',
+                  'Factos reais sobre as estrelas vizinhas do Sol, nebulosas e galáxias, tal como aparecem no jogo Skytravellers.', corpo, 'aprender')
+
+
+def sobre():
+    corpo = f"""<div class="w texto"><section class="hero">
+<h1>Sobre</h1>
+<p class="lead">{e(NOME)} junta os jogos que fazemos em Portugal: jogos para o telemóvel e o computador, que abrem no navegador e se instalam como uma app.</p>
+</section>
+<p>Cada jogo tem um mundo e um público diferentes. O <a href="../jogos/skytravellers/">Skytravellers</a> é uma aventura espacial que ensina o céu verdadeiro. O <a href="../jogos/calor-invictus/">Calor Invictus</a> é ação em mundo aberto, na cidade que escolheres. O <a href="../jogos/human-kagoshico/">Human Kagoshico</a> é uma simulação de vida, em que se cuida de um humano virtual até aos 21 anos.</p>
+<p>O que os une é a forma de os fazer: tudo em português de Portugal, sem obrigar a descarregar nada, com voz e som pensados para o telemóvel, e com a privacidade levada a sério. Nenhum dos jogos pede mais dados do que precisa, e os que se jogam sem conta guardam o progresso só no teu aparelho.</p>
+<p>Gostamos de jogos que deixam alguma coisa quando se fecham. No Skytravellers isso é literal: cada estrela visitada traz um facto real, sempre separado da ficção. Os factos estão também na página <a href="../aprender/">Aprender</a>.</p>
+<h2 style="margin-top:34px">Quem somos</h2>
+<p>Os jogos são criados e mantidos por {e(RESPONSAVEL)}, em Portugal. Sugestões, erros encontrados e ideias para jogos novos são bem-vindos: escreve-nos pela página de <a href="../contacto/">contacto</a>.</p>
+<div style="height:40px"></div></div>"""
+    return pagina('sobre/', f'Sobre | {NOME}', f'Quem faz os jogos de {NOME} e porquê.', corpo, 'sobre')
+
+
+def contacto():
+    corpo = f"""<div class="w texto"><section class="hero">
+<h1>Contacto</h1>
+<p class="lead">Encontraste um erro, tens uma ideia ou uma pergunta sobre um dos jogos? Escreve-nos.</p>
+</section>
+<p><a class="bt p" href="mailto:{EMAIL}">{EMAIL}</a></p>
+<p class="mut">Respondemos normalmente em poucos dias. Para ajudar a resolver um erro, diz-nos o jogo, o aparelho (por exemplo, «Android, Chrome» ou «iPhone, Safari») e o que estavas a fazer quando aconteceu.</p>
+<h2 style="margin-top:34px">Dados e privacidade</h2>
+<p class="mut">Para pedir uma cópia ou a eliminação dos teus dados num jogo com conta, usa o mesmo endereço e diz qual é o jogo. As regras de cada jogo estão na política de privacidade dele; as deste site estão em <a href="../privacidade/">Privacidade</a>.</p>
+<div style="height:40px"></div></div>"""
+    return pagina('contacto/', f'Contacto | {NOME}', f'Como contactar quem faz os jogos de {NOME}.', corpo, 'contacto')
+
+
+def privacidade():
+    corpo = f"""<div class="w texto"><section class="hero">
+<h1>Privacidade</h1>
+<p class="lead">Este site é uma montra: mostra os jogos e leva-te até eles. Não tem contas, não tem formulários e não usa cookies.</p>
+</section>
+<p class="mut">Versão de {HOJE.day} de dezembro de {HOJE.year}.</p>
+<h2>O que este site guarda</h2>
+<p>Nada sobre ti. As páginas são ficheiros estáticos, servidos pela Cloudflare (Cloudflare Pages). Como qualquer servidor, a Cloudflare trata o endereço IP e os dados técnicos do pedido para entregar a página e proteger o serviço contra abusos; não os usamos para mais nada.</p>
+<h2>Os jogos</h2>
+<p>Cada jogo abre no seu próprio endereço e tem a sua política de privacidade, que é a que conta quando estás a jogar:</p>
+<ul>
+<li><b>Skytravellers</b>: sem conta; o progresso fica no teu navegador. As fotografias do céu carregam da Wikimedia Commons.</li>
+<li><b>Calor Invictus</b>: <a href="https://invictus.stream/privacidade.html">política de privacidade</a>.</li>
+<li><b>Human Kagoshico</b>: <a href="https://kagoshico.net/privacidade.html">política de privacidade</a>.</li>
+</ul>
+<h2>Publicidade</h2>
+<p>Se no futuro este site mostrar anúncios, esta página será atualizada antes disso, e o consentimento será pedido onde a lei o exige.</p>
+<h2>Responsável e contacto</h2>
+<p>{e(RESPONSAVEL)} · <a href="mailto:{EMAIL}">{EMAIL}</a>. Tens o direito de apresentar reclamação à Comissão Nacional de Proteção de Dados (CNPD).</p>
+<div style="height:40px"></div></div>"""
+    return pagina('privacidade/', f'Privacidade | {NOME}', f'Como {NOME} trata os dados: sem contas, sem cookies.', corpo)
+
+
+def nao_encontrada():
+    corpo = f"""<div class="w"><section class="hero"><h1>Esta página perdeu-se no espaço.</h1>
+<p class="lead">O endereço não existe, ou mudou de sítio.</p><a class="bt p" href="/">Ver os jogos</a></section>
+<div class="grelha">{''.join(cartao(j, '/') for j in JOGOS)}</div></div>"""
+    p = pagina('', f'Página não encontrada | {NOME}', 'Página não encontrada.', corpo, raiz='/')
+    return p.replace(f'<link rel="canonical" href="{BASE}/">', '<meta name="robots" content="noindex">')
+
+
+def escrever(caminho, txt):
+    f = os.path.join(RAIZ, caminho)
+    os.makedirs(os.path.dirname(f), exist_ok=True)
+    open(f, 'w', encoding='utf-8').write(txt)
+
+
+def imagens():
+    try:
+        import cairocffi as cairo
+    except ImportError:
+        print('Sem cairocffi: a imagem de partilha e os ícones ficam como estavam.')
+        return
+    import math
+
+    def fundo(c, w, h):
+        g = cairo.LinearGradient(0, 0, w, h); g.add_color_stop_rgb(0, .09, .06, .22); g.add_color_stop_rgb(1, .03, .04, .1)
+        c.set_source(g); c.paint()
+
+    def rgb(hx): return tuple(int(hx[i:i + 2], 16) / 255 for i in (1, 3, 5))
+
+    def icone(n, fn):
+        s = cairo.ImageSurface(cairo.FORMAT_ARGB32, n, n); c = cairo.Context(s); fundo(c, n, n)
+        r = n * .13
+        for k, j in enumerate(JOGOS):
+            c.set_source_rgb(*rgb(j['cor'])); c.arc(n * (.28 + k * .22), n * .5, r, 0, 2 * math.pi); c.fill()
+        s.write_to_png(os.path.join(RAIZ, fn))
+    icone(64, 'img/favicon.png'); icone(180, 'img/icone-180.png')
+
+    W, H = 1200, 630
+    s = cairo.ImageSurface(cairo.FORMAT_ARGB32, W, H); c = cairo.Context(s); fundo(c, W, H)
+    for k, j in enumerate(JOGOS):
+        c.set_source_rgb(*rgb(j['cor'])); c.arc(110 + k * 70, 150, 26, 0, 2 * math.pi); c.fill()
+    c.select_font_face('DejaVu Sans', cairo.FONT_SLANT_NORMAL, cairo.FONT_WEIGHT_BOLD)
+    c.set_source_rgb(.94, .95, 1); c.set_font_size(96); c.move_to(80, 330); c.show_text(NOME)
+    c.set_font_size(38); c.set_source_rgb(.68, .71, .86)
+    c.move_to(80, 410); c.show_text('Jogos grátis no telemóvel e no computador')
+    c.move_to(80, 465); c.show_text(' · '.join(j['nome'] for j in JOGOS))
+    c.set_font_size(30); c.set_source_rgb(1, .69, .18); c.move_to(80, 560); c.show_text(BASE.replace('https://', ''))
+    s.write_to_png(os.path.join(RAIZ, 'img/partilha.png'))
+
+
+def main():
+    imagens()
+    escrever('index.html', inicio())
+    for j in JOGOS:
+        escrever(f'jogos/{j["slug"]}/index.html', pagina_jogo(j))
+    escrever('aprender/index.html', aprender())
+    escrever('sobre/index.html', sobre())
+    escrever('contacto/index.html', contacto())
+    escrever('privacidade/index.html', privacidade())
+    escrever('404.html', nao_encontrada())
+    urls = [''] + [f'jogos/{j["slug"]}/' for j in JOGOS] + ['aprender/', 'sobre/', 'contacto/', 'privacidade/']
+    escrever('sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
+             ''.join(f'  <url><loc>{BASE}/{u}</loc><lastmod>{HOJE.isoformat()}</lastmod></url>\n' for u in urls) + '</urlset>\n')
+    escrever('robots.txt', f'User-agent: *\nAllow: /\n\nSitemap: {BASE}/sitemap.xml\n')
+    escrever('ads.txt', f'google.com, {ADSENSE.replace("ca-", "")}, DIRECT, f08c47fec0942fa0\n')
+    print('Site gerado:', len(urls), 'páginas')
+
+
+if __name__ == '__main__':
+    main()
