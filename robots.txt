@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://gamesonfire.pages.dev/sitemap.xml
+Sitemap: https://gamesonfire.net/sitemap.xml

@@ -5,7 +5,7 @@
 import json, os, html, datetime
 
 NOME = 'Games on Fire'                     # o nome do site; muda-se só aqui
-BASE = 'https://gamesonfire.pages.dev'     # muda quando houver domínio
+BASE = 'https://gamesonfire.net'
 LEMA = 'Jogos grátis para jogar no telemóvel e no computador, sem instalar nada.'
 EMAIL = 'calorinvictus.stream@gmail.com'
 RESPONSAVEL = 'Francisco Guedes'
