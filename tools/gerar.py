@@ -35,7 +35,7 @@ JOGOS = [
         'url': 'https://skytravellers.pages.dev', 'icone': 'img/skytravellers-icone.png',
         'capa': 'img/skytravellers-combate.jpg',
         'lema': 'Viaja pelas estrelas verdadeiras e aprende o que lá existe.',
-        'genero': 'Aventura espacial', 'estado': 'Novo · protótipo', 'idade': 'Para todas as idades',
+        'genero': 'Aventura espacial', 'estado': 'Novo', 'idade': 'Para todas as idades',
         'preco': 'Grátis, sem conta',
         'resumo': 'Uma frota humana em fuga salta de estrela em estrela pelo céu real que rodeia o Sol. '
                   'Cada estrela do mapa existe mesmo, no sítio certo, e cada viagem ensina alguma coisa sobre ela.',
@@ -115,7 +115,7 @@ JOGOS = [
         'slug': 'human-kagoshico', 'nome': 'Human Kagoshico', 'cor': '#7b5cff', 'cor2': '#ffb3c7',
         'url': 'https://kagoshico.net', 'icone': 'img/kagoshico-icone.png', 'capa': 'img/human-kagoshico.jpg',
         'lema': 'Cuida de um humano virtual desde o biberão até aos 21 anos.',
-        'genero': 'Simulação de vida', 'estado': 'Em testes (beta)', 'idade': 'Maiores de 13 anos',
+        'genero': 'Simulação de vida', 'estado': 'Disponível', 'idade': 'Maiores de 13 anos',
         'preco': 'Grátis, com Premium opcional',
         'resumo': 'Um humano virtual cresce em tempo real, cuidado por jogadores de verdade: do biberão à escola, '
                   'da adolescência à vida adulta, com conversas que mudam com a idade.',
@@ -139,7 +139,7 @@ JOGOS = [
         'galeria': [('img/human-kagoshico.jpg', 'Human Kagoshico')],
         'privacidade': 'https://kagoshico.net/privacidade.html',
         'termos': 'https://kagoshico.net/termos.html',
-        'notas': 'Entra-se com um link enviado por email, sem palavra-passe. Está em testes: pode ser preciso um convite. '
+        'notas': 'Entra-se com um link enviado por email, sem palavra-passe. '
                  'Menores de 18 anos não fazem compras com dinheiro real.',
     },
 ]
