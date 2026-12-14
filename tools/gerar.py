@@ -10,7 +10,7 @@ LEMA = 'Jogos grátis para jogar no telemóvel e no computador, sem instalar nad
 EMAIL = 'calorinvictus.stream@gmail.com'
 RESPONSAVEL = 'Francisco Guedes'
 ADSENSE = 'ca-pub-5194189885671918'
-HOJE = datetime.date(2026, 12, 13)
+HOJE = datetime.date(2026, 12, 14)
 
 # Anúncios da Google (AdSense, anúncios automáticos). O script entra em todas as páginas com conteúdo;
 # a Google só mostra anúncios depois de aprovar o site, e o pedido de consentimento (RGPD) é a
@@ -207,6 +207,7 @@ footer .w{display:flex;flex-wrap:wrap;gap:16px 28px;align-items:center}footer na
 .patro .conv{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;padding:22px 24px;border-radius:14px;border:1px dashed rgba(255,176,46,.55);background:linear-gradient(100deg,rgba(255,176,46,.10),rgba(255,79,163,.08) 50%,rgba(123,92,255,.10))}
 .patro .conv b{font-size:19px;display:block}.patro .conv span{color:var(--mut);font-size:15px}
 .precos{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}
+.rank{list-style:none;counter-reset:r;padding:0;margin:14px 0 0;display:grid;gap:8px;max-width:680px}.rank li{counter-increment:r;display:flex;gap:12px;align-items:baseline;flex-wrap:wrap;background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:10px 14px}.rank li:not(.mut)::before{content:counter(r)'.';font-weight:800;color:var(--c,#ffb02e);min-width:26px}.rank li span{color:var(--mut);font-size:15px}
 .precos .caixa ul{margin:10px 0 0;padding-left:18px;color:var(--mut);font-size:15px}
 footer button.lnk{background:none;border:0;color:inherit;font:inherit;padding:0;cursor:pointer}footer button.lnk:hover{color:var(--ink)}
 .migalhas{font-size:14px;color:var(--mut);padding-top:22px}.migalhas a{text-decoration:none}
@@ -248,14 +249,14 @@ def pagina(caminho, titulo, descricao, corpo, ativo='', imagem='img/partilha.png
 <body>
 <header class="top"><div class="w">
   <a class="marca" href="{r}"><i aria-hidden="true">{cores}</i>{e(NOME)}</a>
-  <nav class="m" aria-label="Principal">{nav('', 'Jogos', 'inicio')}{nav('aprender/', 'Aprender', 'aprender')}{nav('sobre/', 'Sobre', 'sobre', 'sec')}{nav('contacto/', 'Contacto', 'contacto', 'sec')}</nav>
+  <nav class="m" aria-label="Principal">{nav('', 'Jogos', 'inicio')}{nav('rankings/', 'Rankings', 'rankings')}{nav('aprender/', 'Aprender', 'aprender', 'sec')}{nav('avenca/', 'Avença', 'avenca', 'sec')}{nav('sobre/', 'Sobre', 'sobre', 'sec')}{nav('contacto/', 'Contacto', 'contacto', 'sec')}</nav>
 </div></header>
 <main>
 {corpo}
 </main>
 <footer><div class="w">
   <span>© {HOJE.year} {e(NOME)} · {e(RESPONSAVEL)}</span>
-  <nav aria-label="Rodapé"><a href="{r}">Jogos</a><a href="{r}aprender/">Aprender</a><a href="{r}sobre/">Sobre</a><a href="{r}contacto/">Contacto</a><a href="{r}anunciar/">Anunciar</a><a href="{r}privacidade/">Privacidade</a><button class="lnk" id="privAds" type="button" hidden>Cookies e anúncios</button></nav>
+  <nav aria-label="Rodapé"><a href="{r}">Jogos</a><a href="{r}aprender/">Aprender</a><a href="{r}rankings/">Rankings</a><a href="{r}avenca/">Avença</a><a href="{r}sobre/">Sobre</a><a href="{r}contacto/">Contacto</a><a href="{r}anunciar/">Anunciar</a><a href="{r}privacidade/">Privacidade</a><button class="lnk" id="privAds" type="button" hidden>Cookies e anúncios</button></nav>
 </div></footer>
 <script>
 // Volta a abrir a mensagem de consentimento da Google (só existe depois de o AdSense a carregar).
@@ -455,6 +456,70 @@ def anunciar():
     return pagina('anunciar/', f'Anunciar no {NOME}', f'Espaços publicitários no {NOME}: destaque na página inicial, nas páginas dos jogos e na página Aprender.', corpo, 'anunciar')
 
 
+
+CONTAS = 'https://salas.invictus.stream'      # servidor das Contas Games on Fire (worker do Calor Invictus)
+
+
+def avenca():
+    planos = [('Mensal', '2,99 €', 'por mês'), ('Trimestral', '7,49 €', 'por 3 meses'), ('Semestral', '13,49 €', 'por 6 meses'), ('Anual', '24,99 €', 'por ano')]
+    pl = ''.join(f'<div class="caixa"><h3>{a}</h3><p style="font-size:30px;font-weight:800;margin:6px 0">{b}</p><p class="mut">{c}, IVA incluído</p></div>' for a, b, c in planos)
+    corpo = f"""<div class="w"><section class="hero" style="padding-bottom:20px">
+<h1>A avença {e(NOME)}</h1>
+<p class="lead">Todos os nossos jogos são grátis, com anúncios. A avença é uma só assinatura que tira os anúncios em todos eles, e dá alguns extras visuais.</p>
+</section>
+<section style="padding:10px 0 30px"><div class="precos">{pl}</div>
+<p class="mut" style="margin-top:14px">As assinaturas renovam-se sozinhas e cancelam-se a qualquer momento; há também passes de 3 e de 12 meses que não renovam. Quem criar conta até 31 de dezembro de 2026 é Fundador e tem janeiro de 2027 grátis.</p></section>
+<section class="b"><div class="texto">
+<h2>A regra {e(NOME)}</h2>
+<ol class="passos" style="--c:#ffb02e">
+<li><b>Jogar é sempre grátis.</b> A história, os modos com amigos e tudo o que conta para ganhar abrem-se a jogar, nunca a pagar.</li>
+<li><b>Pagar nunca ajuda a ganhar.</b> A avença e os acessórios só mudam o aspeto: a cor da nave, o rasto do motor, a decoração da casa. Os pontos e os rankings ganham-se a jogar.</li>
+<li><b>Uma conta, todos os jogos.</b> A Conta {e(NOME)} é a mesma no Calor Invictus e no Skytravellers; no Human Kagoshico, entra com o mesmo email e a avença é reconhecida.</li>
+<li><b>Menores de idade</b> só fazem compras com o acordo de quem tem a responsabilidade parental, e o que o tutor pagou nunca se perde em jogo.</li>
+</ol>
+<h2 style="margin-top:34px">O que dá em cada jogo</h2>
+<ul class="mut">
+<li><b>Calor Invictus:</b> sem anúncios.</li>
+<li><b>Skytravellers:</b> sem anúncios, a pintura de Fundador e o rasto Aurora para a nave.</li>
+<li><b>Human Kagoshico:</b> o mesmo que o Premium mensal: mais conversas por dia, mais horas de Turbo e uma vida acelerada a cada 30 dias. As vidas aceleradas têm rankings próprios e nunca dão mais pontos.</li>
+</ul>
+<p style="margin-top:22px"><a class="bt p" style="--c:#ffb02e" href="https://invictus.stream/?conta" rel="noopener">Fazer a avença</a></p>
+<p class="mut" style="font-size:14px">A avença faz-se na Conta {e(NOME)}, que abre no Calor Invictus. Os pagamentos são tratados pelo Stripe. As condições completas estão nos <a href="https://invictus.stream/termos.html">termos</a>.</p>
+</div></section>
+<div style="height:30px"></div></div>"""
+    return pagina('avenca/', f'Avença sem anúncios em todos os jogos | {NOME}',
+                  f'Os jogos {NOME} são grátis com anúncios. Uma só avença, a partir de 2,99 € por mês, tira os anúncios em todos e nunca ajuda a ganhar.', corpo, 'avenca')
+
+
+def rankings():
+    corpo = f"""<div class="w"><section class="hero" style="padding-bottom:20px">
+<h1>Rankings</h1>
+<p class="lead">Os melhores jogadores de cada jogo. Só aparece o nome de jogador, e os pontos ganham-se a jogar: pagar nunca entra nestas contas.</p>
+</section>
+<section style="padding:10px 0 30px;--c:#ff4fa3"><h2>Calor Invictus · quem concluiu o jogo mais vezes</h2>
+<p class="mut texto">Conclui o jogo quem leva a casa do Estúdio até ao Palacete e chega aos 300 000 pontos. Em caso de empate, ganha quem precisou de menos tempo de jogo ativo.</p>
+<ol class="rank" id="rkConcl"><li class="mut">A carregar…</li></ol></section>
+<section class="b" style="--c:#ff4fa3"><h2>Calor Invictus · casas mais cobiçadas</h2>
+<p class="mut texto">As casas com mais valor neste momento (recheio e peças fixas). É só uma montra: não dá prémios.</p>
+<ol class="rank" id="rkCasas"><li class="mut">A carregar…</li></ol></section>
+<section class="b" style="--c:#7b5cff"><h2>Human Kagoshico</h2>
+<p class="mut texto">Cada geração (o mês em que a criança nasce) tem o seu ranking, e as vidas aceleradas têm rankings à parte. Vê-os dentro do jogo, no separador do ranking.</p>
+<a class="bt s" href="https://kagoshico.net" rel="noopener">Abrir o Human Kagoshico</a></section>
+<section class="b" style="--c:#ffb02e"><h2>Skytravellers</h2>
+<p class="mut texto">O ranking da viagem até à Nova Terra está a ser preparado.</p></section>
+{espaco('rankings', '../')}
+<div style="height:30px"></div></div>
+<script>
+{{const fmt=n=>Math.round(n).toLocaleString('pt-PT'),esc=t=>String(t).replace(/[<>&"]/g,''),hm=s=>Math.floor(s/3600)+' h '+String(Math.floor(s%3600/60)).padStart(2,'0')+' min';
+const MOD={{estudio:'Estúdio',t1:'T1',t2:'T2',t3:'T3',palacete:'Palacete'}};
+function encher(id,url,linha,vazio){{const ol=document.getElementById(id);
+  fetch('{CONTAS}'+url).then(r=>r.json()).then(d=>{{const L=d.ranking||[];ol.innerHTML=L.length?L.map(linha).join(''):'<li class="mut">'+vazio+'</li>'}})
+  .catch(()=>{{ol.innerHTML='<li class="mut">Não foi possível carregar agora. Tenta mais tarde.</li>'}})}}
+encher('rkConcl','/casas/conclusoes',r=>'<li><b>'+esc(r.nome)+'</b><span>'+r.vezes+(r.vezes>1?' vezes':' vez')+' · melhor tempo '+hm(r.melhor)+'</span></li>','Ainda ninguém concluiu o jogo. Pode ser o teu nome o primeiro.');
+encher('rkCasas','/casas/ranking',r=>'<li><b>'+esc(r.nome)+'</b><span>'+(MOD[r.modelo]||'')+' · '+fmt(r.valor)+' pontos</span></li>','Ainda não há casas.');}}
+</script>"""
+    return pagina('rankings/', f'Rankings dos jogos | {NOME}', f'Os melhores jogadores de cada jogo {NOME}: quem concluiu o Calor Invictus mais vezes e as casas mais cobiçadas.', corpo, 'rankings')
+
 def privacidade():
     corpo = f"""<div class="w texto"><section class="hero">
 <h1>Privacidade</h1>
@@ -538,8 +603,10 @@ def main():
     escrever('contacto/index.html', contacto())
     escrever('privacidade/index.html', privacidade())
     escrever('anunciar/index.html', anunciar())
+    escrever('avenca/index.html', avenca())
+    escrever('rankings/index.html', rankings())
     escrever('404.html', nao_encontrada())
-    urls = [''] + [f'jogos/{j["slug"]}/' for j in JOGOS] + ['aprender/', 'sobre/', 'contacto/', 'anunciar/', 'privacidade/']
+    urls = [''] + [f'jogos/{j["slug"]}/' for j in JOGOS] + ['aprender/', 'sobre/', 'contacto/', 'anunciar/', 'avenca/', 'rankings/', 'privacidade/']
     escrever('sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
              ''.join(f'  <url><loc>{BASE}/{u}</loc><lastmod>{HOJE.isoformat()}</lastmod></url>\n' for u in urls) + '</urlset>\n')
     escrever('robots.txt', f'User-agent: *\nAllow: /\n\nSitemap: {BASE}/sitemap.xml\n')
