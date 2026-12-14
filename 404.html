@@ -17,6 +17,8 @@
 <meta name="google-adsense-account" content="ca-pub-5194189885671918">
 <link rel="icon" type="image/png" href="/img/favicon.png">
 <link rel="apple-touch-icon" href="/img/icone-180.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="apple-mobile-web-app-title" content="Games on Fire">
 <style>
 :root{color-scheme:dark;--bg:#07091a;--bg2:#0e1330;--ink:#eef1ff;--mut:#a3abcf;--line:rgba(160,175,240,.18);--ac:#ffb02e;--r:18px}
 *{box-sizing:border-box}html{scroll-behavior:smooth}
@@ -26,11 +28,15 @@ a{color:inherit}img{max-width:100%;display:block}
 .w{max-width:1120px;margin:0 auto;padding:0 20px}
 header.top{position:sticky;top:0;z-index:5;backdrop-filter:blur(10px);background:rgba(7,9,26,.72);border-bottom:1px solid var(--line)}
 header.top .w{display:flex;align-items:center;gap:18px;height:62px}
+.inst{margin-left:auto;flex:none;font:inherit;font-weight:700;font-size:15px;color:#fff;background:linear-gradient(90deg,#ff4fa3,#7b5cff);border:0;border-radius:999px;padding:8px 14px;cursor:pointer}
+.ios{position:fixed;inset:0;z-index:50;display:flex;align-items:flex-end;justify-content:center;background:rgba(3,4,12,.7);padding:16px}.ios>div{max-width:440px;width:100%;background:var(--bg2);border:1px solid var(--line);border-radius:18px;padding:20px}.ios ol{padding-left:22px;margin:10px 0 16px}
 .marca{white-space:nowrap;display:flex;align-items:center;gap:10px;font-weight:800;font-size:19px;text-decoration:none;letter-spacing:-.01em}
 .marca i{display:flex;gap:4px}.marca i b{width:10px;height:10px;border-radius:50%}
 nav.m{margin-left:auto;display:flex;gap:4px}nav.m a{text-decoration:none;color:var(--mut);padding:8px 12px;border-radius:10px;font-size:15px}
 nav.m a:hover,nav.m a[aria-current]{color:var(--ink);background:rgba(255,255,255,.06)}
-@media(max-width:560px){nav.m a.sec{display:none}.marca{font-size:17px}nav.m a{padding:8px 9px}}
+@media(max-width:560px){nav.m a.sec{display:none}.inst{padding:7px 10px;font-size:15px}.inst span{display:none}header.top .w{gap:10px}}
+@media(max-width:340px){.marca{font-size:15px}.marca i{display:none}}
+@media(max-width:420px){nav.m a.ini{display:none}.marca{font-size:17px}nav.m a{padding:8px 9px}}
 h1,h2,h3{line-height:1.15;letter-spacing:-.02em;margin:0 0 .4em}
 h1{font-size:clamp(34px,6vw,58px);font-weight:850}h2{font-size:clamp(26px,3.6vw,36px);font-weight:800}h3{font-size:20px}
 p{margin:0 0 1em}.mut{color:var(--mut)}
@@ -86,7 +92,8 @@ footer button.lnk{background:none;border:0;color:inherit;font:inherit;padding:0;
 <body>
 <header class="top"><div class="w">
   <a class="marca" href="/"><i aria-hidden="true"><b style="background:#ffb02e"></b><b style="background:#ff4fa3"></b><b style="background:#7b5cff"></b></i>Games on Fire</a>
-  <nav class="m" aria-label="Principal"><a class="" href="/">Jogos</a><a class="" href="/rankings/">Rankings</a><a class="sec" href="/aprender/">Aprender</a><a class="sec" href="/avenca/">Avença</a><a class="sec" href="/sobre/">Sobre</a><a class="sec" href="/contacto/">Contacto</a></nav>
+  <nav class="m" aria-label="Principal"><a class="ini" href="/">Jogos</a><a class="" href="/rankings/">Rankings</a><a class="sec" href="/aprender/">Aprender</a><a class="sec" href="/avenca/">Avença</a><a class="sec" href="/sobre/">Sobre</a><a class="sec" href="/contacto/">Contacto</a></nav>
+  <button class="inst" id="instalar" type="button" aria-label="Instalar a app" hidden>📲<span> Instalar</span></button>
 </div></header>
 <main>
 <div class="w"><section class="hero"><h1>Esta página perdeu-se no espaço.</h1>
@@ -124,6 +131,19 @@ footer button.lnk{background:none;border:0;color:inherit;font:inherit;padding:0;
   <span>© 2026 Games on Fire · Francisco Guedes</span>
   <nav aria-label="Rodapé"><a href="/">Jogos</a><a href="/aprender/">Aprender</a><a href="/rankings/">Rankings</a><a href="/avenca/">Avença</a><a href="/sobre/">Sobre</a><a href="/contacto/">Contacto</a><a href="/anunciar/">Anunciar</a><a href="/privacidade/">Privacidade</a><button class="lnk" id="privAds" type="button" hidden>Cookies e anúncios</button></nav>
 </div></footer>
+<script>
+// Instalar o site como app: no Android e no computador o browser oferece-o (beforeinstallprompt);
+// no iPhone e no iPad mostram-se os passos do Safari. Nada aparece quando já está instalado.
+{const b=document.getElementById('instalar'),inst=matchMedia('(display-mode: standalone)').matches||navigator.standalone;let ev=null;
+if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('/sw.js').catch(()=>{}));
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();ev=e;if(!inst)b.hidden=false});
+addEventListener('appinstalled',()=>{b.hidden=true;ev=null});
+const ios=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+if(ios&&!inst)b.hidden=false;
+b.onclick=async()=>{if(ev){ev.prompt();await ev.userChoice;ev=null;b.hidden=true;return}
+  const o=document.createElement('div');o.className='ios';o.innerHTML='<div><h3 style="margin:0">Instalar o Games on Fire</h3><ol><li>Toca em <b>Partilhar</b> (o quadrado com a seta, em baixo ou em cima no Safari).</li><li>Escolhe <b>Adicionar ao ecrã principal</b>.</li><li>Toca em <b>Adicionar</b>.</li></ol><button class="bt p" style="--c:#ffb02e;border:0" type="button">Percebi</button></div>';
+  o.onclick=e=>{if(e.target===o||e.target.tagName==='BUTTON')o.remove()};document.body.appendChild(o)}}
+</script>
 <script>
 // Volta a abrir a mensagem de consentimento da Google (só existe depois de o AdSense a carregar).
 {const b=document.getElementById('privAds');window.googlefc=window.googlefc||{};googlefc.callbackQueue=googlefc.callbackQueue||[];
