@@ -1,0 +1,64 @@
+{
+ "name": "Games on Fire",
+ "short_name": "Games on Fire",
+ "description": "Os jogos grátis Games on Fire: Calor Invictus, Human Kagoshico e Skytravellers.",
+ "lang": "pt-PT",
+ "start_url": "/",
+ "scope": "/",
+ "display": "standalone",
+ "background_color": "#07091a",
+ "theme_color": "#07091a",
+ "icons": [
+  {
+   "src": "/img/app-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "/img/app-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  },
+  {
+   "src": "/img/app-mascara-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ],
+ "shortcuts": [
+  {
+   "name": "Skytravellers",
+   "url": "https://skytravellers.gamesonfire.net",
+   "icons": [
+    {
+     "src": "/img/skytravellers-icone.png",
+     "sizes": "128x128",
+     "type": "image/png"
+    }
+   ]
+  },
+  {
+   "name": "Calor Invictus",
+   "url": "https://calor.gamesonfire.net",
+   "icons": [
+    {
+     "src": "/img/calor-icone.png",
+     "sizes": "128x128",
+     "type": "image/png"
+    }
+   ]
+  },
+  {
+   "name": "Human Kagoshico",
+   "url": "https://kagoshico.gamesonfire.net",
+   "icons": [
+    {
+     "src": "/img/kagoshico-icone.png",
+     "sizes": "128x128",
+     "type": "image/png"
+    }
+   ]
+  }
+ ]
+}

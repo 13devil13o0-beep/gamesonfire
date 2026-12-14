@@ -157,11 +157,15 @@ a{color:inherit}img{max-width:100%;display:block}
 .w{max-width:1120px;margin:0 auto;padding:0 20px}
 header.top{position:sticky;top:0;z-index:5;backdrop-filter:blur(10px);background:rgba(7,9,26,.72);border-bottom:1px solid var(--line)}
 header.top .w{display:flex;align-items:center;gap:18px;height:62px}
+.inst{margin-left:auto;flex:none;font:inherit;font-weight:700;font-size:15px;color:#fff;background:linear-gradient(90deg,#ff4fa3,#7b5cff);border:0;border-radius:999px;padding:8px 14px;cursor:pointer}
+.ios{position:fixed;inset:0;z-index:50;display:flex;align-items:flex-end;justify-content:center;background:rgba(3,4,12,.7);padding:16px}.ios>div{max-width:440px;width:100%;background:var(--bg2);border:1px solid var(--line);border-radius:18px;padding:20px}.ios ol{padding-left:22px;margin:10px 0 16px}
 .marca{white-space:nowrap;display:flex;align-items:center;gap:10px;font-weight:800;font-size:19px;text-decoration:none;letter-spacing:-.01em}
 .marca i{display:flex;gap:4px}.marca i b{width:10px;height:10px;border-radius:50%}
 nav.m{margin-left:auto;display:flex;gap:4px}nav.m a{text-decoration:none;color:var(--mut);padding:8px 12px;border-radius:10px;font-size:15px}
 nav.m a:hover,nav.m a[aria-current]{color:var(--ink);background:rgba(255,255,255,.06)}
-@media(max-width:560px){nav.m a.sec{display:none}.marca{font-size:17px}nav.m a{padding:8px 9px}}
+@media(max-width:560px){nav.m a.sec{display:none}.inst{padding:7px 10px;font-size:15px}.inst span{display:none}header.top .w{gap:10px}}
+@media(max-width:340px){.marca{font-size:15px}.marca i{display:none}}
+@media(max-width:420px){nav.m a.ini{display:none}.marca{font-size:17px}nav.m a{padding:8px 9px}}
 h1,h2,h3{line-height:1.15;letter-spacing:-.02em;margin:0 0 .4em}
 h1{font-size:clamp(34px,6vw,58px);font-weight:850}h2{font-size:clamp(26px,3.6vw,36px);font-weight:800}h3{font-size:20px}
 p{margin:0 0 1em}.mut{color:var(--mut)}
@@ -244,12 +248,15 @@ def pagina(caminho, titulo, descricao, corpo, ativo='', imagem='img/partilha.png
 <meta name="google-adsense-account" content="{ADSENSE}">
 <link rel="icon" type="image/png" href="{r}img/favicon.png">
 <link rel="apple-touch-icon" href="{r}img/icone-180.png">
+<link rel="manifest" href="{r}manifest.webmanifest">
+<meta name="apple-mobile-web-app-title" content="{e(NOME)}">
 <style>{CSS}</style>
 {adsense}{extra_head}</head>
 <body>
 <header class="top"><div class="w">
   <a class="marca" href="{r}"><i aria-hidden="true">{cores}</i>{e(NOME)}</a>
-  <nav class="m" aria-label="Principal">{nav('', 'Jogos', 'inicio')}{nav('rankings/', 'Rankings', 'rankings')}{nav('aprender/', 'Aprender', 'aprender', 'sec')}{nav('avenca/', 'Avença', 'avenca', 'sec')}{nav('sobre/', 'Sobre', 'sobre', 'sec')}{nav('contacto/', 'Contacto', 'contacto', 'sec')}</nav>
+  <nav class="m" aria-label="Principal">{nav('', 'Jogos', 'inicio', 'ini')}{nav('rankings/', 'Rankings', 'rankings')}{nav('aprender/', 'Aprender', 'aprender', 'sec')}{nav('avenca/', 'Avença', 'avenca', 'sec')}{nav('sobre/', 'Sobre', 'sobre', 'sec')}{nav('contacto/', 'Contacto', 'contacto', 'sec')}</nav>
+  <button class="inst" id="instalar" type="button" aria-label="Instalar a app" hidden>📲<span> Instalar</span></button>
 </div></header>
 <main>
 {corpo}
@@ -258,6 +265,19 @@ def pagina(caminho, titulo, descricao, corpo, ativo='', imagem='img/partilha.png
   <span>© {HOJE.year} {e(NOME)} · {e(RESPONSAVEL)}</span>
   <nav aria-label="Rodapé"><a href="{r}">Jogos</a><a href="{r}aprender/">Aprender</a><a href="{r}rankings/">Rankings</a><a href="{r}avenca/">Avença</a><a href="{r}sobre/">Sobre</a><a href="{r}contacto/">Contacto</a><a href="{r}anunciar/">Anunciar</a><a href="{r}privacidade/">Privacidade</a><button class="lnk" id="privAds" type="button" hidden>Cookies e anúncios</button></nav>
 </div></footer>
+<script>
+// Instalar o site como app: no Android e no computador o browser oferece-o (beforeinstallprompt);
+// no iPhone e no iPad mostram-se os passos do Safari. Nada aparece quando já está instalado.
+{{const b=document.getElementById('instalar'),inst=matchMedia('(display-mode: standalone)').matches||navigator.standalone;let ev=null;
+if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('{r}sw.js').catch(()=>{{}}));
+addEventListener('beforeinstallprompt',e=>{{e.preventDefault();ev=e;if(!inst)b.hidden=false}});
+addEventListener('appinstalled',()=>{{b.hidden=true;ev=null}});
+const ios=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+if(ios&&!inst)b.hidden=false;
+b.onclick=async()=>{{if(ev){{ev.prompt();await ev.userChoice;ev=null;b.hidden=true;return}}
+  const o=document.createElement('div');o.className='ios';o.innerHTML='<div><h3 style="margin:0">Instalar o {e(NOME)}</h3><ol><li>Toca em <b>Partilhar</b> (o quadrado com a seta, em baixo ou em cima no Safari).</li><li>Escolhe <b>Adicionar ao ecrã principal</b>.</li><li>Toca em <b>Adicionar</b>.</li></ol><button class="bt p" style="--c:#ffb02e;border:0" type="button">Percebi</button></div>';
+  o.onclick=e=>{{if(e.target===o||e.target.tagName==='BUTTON')o.remove()}};document.body.appendChild(o)}}}}
+</script>
 <script>
 // Volta a abrir a mensagem de consentimento da Google (só existe depois de o AdSense a carregar).
 {{const b=document.getElementById('privAds');window.googlefc=window.googlefc||{{}};googlefc.callbackQueue=googlefc.callbackQueue||[];
@@ -572,13 +592,19 @@ def imagens():
 
     def rgb(hx): return tuple(int(hx[i:i + 2], 16) / 255 for i in (1, 3, 5))
 
-    def icone(n, fn):
+    def icone(n, fn, margem=1.0):
+        # As três bolas dos jogos com a chama a sair da do meio, como o logótipo. `margem` < 1 encolhe o desenho
+        # para a zona segura dos ícones «maskable» (o Android recorta-os em círculo).
         s = cairo.ImageSurface(cairo.FORMAT_ARGB32, n, n); c = cairo.Context(s); fundo(c, n, n)
-        r = n * .13
-        for k, j in enumerate(JOGOS):
-            c.set_source_rgb(*rgb(j['cor'])); c.arc(n * (.28 + k * .22), n * .5, r, 0, 2 * math.pi); c.fill()
+        k = n * margem; cx, cy = n / 2, n * .56; r = k * .15
+        c.save(); c.translate(cx, cy - r * .95); h = k * .27
+        c.move_to(0, -h); c.curve_to(h * .55, -h * .45, h * .42, 0, 0, h * .08); c.curve_to(-h * .42, 0, -h * .55, -h * .45, 0, -h); c.close_path()
+        g = cairo.LinearGradient(0, -h, 0, h * .1); g.add_color_stop_rgb(0, 1, .92, .55); g.add_color_stop_rgb(1, 1, .55, .2); c.set_source(g); c.fill(); c.restore()
+        for i, j in enumerate(JOGOS):
+            c.set_source_rgb(*rgb(j['cor'])); c.arc(cx + (i - 1) * r * 1.55, cy, r, 0, 2 * math.pi); c.fill()
         s.write_to_png(os.path.join(RAIZ, fn))
     icone(64, 'img/favicon.png'); icone(180, 'img/icone-180.png')
+    icone(192, 'img/app-192.png'); icone(512, 'img/app-512.png'); icone(512, 'img/app-mascara-512.png', .78)
 
     W, H = 1200, 630
     s = cairo.ImageSurface(cairo.FORMAT_ARGB32, W, H); c = cairo.Context(s); fundo(c, W, H)
@@ -593,8 +619,34 @@ def imagens():
     s.write_to_png(os.path.join(RAIZ, 'img/partilha.png'))
 
 
+def app():
+    """O site instala-se como app (PWA): manifesto e um service worker pequeno, que guarda as páginas para abrirem sem rede."""
+    import json
+    escrever('manifest.webmanifest', json.dumps({
+        'name': NOME, 'short_name': NOME, 'description': 'Os jogos grátis Games on Fire: Calor Invictus, Human Kagoshico e Skytravellers.',
+        'lang': 'pt-PT', 'start_url': '/', 'scope': '/', 'display': 'standalone', 'background_color': '#07091a', 'theme_color': '#07091a',
+        'icons': [{'src': '/img/app-192.png', 'sizes': '192x192', 'type': 'image/png'},
+                  {'src': '/img/app-512.png', 'sizes': '512x512', 'type': 'image/png'},
+                  {'src': '/img/app-mascara-512.png', 'sizes': '512x512', 'type': 'image/png', 'purpose': 'maskable'}],
+        'shortcuts': [{'name': j['nome'], 'url': j['url'], 'icons': [{'src': '/' + j['icone'], 'sizes': '128x128', 'type': 'image/png'}]} for j in JOGOS],
+    }, ensure_ascii=False, indent=1))
+    escrever('sw.js', """// Games on Fire: as páginas vêm da rede e guardam-se; sem rede, abre a cópia guardada.
+// Só o próprio site: anúncios e jogos (outros endereços) passam ao lado.
+const C = 'gof-""" + HOJE.isoformat() + """';
+self.addEventListener('install', e => { self.skipWaiting(); e.waitUntil(caches.open(C).then(c => c.addAll(['/', '/img/app-192.png']))) });
+self.addEventListener('activate', e => e.waitUntil(caches.keys().then(k => Promise.all(k.filter(n => n !== C).map(n => caches.delete(n)))).then(() => self.clients.claim())));
+self.addEventListener('fetch', e => {
+  const u = new URL(e.request.url);
+  if (e.request.method !== 'GET' || u.origin !== location.origin) return;
+  e.respondWith(fetch(e.request).then(r => { if (r.ok) { const c = r.clone(); caches.open(C).then(x => x.put(e.request, c)) } return r })
+    .catch(() => caches.match(e.request).then(r => r || caches.match('/'))));
+});
+""")
+
+
 def main():
     imagens()
+    app()
     escrever('index.html', inicio())
     for j in JOGOS:
         escrever(f'jogos/{j["slug"]}/index.html', pagina_jogo(j))
