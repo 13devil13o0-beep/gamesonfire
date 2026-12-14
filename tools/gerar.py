@@ -7,7 +7,7 @@ import json, os, html, datetime
 NOME = 'Games on Fire'                     # o nome do site; muda-se só aqui
 BASE = 'https://gamesonfire.net'
 LEMA = 'Jogos grátis para jogar no telemóvel e no computador, sem instalar nada.'
-EMAIL = 'calorinvictus.stream@gmail.com'
+EMAIL = 'suporte@gamesonfire.net'
 RESPONSAVEL = 'Francisco Guedes'
 ADSENSE = 'ca-pub-5194189885671918'
 HOJE = datetime.date(2026, 12, 14)
