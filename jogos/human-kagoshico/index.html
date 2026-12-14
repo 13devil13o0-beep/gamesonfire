@@ -76,6 +76,7 @@ footer .w{display:flex;flex-wrap:wrap;gap:16px 28px;align-items:center}footer na
 .patro .conv{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;padding:22px 24px;border-radius:14px;border:1px dashed rgba(255,176,46,.55);background:linear-gradient(100deg,rgba(255,176,46,.10),rgba(255,79,163,.08) 50%,rgba(123,92,255,.10))}
 .patro .conv b{font-size:19px;display:block}.patro .conv span{color:var(--mut);font-size:15px}
 .precos{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}
+.rank{list-style:none;counter-reset:r;padding:0;margin:14px 0 0;display:grid;gap:8px;max-width:680px}.rank li{counter-increment:r;display:flex;gap:12px;align-items:baseline;flex-wrap:wrap;background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:10px 14px}.rank li:not(.mut)::before{content:counter(r)'.';font-weight:800;color:var(--c,#ffb02e);min-width:26px}.rank li span{color:var(--mut);font-size:15px}
 .precos .caixa ul{margin:10px 0 0;padding-left:18px;color:var(--mut);font-size:15px}
 footer button.lnk{background:none;border:0;color:inherit;font:inherit;padding:0;cursor:pointer}footer button.lnk:hover{color:var(--ink)}
 .migalhas{font-size:14px;color:var(--mut);padding-top:22px}.migalhas a{text-decoration:none}
@@ -87,7 +88,7 @@ footer button.lnk{background:none;border:0;color:inherit;font:inherit;padding:0;
 <body>
 <header class="top"><div class="w">
   <a class="marca" href="../../"><i aria-hidden="true"><b style="background:#ffb02e"></b><b style="background:#ff4fa3"></b><b style="background:#7b5cff"></b></i>Games on Fire</a>
-  <nav class="m" aria-label="Principal"><a class="" href="../../">Jogos</a><a class="" href="../../aprender/">Aprender</a><a class="sec" href="../../sobre/">Sobre</a><a class="sec" href="../../contacto/">Contacto</a></nav>
+  <nav class="m" aria-label="Principal"><a class="" href="../../">Jogos</a><a class="" href="../../rankings/">Rankings</a><a class="sec" href="../../aprender/">Aprender</a><a class="sec" href="../../avenca/">Avença</a><a class="sec" href="../../sobre/">Sobre</a><a class="sec" href="../../contacto/">Contacto</a></nav>
 </div></header>
 <main>
 <div class="w" style="--c:#7b5cff">
@@ -136,7 +137,7 @@ footer button.lnk{background:none;border:0;color:inherit;font:inherit;padding:0;
 </main>
 <footer><div class="w">
   <span>© 2026 Games on Fire · Francisco Guedes</span>
-  <nav aria-label="Rodapé"><a href="../../">Jogos</a><a href="../../aprender/">Aprender</a><a href="../../sobre/">Sobre</a><a href="../../contacto/">Contacto</a><a href="../../anunciar/">Anunciar</a><a href="../../privacidade/">Privacidade</a><button class="lnk" id="privAds" type="button" hidden>Cookies e anúncios</button></nav>
+  <nav aria-label="Rodapé"><a href="../../">Jogos</a><a href="../../aprender/">Aprender</a><a href="../../rankings/">Rankings</a><a href="../../avenca/">Avença</a><a href="../../sobre/">Sobre</a><a href="../../contacto/">Contacto</a><a href="../../anunciar/">Anunciar</a><a href="../../privacidade/">Privacidade</a><button class="lnk" id="privAds" type="button" hidden>Cookies e anúncios</button></nav>
 </div></footer>
 <script>
 // Volta a abrir a mensagem de consentimento da Google (só existe depois de o AdSense a carregar).
