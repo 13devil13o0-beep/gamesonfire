@@ -102,7 +102,7 @@ footer button.lnk{background:none;border:0;color:inherit;font:inherit;padding:0;
 <ol class="rank" id="rkCasas"><li class="mut">A carregar…</li></ol></section>
 <section class="b" style="--c:#7b5cff"><h2>Human Kagoshico</h2>
 <p class="mut texto">Cada geração (o mês em que a criança nasce) tem o seu ranking, e as vidas aceleradas têm rankings à parte. Vê-os dentro do jogo, no separador do ranking.</p>
-<a class="bt s" href="https://kagoshico.net" rel="noopener">Abrir o Human Kagoshico</a></section>
+<a class="bt s" href="https://kagoshico.gamesonfire.net" rel="noopener">Abrir o Human Kagoshico</a></section>
 <section class="b" style="--c:#ffb02e"><h2>Skytravellers</h2>
 <p class="mut texto">O ranking da viagem até à Nova Terra está a ser preparado.</p></section>
 <aside class="patro" aria-label="Espaço publicitário"><div class="conv"><div><b>Este espaço pode ser teu</b><span>Anuncia a tua marca, a tua loja ou o teu jogo a quem joga em português.</span></div><a class="bt p" style="--c:#ffb02e" href="../anunciar/">Anunciar no Games on Fire</a></div></aside>
@@ -111,7 +111,7 @@ footer button.lnk{background:none;border:0;color:inherit;font:inherit;padding:0;
 {const fmt=n=>Math.round(n).toLocaleString('pt-PT'),esc=t=>String(t).replace(/[<>&"]/g,''),hm=s=>Math.floor(s/3600)+' h '+String(Math.floor(s%3600/60)).padStart(2,'0')+' min';
 const MOD={estudio:'Estúdio',t1:'T1',t2:'T2',t3:'T3',palacete:'Palacete'};
 function encher(id,url,linha,vazio){const ol=document.getElementById(id);
-  fetch('https://salas.invictus.stream'+url).then(r=>r.json()).then(d=>{const L=d.ranking||[];ol.innerHTML=L.length?L.map(linha).join(''):'<li class="mut">'+vazio+'</li>'})
+  fetch('https://contas.gamesonfire.net'+url).then(r=>r.json()).then(d=>{const L=d.ranking||[];ol.innerHTML=L.length?L.map(linha).join(''):'<li class="mut">'+vazio+'</li>'})
   .catch(()=>{ol.innerHTML='<li class="mut">Não foi possível carregar agora. Tenta mais tarde.</li>'})}
 encher('rkConcl','/casas/conclusoes',r=>'<li><b>'+esc(r.nome)+'</b><span>'+r.vezes+(r.vezes>1?' vezes':' vez')+' · melhor tempo '+hm(r.melhor)+'</span></li>','Ainda ninguém concluiu o jogo. Pode ser o teu nome o primeiro.');
 encher('rkCasas','/casas/ranking',r=>'<li><b>'+esc(r.nome)+'</b><span>'+(MOD[r.modelo]||'')+' · '+fmt(r.valor)+' pontos</span></li>','Ainda não há casas.');}

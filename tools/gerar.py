@@ -74,7 +74,7 @@ JOGOS = [
     },
     {
         'slug': 'calor-invictus', 'nome': 'Calor Invictus', 'cor': '#ff4fa3', 'cor2': '#2fd6c4',
-        'url': 'https://invictus.stream', 'icone': 'img/calor-icone.png', 'capa': 'img/calor-invictus.jpg',
+        'url': 'https://calor.gamesonfire.net', 'icone': 'img/calor-icone.png', 'capa': 'img/calor-invictus.jpg',
         'lema': 'Foge à polícia numa cidade inventada ou na tua cidade real.',
         'genero': 'Ação em mundo aberto', 'estado': 'Disponível', 'idade': 'Maiores de 13 anos',
         'preco': 'Grátis, com compras opcionais',
@@ -106,14 +106,14 @@ JOGOS = [
         ],
         'galeria': [('img/calor-invictus-rua.jpg', 'Perseguição de carro pelas ruas da cidade'),
                     ('img/calor-invictus.jpg', 'Calor Invictus')],
-        'privacidade': 'https://invictus.stream/privacidade.html',
-        'termos': 'https://invictus.stream/termos.html',
+        'privacidade': 'https://calor.gamesonfire.net/privacidade.html',
+        'termos': 'https://calor.gamesonfire.net/termos.html',
         'notas': 'Joga-se sem conta. A conta, que é opcional, guarda o progresso; entre os 13 e os 17 anos as compras precisam de autorização de um tutor. '
                  'Na versão grátis pode haver anúncios.',
     },
     {
         'slug': 'human-kagoshico', 'nome': 'Human Kagoshico', 'cor': '#7b5cff', 'cor2': '#ffb3c7',
-        'url': 'https://kagoshico.net', 'icone': 'img/kagoshico-icone.png', 'capa': 'img/human-kagoshico.jpg',
+        'url': 'https://kagoshico.gamesonfire.net', 'icone': 'img/kagoshico-icone.png', 'capa': 'img/human-kagoshico.jpg',
         'lema': 'Cuida de um humano virtual desde o biberão até aos 21 anos.',
         'genero': 'Simulação de vida', 'estado': 'Disponível', 'idade': 'Maiores de 13 anos',
         'preco': 'Grátis, com Premium opcional',
@@ -137,8 +137,8 @@ JOGOS = [
         ],
         'controlos': None,
         'galeria': [('img/human-kagoshico.jpg', 'Human Kagoshico')],
-        'privacidade': 'https://kagoshico.net/privacidade.html',
-        'termos': 'https://kagoshico.net/termos.html',
+        'privacidade': 'https://kagoshico.gamesonfire.net/privacidade.html',
+        'termos': 'https://kagoshico.gamesonfire.net/termos.html',
         'notas': 'Entra-se com um link enviado por email, sem palavra-passe. '
                  'Menores de 18 anos não fazem compras com dinheiro real.',
     },
@@ -457,7 +457,7 @@ def anunciar():
 
 
 
-CONTAS = 'https://salas.invictus.stream'      # servidor das Contas Games on Fire (worker do Calor Invictus)
+CONTAS = 'https://contas.gamesonfire.net'      # servidor das Contas Games on Fire (worker do Calor Invictus)
 
 
 def avenca():
@@ -483,8 +483,8 @@ def avenca():
 <li><b>Skytravellers:</b> sem anúncios, a pintura de Fundador e o rasto Aurora para a nave.</li>
 <li><b>Human Kagoshico:</b> o mesmo que o Premium mensal: mais conversas por dia, mais horas de Turbo e uma vida acelerada a cada 30 dias. As vidas aceleradas têm rankings próprios e nunca dão mais pontos.</li>
 </ul>
-<p style="margin-top:22px"><a class="bt p" style="--c:#ffb02e" href="https://invictus.stream/?conta" rel="noopener">Fazer a avença</a></p>
-<p class="mut" style="font-size:14px">A avença faz-se na Conta {e(NOME)}, que abre no Calor Invictus. Os pagamentos são tratados pelo Stripe. As condições completas estão nos <a href="https://invictus.stream/termos.html">termos</a>.</p>
+<p style="margin-top:22px"><a class="bt p" style="--c:#ffb02e" href="https://calor.gamesonfire.net/?conta" rel="noopener">Fazer a avença</a></p>
+<p class="mut" style="font-size:14px">A avença faz-se na Conta {e(NOME)}, que abre no Calor Invictus. Os pagamentos são tratados pelo Stripe. As condições completas estão nos <a href="https://calor.gamesonfire.net/termos.html">termos</a>.</p>
 </div></section>
 <div style="height:30px"></div></div>"""
     return pagina('avenca/', f'Avença sem anúncios em todos os jogos | {NOME}',
@@ -504,7 +504,7 @@ def rankings():
 <ol class="rank" id="rkCasas"><li class="mut">A carregar…</li></ol></section>
 <section class="b" style="--c:#7b5cff"><h2>Human Kagoshico</h2>
 <p class="mut texto">Cada geração (o mês em que a criança nasce) tem o seu ranking, e as vidas aceleradas têm rankings à parte. Vê-os dentro do jogo, no separador do ranking.</p>
-<a class="bt s" href="https://kagoshico.net" rel="noopener">Abrir o Human Kagoshico</a></section>
+<a class="bt s" href="https://kagoshico.gamesonfire.net" rel="noopener">Abrir o Human Kagoshico</a></section>
 <section class="b" style="--c:#ffb02e"><h2>Skytravellers</h2>
 <p class="mut texto">O ranking da viagem até à Nova Terra está a ser preparado.</p></section>
 {espaco('rankings', '../')}
@@ -532,8 +532,8 @@ def privacidade():
 <p>Cada jogo abre no seu próprio endereço e tem a sua política de privacidade, que é a que conta quando estás a jogar:</p>
 <ul>
 <li><b>Skytravellers</b>: sem conta; o progresso fica no teu navegador. As fotografias do céu carregam da Wikimedia Commons.</li>
-<li><b>Calor Invictus</b>: <a href="https://invictus.stream/privacidade.html">política de privacidade</a>.</li>
-<li><b>Human Kagoshico</b>: <a href="https://kagoshico.net/privacidade.html">política de privacidade</a>.</li>
+<li><b>Calor Invictus</b>: <a href="https://calor.gamesonfire.net/privacidade.html">política de privacidade</a>.</li>
+<li><b>Human Kagoshico</b>: <a href="https://kagoshico.gamesonfire.net/privacidade.html">política de privacidade</a>.</li>
 </ul>
 <h2>Publicidade</h2>
 <p><b>Anúncios da Google.</b> O site usa o Google AdSense para mostrar anúncios, o que nos ajuda a manter os jogos grátis. A Google, como responsável pelo tratamento, pode usar cookies e identificadores do aparelho para mostrar anúncios, medir o seu desempenho e evitar fraude. Na primeira visita aparece a mensagem de consentimento da Google: podes aceitar, recusar ou escolher por finalidade. Se recusares, podem aparecer anúncios não personalizados, que usam só cookies para limitar repetições e detetar fraude. Podes mudar a escolha a qualquer momento em «Cookies e anúncios», no fundo de cada página. Saber mais: <a href="https://policies.google.com/technologies/partner-sites?hl=pt-PT">como a Google usa os dados dos sites parceiros</a>.</p>
