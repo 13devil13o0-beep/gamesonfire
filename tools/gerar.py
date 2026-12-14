@@ -32,7 +32,7 @@ e = html.escape
 JOGOS = [
     {
         'slug': 'skytravellers', 'nome': 'Skytravellers', 'cor': '#ffb02e', 'cor2': '#5fd4ff',
-        'url': 'https://skytravellers.pages.dev', 'icone': 'img/skytravellers-icone.png',
+        'url': 'https://skytravellers.gamesonfire.net', 'icone': 'img/skytravellers-icone.png',
         'capa': 'img/skytravellers-combate.jpg',
         'lema': 'Viaja pelas estrelas verdadeiras e aprende o que lá existe.',
         'genero': 'Aventura espacial', 'estado': 'Novo', 'idade': 'Para todas as idades',
@@ -394,7 +394,7 @@ def aprender():
   <div class="ceu">{obj}</div></section>
 <section class="b"><h2>De onde vêm os dados</h2>
   <p class="mut texto">As posições, cores e distâncias das 4060 estrelas vêm do catálogo HYG (astronexus, licença CC BY-SA 4.0), que junta os dados do satélite Hipparcos, do catálogo Yale e do Gliese. As fotografias vêm da Wikimedia Commons, com o crédito de cada observatório no próprio jogo.</p>
-  <a class="bt p" style="--c:#ffb02e" href="https://skytravellers.pages.dev">Viajar no Skytravellers</a></section>
+  <a class="bt p" style="--c:#ffb02e" href="https://skytravellers.gamesonfire.net">Viajar no Skytravellers</a></section>
 </div>"""
     return pagina('aprender/', f'Aprender o céu a jogar: estrelas, nebulosas e galáxias | {NOME}',
                   'Factos reais sobre as estrelas vizinhas do Sol, nebulosas e galáxias, tal como aparecem no jogo Skytravellers.', corpo, 'aprender')
