@@ -26,6 +26,23 @@
    "purpose": "maskable"
   }
  ],
+ "related_applications": [
+  {
+   "platform": "webapp",
+   "url": "https://calor.gamesonfire.net/manifest.webmanifest",
+   "id": "https://calor.gamesonfire.net/"
+  },
+  {
+   "platform": "webapp",
+   "url": "https://skytravellers.gamesonfire.net/manifest.webmanifest",
+   "id": "https://skytravellers.gamesonfire.net/"
+  },
+  {
+   "platform": "webapp",
+   "url": "https://kagoshico.gamesonfire.net/manifest.webmanifest",
+   "id": "https://kagoshico.gamesonfire.net/"
+  }
+ ],
  "shortcuts": [
   {
    "name": "Calor Invictus",
