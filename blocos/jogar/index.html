@@ -10,8 +10,10 @@
 <meta name="theme-color" content="#07091a">
 <script>(function(){var t;try{t=localStorage.getItem("gof-tema")}catch(e){}if(t!=="claro"&&t!=="escuro")t=matchMedia("(prefers-color-scheme: light)").matches?"claro":"escuro";document.documentElement.dataset.tema=t;document.querySelector("meta[name=theme-color]").content=t==="claro"?"#eef0fa":"#07091a"})()</script>
 <link rel="icon" type="image/png" href="../../img/favicon.png">
-<link rel="apple-touch-icon" href="../../img/icone-180.png">
-<link rel="manifest" href="../../manifest.webmanifest">
+<link rel="apple-touch-icon" href="../icone-180.png">
+<meta name="apple-mobile-web-app-title" content="Porão da Arca">
+<script src="../../rapidos/subs.js"></script>
+<script src="../../rapidos/casa.js"></script>
 <link rel="stylesheet" href="../../rapidos/base.css">
 </head>
 <body>
@@ -194,7 +196,7 @@ function desenha() { vivo = 0; const t = performance.now(), calmo = GOF.calmo(),
   ANIM.x = ANIM.x.filter(f => t - f.t0 < 1000); cx.textAlign = 'center'; for (const f of ANIM.x) { mexe = true; const k = (t - f.t0) / 1000, x = cl(bx + f.x * c, bx + 60, bx + B - 60), y = by + f.y * c - (calmo ? 0 : k * 40); cx.globalAlpha = k > .6 ? (1 - k) / .4 : 1; cx.lineWidth = 5; cx.strokeStyle = 'rgba(7,9,26,.85)'; cx.fillStyle = '#fff'; cx.font = '850 30px system-ui,sans-serif'; cx.strokeText(f.t, x, y); cx.fillText(f.t, x, y); if (f.s) { cx.font = '750 17px system-ui,sans-serif'; cx.strokeText(f.s, x, y + 22); cx.fillStyle = '#ffd37a'; cx.fillText(f.s, x, y + 22) } } cx.globalAlpha = 1; cx.textAlign = 'left';
   if (ARR) { const p = V.ban[ARR.i], f = F[p.f], k = cl((t - ARR.t) / 120, 0, 1); if (k < 1) mexe = true; const g = c * (.62 + .38 * k); forma(p, ARR.px - f.w * g / 2, ARR.py - f.h * g / 2, g, .95) }
   if (mexe) acorda() }
-cores(); mede(); inicio(); if ('serviceWorker' in navigator) navigator.serviceWorker.register('../../sw.js').catch(() => {});
+{ const d = document.createElement('div'); d.className = 'col'; d.style.marginTop = '9px'; document.querySelector('#pIni .col').after(d); CASA.liga(d) } cores(); mede(); inicio(); if ('serviceWorker' in navigator) navigator.serviceWorker.register('../../sw.js').catch(() => {});
 window.__porao = { get V() { return V }, get L() { return L }, larga, guincho, nova, fim, F, NV, acorda };
 }
 </script>

@@ -8,7 +8,7 @@ const ECRA = (() => {
     document.body.insertAdjacentHTML('beforeend', `<canvas id="jogo" tabindex="0" role="application" aria-label="${c.ajudaTela}"></canvas>
 <header class="barra"><a class="ic" href="../" aria-label="Sair do jogo">${ico('M15 5l-7 7 7 7')}</a><b>${c.nome}</b><span class="esp"></span><span id="hud"></span><button class="ic" id="bMenu" type="button" aria-label="Pausa e opções">${ico('M9 5v14M15 5v14')}</button></header>
 <div id="toast" role="status"></div><div class="sr" id="voz" aria-live="polite"></div>
-<div class="veu" id="pIni"><div class="cx"><h1>${c.nome}</h1><p>${c.frase}</p><div class="col">${c.modos.map((m, i) => `<button class="bt e${i ? '' : ' p'}" data-modo="${m.id}" type="button"><span></span><small></small></button>`).join('')}</div><div id="extra"></div>
+<div class="veu" id="pIni"><div class="cx"><h1>${c.nome}</h1><p>${c.frase}</p><div class="col">${c.modos.map((m, i) => `<button class="bt e${i ? '' : ' p'}" data-modo="${m.id}" type="button"><span></span><small></small></button>`).join('')}</div><div id="lInst" class="col" style="margin-top:9px"></div><div id="extra"></div>
 <div class="niv">${c.niveis.map((n, i) => `<div class="cab"><span><b id="nN${i}"></b>${n[0] ? ' · ' + n[0] : ''}</span><span id="nP${i}"></span></div><div class="pb"${i < c.niveis.length - 1 ? ' style="margin-bottom:10px"' : ''}><i id="nB${i}"></i></div>`).join('')}
 <div class="seg" id="nM" role="group" aria-label="Dificuldade"><button type="button" data-m="auto">Automática</button><button type="button" data-m="facil">Fácil</button><button type="button" data-m="normal">Normal</button></div></div></div></div>
 <div class="veu" id="pMenu" hidden><div class="cx"><h2>Pausa</h2><p id="mT"></p><div class="seg" id="mO" role="group" aria-label="Opções" style="margin:0 0 12px">${ops.map(o => `<button type="button" data-o="${o[0]}">${o[1]}</button>`).join('')}</div>
@@ -21,7 +21,7 @@ const ECRA = (() => {
     $('bMenu').onclick = pausa; $('bCont').onclick = continua; $('bRec').onclick = () => { comeca(); c.recomeca() }; $('bIni').onclick = inicio; $('bIni2').onclick = () => PUB.entre(c.slug, inicio); $('bOutra').onclick = () => PUB.entre(c.slug, () => { comeca(); c.outra ? c.outra(modo) : c.recomeca() }); $('bPart').onclick = () => c.envia && c.envia(modo) ? 0 : GOF.partilhar(c.partilha() + `\nhttps://gamesonfire.net/${c.slug}/`);
     addEventListener('keydown', e => { if (e.key === 'Escape') { if (!$('pMenu').hidden) continua(); else pausa() } }); document.addEventListener('visibilitychange', () => { if (document.hidden) pausa() });
     addEventListener('resize', tela); const s = getComputedStyle(document.documentElement); for (const k of ['bg', 'bg2', 'pa', 'ink', 'mut', 'line', 'c', 'c2']) NS.T[k] = s.getPropertyValue('--' + k).trim(); NS.T.claro = document.documentElement.dataset.tema === 'claro';
-    tela(); inicio(); if ('serviceWorker' in navigator) navigator.serviceWorker.register('../../sw.js').catch(() => {}) }
+    CASA.liga($('lInst')); tela(); inicio(); if ('serviceWorker' in navigator) navigator.serviceWorker.register('../../sw.js').catch(() => {}) }
   function tela() { const d = Math.min(2.5, devicePixelRatio || 1); NS.W = innerWidth; NS.H = innerHeight; cv.width = Math.round(NS.W * d); cv.height = Math.round(NS.H * d); cx.setTransform(d, 0, 0, d, 0, 0); C.mede(NS.W, NS.H); acorda() }
   const fecha = () => { for (const p of ['pIni', 'pMenu', 'pRes']) $(p).hidden = true };
   function comeca() { fecha(); NS.parado = false; GOF.inteiro(); cv.focus({ preventScroll: true }); acorda() }
