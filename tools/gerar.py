@@ -557,7 +557,7 @@ def estrelas():
 
 # Jogos rápidos que já têm endereço próprio no Cloudflare (slug.gamesonfire.net). Só entram aqui depois de o endereço abrir:
 # a partir daí, quem joga em gamesonfire.net é levado para lá com o progresso, e o jogo instala-se como app com o seu ícone.
-SUBDOMINIOS = []
+SUBDOMINIOS = ['telhados', 'blocos', 'cartas', 'planetas', 'biberoes', 'azulejos']
 
 # Ordem dos jogos em destaque no início. Os Jogos rápidos que aqui entram saem da secção de baixo, para não aparecerem duas vezes.
 TOPO = ['calor-invictus', 'telhados', 'skytravellers', 'human-kagoshico']
