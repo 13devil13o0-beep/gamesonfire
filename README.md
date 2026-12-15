@@ -1,6 +1,6 @@
 # Games on Fire
 
-Site que junta os nossos jogos: Skytravellers, Calor Invictus e Human Kagoshico. Cada jogo continua no seu endereço; este site mostra-os, explica-os e leva lá.
+Site que junta os nossos jogos: Calor Invictus, Skytravellers e Human Kagoshico. Cada jogo continua no seu endereço; este site mostra-os, explica-os e leva lá.
 
 O nome e o endereço vivem só em `tools/gerar.py` (`NOME` e `BASE`), como os textos e os jogos.
 

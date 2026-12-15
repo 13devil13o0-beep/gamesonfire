@@ -1,7 +1,7 @@
 {
  "name": "Games on Fire",
  "short_name": "Games on Fire",
- "description": "Os jogos grátis Games on Fire: Calor Invictus, Human Kagoshico e Skytravellers.",
+ "description": "Os jogos grátis Games on Fire: Calor Invictus, Skytravellers e Human Kagoshico.",
  "lang": "pt-PT",
  "start_url": "/",
  "scope": "/",
@@ -28,22 +28,22 @@
  ],
  "shortcuts": [
   {
-   "name": "Skytravellers",
-   "url": "https://skytravellers.gamesonfire.net",
+   "name": "Calor Invictus",
+   "url": "https://calor.gamesonfire.net",
    "icons": [
     {
-     "src": "/img/skytravellers-icone.png",
+     "src": "/img/calor-icone.png",
      "sizes": "128x128",
      "type": "image/png"
     }
    ]
   },
   {
-   "name": "Calor Invictus",
-   "url": "https://calor.gamesonfire.net",
+   "name": "Skytravellers",
+   "url": "https://skytravellers.gamesonfire.net",
    "icons": [
     {
-     "src": "/img/calor-icone.png",
+     "src": "/img/skytravellers-icone.png",
      "sizes": "128x128",
      "type": "image/png"
     }
