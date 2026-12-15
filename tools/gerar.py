@@ -190,6 +190,26 @@ RAPIDOS = [
         'saber': 'Todos os baralhos têm solução: foram resolvidos antes de entrarem no jogo e estão por ordem de dificuldade. O teu nível escolhe o seguinte, e desfazer é sempre de graça. Aqui não há fichas nem apostas.',
         'controlos': [('Mover cartas', 'clicar ou arrastar; ou 1 a 8 para a coluna e depois o destino', 'tocar ou arrastar'), ('Virar o monte', 'clicar, ou Espaço', 'tocar no monte'), ('Desfazer e dica', 'Z e H', 'botões em baixo'), ('Pausa', 'Esc', 'botão de pausa')],
     },
+    {
+        'slug': 'planetas', 'nome': 'Chuva de Planetas', 'cor': '#49b8ff', 'cor2': '#ffd25a', 'capa': 'img/planetas-capa.jpg',
+        'genero': 'Bolas da mesma cor', 'do': 'skytravellers', 'scripts': ['../../rapidos/estrelas.js', 'regras.js', 'jogo.js'],
+        'lema': 'Junta três planetas da mesma cor e abre caminho à Arca.',
+        'resumo': 'Chovem planetas em cima da Arca, a nave do Skytravellers. Dispara outro da mesma cor: três juntos rebentam, e tudo o que estava pendurado neles cai no vazio.',
+        'regras': [
+            'Arrasta o dedo para apontar e larga para disparar. O percurso mostra os ressaltos nas margens e onde o planeta vai pousar.',
+            'Três ou mais da mesma cor rebentam. Os que ficam sem apoio caem, e valem muito mais pontos.',
+            'Cada tiro que não rebenta nada gasta uma das bolinhas ao lado da nave. Sem bolinhas, a chuva desce uma linha; quando já não há mais chuva, desce o teto.',
+            'Por cada oito planetas que caem ganhas um cometa, que leva tudo à volta.',
+            'Se os planetas chegarem à linha tracejada, acabou. Nos níveis altos há mais cores e rochas, que só saem a cair.',
+        ],
+        'modos': [
+            ('Abrir caminho', 'Limpa o céu e passas à estrela seguinte, com um facto sobre ela. A dificuldade ajusta-se a ti, de Cadete até Lenda.'),
+            ('Desafio do dia', 'O mesmo céu e 40 tiros para toda a gente. Ganha quem fizer mais pontos.'),
+            ('Sem fim', 'A chuva nunca pára. Até onde chegas?'),
+        ],
+        'saber': 'As estrelas por onde passas são verdadeiras e as mesmas do Skytravellers. Os planetas desta chuva é que são inventados.',
+        'controlos': [('Apontar e disparar', 'rato, ou setas e Espaço', 'arrastar e largar'), ('Trocar de planeta', 'X', 'botão Trocar, ou tocar no seguinte'), ('Cometa', 'C', 'botão Cometa'), ('Pausa', 'Esc', 'botão de pausa')],
+    },
 ]
 
 # As três bolas do logótipo e dos ícones: ficam sempre iguais, seja qual for a ordem dos jogos.
