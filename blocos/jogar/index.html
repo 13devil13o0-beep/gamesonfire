@@ -14,10 +14,11 @@
 <meta name="apple-mobile-web-app-title" content="Porão da Arca">
 <script src="../../rapidos/subs.js"></script>
 <script src="../../rapidos/casa.js"></script>
+<script src="../../rapidos/lingua.js"></script>
 <link rel="stylesheet" href="../../rapidos/base.css">
 </head>
 <body>
-<canvas id="jogo" tabindex="0" role="application" aria-label="Porão da Arca. Teclas 1, 2 e 3 escolhem a caixa, as setas movem-na e Enter pousa-a."></canvas>
+<canvas id="jogo" tabindex="0" role="application" aria-label="Teclas 1, 2 e 3 escolhem a caixa, as setas movem-na e Enter pousa-a."></canvas>
 <header class="barra"><a class="ic" href="../" aria-label="Sair do jogo"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></a><b>Porão da Arca</b><span class="esp"></span><button class="ic" id="bMenu" type="button" aria-label="Pausa e opções"><svg viewBox="0 0 24 24"><path d="M9 5v14M15 5v14"/></svg></button></header>
 <div id="toast" role="status"></div><div class="sr" id="voz" aria-live="polite"></div>
 
@@ -51,7 +52,7 @@ const NV = GOF.nivel('blocos'), DIA = GOF.dia('blocos');
 const CARGAS = 20;   // o desafio do dia tem 20 cargas de três caixas, iguais para todos
 let REC = GOF.ler('blocos-rec', 0), EST = GOF.ler('blocos-est', 0);   // EST: em que estrela da rota vai a Arca
 const est = i => ESTRELAS[((i % ESTRELAS.length) + ESTRELAS.length) % ESTRELAS.length];
-const a_ = n => (n === 'Sol' ? 'ao ' : /^Estrela/.test(n) ? 'à ' : 'a ') + n;
+const a_ = n => !PT ? n : (n === 'Sol' ? 'ao ' : /^Estrela/.test(n) ? 'à ' : 'a ') + n;
 let V = null, R = Math.random, parado = true;
 
 // ---------- partida
@@ -72,7 +73,7 @@ function larga(i, x, y) {
   const g = P.pontos(f.n, n, V.seg); V.pts += g; V.linhas += n; V.carga += n;
   const agora = performance.now(); for (const [a, b] of f.c) ANIM.pousa[(y + b) * N + x + a] = agora;
   tom(150 + f.n * 8, .09, 'triangle', .22, 90); GOF.ruido(.05, .12, 900); GOF.vib(12);
-  if (n) { r.fora.forEach(([c, cor], k) => faisca(c, cor, k * 12)); for (let k = 0; k <= Math.min(5, n + V.seg); k++) tom(392 * 2 ** ([0, 4, 7, 12, 16, 19][k] / 12), .22, 'sine', .14, 0, k * .055); GOF.vib(n > 1 ? [25, 30, 45] : 30); texto('+' + g, x + f.w / 2, y + f.h / 2, n > 1 ? (n + ' linhas') : V.seg > 1 ? V.seg + ' seguidas' : ''); if (!V.vista) { V.vista = 1; GOF.guardar('blocos-dica', 2) } }
+  if (n) { r.fora.forEach(([c, cor], k) => faisca(c, cor, k * 12)); for (let k = 0; k <= Math.min(5, n + V.seg); k++) tom(392 * 2 ** ([0, 4, 7, 12, 16, 19][k] / 12), .22, 'sine', .14, 0, k * .055); GOF.vib(n > 1 ? [25, 30, 45] : 30); texto('+' + g, x + f.w / 2, y + f.h / 2, n > 1 ? $t`${n} linhas` : V.seg > 1 ? $t`${V.seg} seguidas` : ''); if (!V.vista) { V.vista = 1; GOF.guardar('blocos-dica', 2) } }
   else if (GOF.ler('blocos-dica', 0) < 1) GOF.guardar('blocos-dica', 1);
   if (V.carga >= q().meta) salto();
   if (V.acabou) return true;
@@ -84,34 +85,34 @@ function salto() {
   P.alija(V.t).forEach(([c, cor], k) => faisca(c, cor, k * 14)); const e = est(V.est);
   tom(90, .9, 'sawtooth', .12, 620); GOF.ruido(.8, .16, 1800); GOF.vib([40, 40, 80, 40, 160]);
   if (V.modo === 'via' && V.saltos >= P.SALTOS) return fim(true);
-  P.espalha(V.t, R, q().detritos); if (V.modo !== 'dia') GOF.toast('Chegámos ' + a_(e.n)); $('voz').textContent = 'Salto para ' + e.n; GOF.falar('Chegámos ' + a_(e.n) + '.') }
-function verFim() { if (P.acabou(V.t, V.ban)) { if (V.guincho > 0) { GOF.toast('Nada cabe. Usa o guincho para trocar a carga.'); ANIM.gui = performance.now() } else fim(false) } }
+  P.espalha(V.t, R, q().detritos); if (V.modo !== 'dia') GOF.toast($t`Chegámos ${a_(e.n)}`); $('voz').textContent = $t`Chegámos ${a_(e.n)}`; GOF.falar($t`Chegámos ${a_(e.n)}` + '.') }
+function verFim() { if (P.acabou(V.t, V.ban)) { if (V.guincho > 0) { GOF.toast($t`Nada cabe. Usa o guincho para trocar a carga.`); ANIM.gui = performance.now() } else fim(false) } }
 function guincho() { if (parado || V.acabou || V.guincho < 1) return; V.guincho--; V.ban = P.carga(V.t, R, q()); SEL = null; entra(); GOF.ruido(.25, .12, 700); salva(); verFim() }
 function fim(ganhou) {
   V.acabou = true; parado = true; let sub = null, rec = false;
   if (V.modo === 'via') sub = NV.fim(ganhou); if (V.modo === 'fim') { rec = V.pts > REC; if (rec) { REC = V.pts; GOF.guardar('blocos-rec', REC) } } if (V.modo === 'dia') DIA.fim(V.pts);
   salva(); if (!ganhou && V.modo !== 'dia') { tom(220, .5, 'sawtooth', .09, 70); GOF.vib([80, 60, 120]) }
   setTimeout(() => { const e = est(V.est), dia = V.modo === 'dia';
-    $('rT').textContent = V.modo === 'via' ? (ganhou ? 'Viagem cumprida' : 'O porão encheu') : dia ? 'Desafio de hoje feito' : rec ? 'Novo recorde!' : 'O porão encheu';
-    $('rP').textContent = sub ? `Subiste de nível: ${sub}!` : V.modo === 'via' ? (ganhou ? `A Arca chegou ${a_(e.n)}.` : `Fizeste ${V.saltos} de ${P.SALTOS} saltos. A próxima viagem acerta a dificuldade.`) : dia ? (DIA.seguidos() > 1 ? `${DIA.seguidos()} dias seguidos. Amanhã há outro.` : 'Amanhã há outro, igual para todos.') : `${V.saltos} ${V.saltos === 1 ? 'salto' : 'saltos'} sem parar.`;
-    $('rPts').textContent = num(V.pts); $('rL').textContent = V.linhas; $('rXt').textContent = V.modo === 'via' ? 'Nível' : dia ? 'Melhor de hoje' : 'Recorde'; $('rX').textContent = V.modo === 'via' ? NV.nome() : num(dia ? DIA.pts() : REC);
-    $('rF').hidden = !V.saltos; $('rF').children[0].textContent = e.n; $('rF').children[1].textContent = e.r;
-    $('bOutra').textContent = V.modo === 'via' ? (ganhou ? 'Próxima viagem' : 'Tentar de novo') : 'Jogar outra vez'; $('pRes').hidden = false; $('bOutra').focus({ preventScroll: true }) }, ganhou ? 1100 : 800) }
+    $('rT').textContent = V.modo === 'via' ? (ganhou ? $t`Viagem cumprida` : $t`O porão encheu`) : dia ? $t`Desafio de hoje feito` : rec ? $t`Novo recorde!` : $t`O porão encheu`;
+    $('rP').textContent = sub ? $t`Subiste de nível: ${sub}!` : V.modo === 'via' ? (ganhou ? $t`A Arca chegou ${a_(e.n)}.` : $t`Fizeste ${V.saltos} de ${P.SALTOS} saltos. A próxima viagem acerta a dificuldade.`) : dia ? (DIA.seguidos() > 1 ? $t`${DIA.seguidos()} dias seguidos. Amanhã há outro.` : $t`Amanhã há outro, igual para todos.`) : $t`Saltos sem parar: ${V.saltos}.`;
+    $('rPts').textContent = num(V.pts); $('rL').textContent = V.linhas; $('rXt').textContent = V.modo === 'via' ? $t`Nível` : dia ? $t`Melhor de hoje` : $t`Recorde`; $('rX').textContent = V.modo === 'via' ? NV.nome() : num(dia ? DIA.pts() : REC);
+    $('rF').hidden = !V.saltos || !e.r; $('rF').children[0].textContent = e.n; $('rF').children[1].textContent = e.r;
+    $('bOutra').textContent = V.modo === 'via' ? (ganhou ? $t`Próxima viagem` : $t`Tentar de novo`) : $t`Jogar outra vez`; $('pRes').hidden = false; $('bOutra').focus({ preventScroll: true }) }, ganhou ? 1100 : 800) }
 
 // ---------- painéis
 function inicio() {
   parado = true; fecha(); const g = GOF.ler('blocos-jogo', null), c = g && (g.modo !== 'dia' || g.dia === GOF.hoje()) ? g.modo : '';
-  $('tVia').textContent = c === 'via' ? 'Continuar viagem' : 'Começar viagem'; $('sVia').textContent = c === 'via' ? `salto ${g.saltos + 1} de ${P.SALTOS}` : `partida: ${est(EST).n}`;
-  $('sDia').textContent = c === 'dia' ? 'a meio' : DIA.feito() ? num(DIA.pts()) + ' pontos hoje' : DIA.seguidos() ? DIA.seguidos() + (DIA.seguidos() > 1 ? ' dias seguidos' : ' dia seguido') : 'igual para todos'; $('sFim').textContent = c === 'fim' ? 'a meio' : REC ? 'recorde ' + num(REC) : '';
+  $('tVia').textContent = c === 'via' ? $t`Continuar viagem` : $t`Começar viagem`; $('sVia').textContent = c === 'via' ? $t`salto ${g.saltos + 1} de ${P.SALTOS}` : $t`partida: ${est(EST).n}`;
+  $('sDia').textContent = c === 'dia' ? $t`a meio` : DIA.feito() ? $t`${num(DIA.pts())} pontos hoje` : DIA.seguidos() ? DIA.seguidos() > 1 ? $t`${DIA.seguidos()} dias seguidos` : $t`1 dia seguido` : $t`igual para todos`; $('sFim').textContent = c === 'fim' ? $t`a meio` : REC ? $t`recorde ${num(REC)}` : '';
   pintaNivel(); $('pIni').hidden = false }
-function pintaNivel() { $('nN').textContent = NV.nome(); $('nP').textContent = NV.D.modo !== 'auto' ? 'O nível só sobe na Automática' : NV.seguinte() ? 'a caminho de ' + NV.seguinte() : 'o nível mais alto'; $('nB').style.width = Math.round(NV.caminho() * 100) + '%'; for (const b of $('nM').children) b.setAttribute('aria-pressed', String(b.dataset.m === NV.D.modo)) }
-function pausa() { if (parado) return; parado = true; solta(); for (const b of $('mO').children) b.setAttribute('aria-pressed', String(GOF.op[b.dataset.o])); $('mT').textContent = { via: `Viagem: salto ${V.saltos + 1} de ${P.SALTOS}`, dia: 'Desafio do dia', fim: 'Sem fim' }[V.modo]; $('bRec').hidden = V.modo === 'dia'; $('pMenu').hidden = false; $('bCont').focus({ preventScroll: true }) }
+function pintaNivel() { $('nN').textContent = NV.nome(); $('nP').textContent = NV.D.modo !== 'auto' ? $t`O nível só sobe na Automática` : NV.seguinte() ? $t`a caminho de ${NV.seguinte()}` : $t`o nível mais alto`; $('nB').style.width = Math.round(NV.caminho() * 100) + '%'; for (const b of $('nM').children) b.setAttribute('aria-pressed', String(b.dataset.m === NV.D.modo)) }
+function pausa() { if (parado) return; parado = true; solta(); for (const b of $('mO').children) b.setAttribute('aria-pressed', String(GOF.op[b.dataset.o])); $('mT').textContent = { via: $t`Viagem: salto ${V.saltos + 1} de ${P.SALTOS}`, dia: $t`Desafio do dia`, fim: $t`Sem fim` }[V.modo]; $('bRec').hidden = V.modo === 'dia'; $('pMenu').hidden = false; $('bCont').focus({ preventScroll: true }) }
 function joga(modo) { const g = GOF.ler('blocos-jogo', null); if (g && g.modo === modo && (modo !== 'dia' || g.dia === GOF.hoje())) retoma(g); else nova(modo) }
 $('bVia').onclick = () => joga('via'); $('bDia').onclick = () => joga('dia'); $('bFim').onclick = () => joga('fim');
 for (const b of $('nM').children) b.onclick = () => { NV.modo(b.dataset.m); pintaNivel() };
 for (const b of $('mO').children) b.onclick = () => b.setAttribute('aria-pressed', String(GOF.opcao(b.dataset.o)));
 $('bMenu').onclick = pausa; $('bCont').onclick = () => { fecha(); parado = false; cv.focus({ preventScroll: true }); acorda() }; $('bRec').onclick = () => nova(V.modo); $('bIni').onclick = inicio; $('bIni2').onclick = () => PUB.entre('blocos', inicio); $('bOutra').onclick = () => PUB.entre('blocos', () => nova(V.modo));
-$('bPart').onclick = () => GOF.partilhar(`Porão da Arca${V.modo === 'dia' ? ' · desafio de ' + V.dia.split('-').reverse().join('/') : ''}\n${num(V.pts)} pontos, ${V.linhas} linhas, ${V.saltos} ${V.saltos === 1 ? 'salto' : 'saltos'}\nhttps://gamesonfire.net/blocos/`);
+$('bPart').onclick = () => GOF.partilhar('Porão da Arca' + (V.modo === 'dia' ? ' · ' + $t`desafio de ${PT ? V.dia.split('-').reverse().join('/') : new Date(V.dia + 'T12:00:00').toLocaleDateString(LOCAIS[LANG])}` : '') + '\n' + $t`Pontos` + ': ' + num(V.pts) + ' · ' + $t`Linhas` + ': ' + V.linhas + ' · ' + $t`Saltos` + ': ' + V.saltos + '\n' + (PT ? 'https://gamesonfire.net/blocos/' : CASA.url('blocos')));
 
 // ---------- disposição
 let W = 0, H = 0, L = {};
@@ -171,7 +172,7 @@ function desenha() { vivo = 0; const t = performance.now(), calmo = GOF.calmo(),
   // cabeçalho: de que estrela para que estrela, carga do núcleo e pontos
   const meta = q().meta, e0 = est(V.est), e1 = est(V.est + 1); cx.textBaseline = 'alphabetic'; cx.textAlign = 'left'; cx.fillStyle = T.mut; cx.font = '600 14px system-ui,sans-serif';
   const pt = num(V.pts); cx.textAlign = 'right'; cx.fillStyle = T.ink; cx.font = '800 24px system-ui,sans-serif'; cx.fillText(pt, L.hx + L.hw, L.hy + 22); const lp = cx.measureText(pt).width; cx.textAlign = 'left';
-  const rot = V.modo === 'dia' ? `Carga ${V.cargas} de ${CARGAS}` : V.modo === 'fim' ? `Salto ${V.saltos + 1}` : `Salto ${Math.min(P.SALTOS, V.saltos + 1)} de ${P.SALTOS}`; cx.fillStyle = T.mut; cx.font = '600 13px system-ui,sans-serif'; cx.fillText(rot, L.hx, L.hy + 8, L.hw - lp - 10); cx.fillStyle = T.ink; cx.font = '700 15px system-ui,sans-serif'; cx.fillText(V.modo === 'dia' ? 'Núcleo de salto' : 'Rumo ' + a_(e1.n), L.hx, L.hy + 27, L.hw - lp - 10);
+  const rot = V.modo === 'dia' ? $t`Carga ${V.cargas} de ${CARGAS}` : V.modo === 'fim' ? $t`Salto ${V.saltos + 1}` : $t`Salto ${Math.min(P.SALTOS, V.saltos + 1)} de ${P.SALTOS}`; cx.fillStyle = T.mut; cx.font = '600 13px system-ui,sans-serif'; cx.fillText(rot, L.hx, L.hy + 8, L.hw - lp - 10); cx.fillStyle = T.ink; cx.font = '700 15px system-ui,sans-serif'; cx.fillText(V.modo === 'dia' ? $t`Núcleo de salto` : PT ? 'Rumo ' + a_(e1.n) : $t`Rumo a ${e1.n}`, L.hx, L.hy + 27, L.hw - lp - 10);
   { const g = 3, w = (L.hw - g * (meta - 1)) / meta; for (let i = 0; i < meta; i++) { rr(L.hx + i * (w + g), L.hy + 37, w, 10, 4); cx.fillStyle = i < V.carga ? '#c79bff' : T.line; cx.fill() } }
   // porão
   rr(bx - 5, by - 5, B + 10, B + 10, 12); cx.fillStyle = T.pa; cx.fill(); cx.strokeStyle = T.claro ? '#9aa3c9' : '#3a4470'; cx.lineWidth = 2; cx.stroke();
@@ -188,15 +189,15 @@ function desenha() { vivo = 0; const t = performance.now(), calmo = GOF.calmo(),
   V.ban.forEach((p, i) => { const s = L.s[i]; if (!p || (ARR && ARR.i === i)) return; const f = F[p.f], g = Math.min(c * .62, (s.w - 14) / Math.max(3, f.w), (s.h - 10) / Math.max(3, f.h)), k = cl((t - ANIM.ban - i * 60) / 220, 0, 1), o = calmo ? 1 : 1 - (1 - k) ** 3; if (k < 1) mexe = true;
     const nao = !P.cabe(V.t, f); cx.save(); cx.globalAlpha = nao ? .32 : 1; forma(p, s.x + s.w / 2 - f.w * g / 2, s.y + s.h / 2 - f.h * g / 2 + (1 - o) * 40, g, o); cx.restore(); if (SEL && SEL.i === i) { rr(s.x + 3, s.y + 2, s.w - 6, s.h - 4, 10); cx.strokeStyle = '#5fd4ff'; cx.lineWidth = 2; cx.stroke() } });
   // guincho
-  { const w = L.gw, pu = t - ANIM.gui < 1800 && V.guincho > 0 ? .5 + .5 * Math.sin(t / 110) : 0; if (pu) mexe = true; rr(L.gx, L.gy, w, 44, 12); cx.fillStyle = pu ? `rgba(255,176,46,${.25 + pu * .4})` : T.pa; cx.fill(); cx.strokeStyle = T.line; cx.lineWidth = 1; cx.stroke(); cx.globalAlpha = V.guincho ? 1 : .55; cx.fillStyle = T.ink; cx.font = '700 15px system-ui,sans-serif'; cx.textAlign = 'center'; cx.fillText(`Guincho: trocar carga · ${V.guincho}`, L.gx + w / 2, L.gy + 27, w - 16); cx.globalAlpha = 1; cx.textAlign = 'left' }
+  { const w = L.gw, pu = t - ANIM.gui < 1800 && V.guincho > 0 ? .5 + .5 * Math.sin(t / 110) : 0; if (pu) mexe = true; rr(L.gx, L.gy, w, 44, 12); cx.fillStyle = pu ? `rgba(255,176,46,${.25 + pu * .4})` : T.pa; cx.fill(); cx.strokeStyle = T.line; cx.lineWidth = 1; cx.stroke(); cx.globalAlpha = V.guincho ? 1 : .55; cx.fillStyle = T.ink; cx.font = '700 15px system-ui,sans-serif'; cx.textAlign = 'center'; cx.fillText($t`Guincho: trocar carga · ${V.guincho}`, L.gx + w / 2, L.gy + 27, w - 16); cx.globalAlpha = 1; cx.textAlign = 'left' }
   // dica de mão só até se perceber
-  const dc = GOF.ler('blocos-dica', 0); if (!parado && !ARR && dc < 2 && !(V.vista)) { const m = dc < 1 ? 'Arrasta a carga para o porão' : 'Enche uma linha ou uma coluna'; cx.font = '700 16px system-ui,sans-serif'; cx.textAlign = 'center'; const w = Math.min(B - 10, cx.measureText(m).width + 28); rr(bx + B / 2 - w / 2, by + B - 46, w, 36, 10); cx.fillStyle = 'rgba(7,9,26,.86)'; cx.fill(); cx.fillStyle = '#fff'; cx.fillText(m, bx + B / 2, by + B - 22, w - 16); cx.textAlign = 'left';
+  const dc = GOF.ler('blocos-dica', 0); if (!parado && !ARR && dc < 2 && !(V.vista)) { const m = dc < 1 ? $t`Arrasta a carga para o porão` : $t`Enche uma linha ou uma coluna`; cx.font = '700 16px system-ui,sans-serif'; cx.textAlign = 'center'; const w = Math.min(B - 10, cx.measureText(m).width + 28); rr(bx + B / 2 - w / 2, by + B - 46, w, 36, 10); cx.fillStyle = 'rgba(7,9,26,.86)'; cx.fill(); cx.fillStyle = '#fff'; cx.fillText(m, bx + B / 2, by + B - 22, w - 16); cx.textAlign = 'left';
     if (dc < 1 && !calmo) { mexe = true; const s = L.s[1], k = (t / 1500) % 1, u = k < .7 ? k / .7 : 1, x0 = s.x + s.w / 2, y0 = s.y + s.h / 2, x1 = bx + B / 2, y1 = by + B * .45, z = u * u * (3 - 2 * u); cx.globalAlpha = k > .85 ? (1 - k) / .15 : 1; cx.beginPath(); cx.arc(x0 + (x1 - x0) * z, y0 + (y1 - y0) * z, 15, 0, 7); cx.fillStyle = 'rgba(255,255,255,.85)'; cx.fill(); cx.strokeStyle = 'rgba(7,9,26,.6)'; cx.lineWidth = 2; cx.stroke(); cx.globalAlpha = 1 } }
   // pontos ganhos
   ANIM.x = ANIM.x.filter(f => t - f.t0 < 1000); cx.textAlign = 'center'; for (const f of ANIM.x) { mexe = true; const k = (t - f.t0) / 1000, x = cl(bx + f.x * c, bx + 60, bx + B - 60), y = by + f.y * c - (calmo ? 0 : k * 40); cx.globalAlpha = k > .6 ? (1 - k) / .4 : 1; cx.lineWidth = 5; cx.strokeStyle = 'rgba(7,9,26,.85)'; cx.fillStyle = '#fff'; cx.font = '850 30px system-ui,sans-serif'; cx.strokeText(f.t, x, y); cx.fillText(f.t, x, y); if (f.s) { cx.font = '750 17px system-ui,sans-serif'; cx.strokeText(f.s, x, y + 22); cx.fillStyle = '#ffd37a'; cx.fillText(f.s, x, y + 22) } } cx.globalAlpha = 1; cx.textAlign = 'left';
   if (ARR) { const p = V.ban[ARR.i], f = F[p.f], k = cl((t - ARR.t) / 120, 0, 1); if (k < 1) mexe = true; const g = c * (.62 + .38 * k); forma(p, ARR.px - f.w * g / 2, ARR.py - f.h * g / 2, g, .95) }
   if (mexe) acorda() }
-{ const d = document.createElement('div'); d.className = 'col'; d.style.marginTop = '9px'; document.querySelector('#pIni .col').after(d); CASA.liga(d) } cores(); mede(); inicio(); if ('serviceWorker' in navigator) navigator.serviceWorker.register('../../sw.js').catch(() => {});
+{ const d = document.createElement('div'); d.className = 'col'; d.style.marginTop = '9px'; document.querySelector('#pIni .col').after(d); CASA.liga(d); LINGUA.dom(document.body); LINGUA.liga(document.querySelector('#pIni .cx')); if (!PT) document.title = 'Porão da Arca | Games on Fire' } cores(); mede(); inicio(); if ('serviceWorker' in navigator) navigator.serviceWorker.register('../../sw.js').catch(() => {});
 window.__porao = { get V() { return V }, get L() { return L }, larga, guincho, nova, fim, F, NV, acorda };
 }
 </script>
