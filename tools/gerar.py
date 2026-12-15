@@ -149,6 +149,7 @@ JOGOS = [
 # Todos usam a base comum em rapidos/ (nível do perito, desafio do dia, som e painéis).
 RAPIDOS = [
     {
+        'mao': True,      # o jogo tem a sua própria página em blocos/jogar/index.html
         'slug': 'blocos', 'nome': 'Porão da Arca', 'cor': '#ffb02e', 'capa': 'img/blocos-capa.jpg',
         'genero': 'Encaixar blocos', 'do': 'skytravellers',
         'lema': 'Arruma a carga da Arca e salta de estrela em estrela.',
@@ -167,6 +168,27 @@ RAPIDOS = [
         ],
         'saber': 'As estrelas da rota são verdadeiras e vêm por ordem de distância ao Sol, com um facto sobre cada uma no fim da viagem. São as mesmas que visitas no Skytravellers.',
         'controlos': [('Pousar a carga', 'arrastar com o rato, ou 1, 2, 3, setas e Enter', 'arrastar com o dedo'), ('Trocar a carga', 'G', 'botão Guincho'), ('Pausa', 'Esc', 'botão de pausa')],
+    },
+    {
+        'slug': 'cartas', 'nome': 'Cartas na Tasca', 'cor': '#ff4fa3', 'cor2': '#2fd6c4', 'capa': 'img/cartas-capa.jpg',
+        'genero': 'FreeCell e Paciência', 'do': 'calor-invictus', 'scripts': ['regras.js', 'baralhos.js', 'jogo.js'],
+        'lema': 'FreeCell e Paciência numa tasca das Sete Colinas.',
+        'resumo': 'A polícia do Calor Invictus anda à tua procura e tu estás escondido numa tasca, a jogar às cartas. Cada naipe arrumado tira-te uma estrela de procurado.',
+        'partida': '3 a 10 minutos',
+        'regras': [
+            'O objetivo é o mesmo nos dois jogos: arrumar os quatro naipes, do ás ao rei, nos quatro lugares de cima.',
+            'Nas colunas, as cartas põem-se por ordem a descer e com as cores alternadas: um 7 preto em cima de um 8 vermelho.',
+            'Na Paciência, vira o monte para teres cartas novas. Uma coluna vazia só recebe um rei.',
+            'No FreeCell, todas as cartas estão à vista e há casas livres onde podes guardar uma carta de cada vez.',
+            'Toca numa carta e ela vai para o melhor sítio, ou arrasta-a tu. As que já não fazem falta arrumam-se sozinhas.',
+        ],
+        'modos': [
+            ('Paciência', 'O clássico. Começa a virar uma carta de cada vez e, nos níveis altos, passa a virar três.'),
+            ('FreeCell', 'Só conta a cabeça, não a sorte: tudo está à vista. Nos níveis altos há menos uma casa livre.'),
+            ('Desafio do dia', 'O mesmo baralho para toda a gente, um dia FreeCell e no outro Paciência. Conta o tempo e as jogadas.'),
+        ],
+        'saber': 'Todos os baralhos têm solução: foram resolvidos antes de entrarem no jogo e estão por ordem de dificuldade. O teu nível escolhe o seguinte, e desfazer é sempre de graça. Aqui não há fichas nem apostas.',
+        'controlos': [('Mover cartas', 'clicar ou arrastar; ou 1 a 8 para a coluna e depois o destino', 'tocar ou arrastar'), ('Virar o monte', 'clicar, ou Espaço', 'tocar no monte'), ('Desfazer e dica', 'Z e H', 'botões em baixo'), ('Pausa', 'Esc', 'botão de pausa')],
     },
 ]
 
@@ -380,7 +402,7 @@ def pagina_rapido(j):
 <section class="jogo-hero"><div>
   <div class="gen" style="color:var(--ct);font-weight:800;text-transform:uppercase;letter-spacing:.07em;font-size:14px">{e(j['genero'])} · Jogo rápido</div>
   <h1>{e(j['nome'])}</h1><p class="lead mut" style="font-size:19px">{e(j['resumo'])}</p>
-  <dl class="ficha"><dt>Preço</dt><dd>Grátis, sem conta</dd><dt>Idade</dt><dd>Para todas as idades</dd><dt>Partida</dt><dd>2 a 5 minutos</dd></dl>
+  <dl class="ficha"><dt>Preço</dt><dd>Grátis, sem conta</dd><dt>Idade</dt><dd>Para todas as idades</dd><dt>Partida</dt><dd>{j.get('partida', '2 a 5 minutos')}</dd></dl>
   <a class="bt p g" href="jogar/">Jogar agora</a></div>
   <a href="jogar/" aria-label="Jogar {e(j['nome'])}"><img class="capa" src="{r}{j['capa']}" alt="{e(j['nome'])}" width="1200" height="630"></a></section></div>
 <section class="b" style="--c:{j['cor']}"><div class="w texto" style="margin-left:auto;margin-right:auto;max-width:1120px"><h2>Como se joga</h2><ol class="passos" style="max-width:760px">{regras}</ol></div></section>
@@ -393,6 +415,32 @@ def pagina_rapido(j):
           "image": f"{BASE}/{j['capa']}", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}
     return pagina(f"{j['slug']}/", f"{j['nome']} — {j['lema']} | {NOME}", j['resumo'], corpo, imagem=j['capa'],
                   extra_head=f'<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>\n')
+
+
+def casca(j):
+    """A página do jogo em si: só a base comum e os ficheiros dele. O resto monta-se em rapidos/ecra.js."""
+    s = ''.join(f'<script src="{x}"></script>\n' for x in ['../../rapidos/base.js', '../../rapidos/ecra.js'] + j['scripts'])
+    return f"""<!doctype html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>{e(j['nome'])} — jogar | {NOME}</title>
+<meta name="description" content="{e(j['lema'])}">
+<meta name="robots" content="noindex">
+<link rel="canonical" href="{BASE}/{j['slug']}/">
+<meta name="theme-color" content="#07091a">
+<script>(function(){{var t;try{{t=localStorage.getItem("gof-tema")}}catch(e){{}}if(t!=="claro"&&t!=="escuro")t=matchMedia("(prefers-color-scheme: light)").matches?"claro":"escuro";document.documentElement.dataset.tema=t;document.querySelector("meta[name=theme-color]").content=t==="claro"?"#eef0fa":"#07091a"}})()</script>
+<link rel="icon" type="image/png" href="../../img/favicon.png">
+<link rel="apple-touch-icon" href="../../img/icone-180.png">
+<link rel="manifest" href="../../manifest.webmanifest">
+<link rel="stylesheet" href="../../rapidos/base.css">
+<style>:root{{--c:{j['cor']};--c2:{j['cor2']}}}</style>
+</head>
+<body>
+{s}</body>
+</html>
+"""
 
 
 def estrelas():
@@ -750,6 +798,8 @@ def main():
         escrever(f'jogos/{j["slug"]}/index.html', pagina_jogo(j))
     for j in RAPIDOS:
         escrever(f'{j["slug"]}/index.html', pagina_rapido(j))
+        if not j.get('mao'):
+            escrever(f'{j["slug"]}/jogar/index.html', casca(j))
     escrever('rapidos/estrelas.js', estrelas())
     escrever('aprender/index.html', aprender())
     escrever('sobre/index.html', sobre())
