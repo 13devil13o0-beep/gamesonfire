@@ -1,0 +1,7 @@
+// Carreiras simuladas do Painel de Azulejos. Quanto mais depressa caem as peças, mais o jogador se engana.
+global.window = global; global.addEventListener = () => {}; global.localStorage = { getItem: () => null, setItem() {} };
+const G = require('../rapidos/base.js'), A = require('../azulejos/jogar/regras.js'), R = Math.random;
+function partida(d, erro) { const q = A.dif(d), g = A.parede(R, q); let l = 0, f = -1, n = 0; const e = erro * (.95 / q.passo) ** .75; while (n++ < 400) { f = A.escolhe(g, R, q, f); const m = A.melhor(g, f, R, e * 10); if (!m) return { v: 0, n, l }; const a = A.assenta(g, m.p); l += a.L.length; if (l >= q.meta) return { v: 1, n, l }; if (a.fora) return { v: 0, n, l } } return { v: 0, n, l } }
+const J = [['perito', .35], ['bom', .7], ['mediano', 1.2], ['fraco', 2], ['muito fraco', 3.2]];
+for (const d of [0, .25, .5, .75, 1]) console.log(d, A.dif(d).passo.toFixed(2) + 's', J.map(([n, e]) => { let w = 0, s = 0; for (let i = 0; i < 80; i++) { const r = partida(d, e); w += r.v; s += r.n } return n + ' ' + Math.round(w / .8) + '% ' + Math.round(s / 80) + 'p' }).join(' | '));
+for (const [n, e] of J) { const L = G.nivel('x'), H = []; for (let i = 0; i < 80; i++) { const v = partida(L.dif(), e).v; H.push(v); L.fim(v) } const p = a => Math.round(a.reduce((x, y) => x + y, 0) / a.length * 100) + '%'; console.log(n, '| 1-20', p(H.slice(0, 20)), '| 21-80', p(H.slice(20)), '| g', L.D.g.toFixed(2), L.nome()) }

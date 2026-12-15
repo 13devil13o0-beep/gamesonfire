@@ -230,6 +230,26 @@ RAPIDOS = [
         'saber': 'Todas as misturas têm solução: o jogo resolve-as antes de as mostrar. Cada sabor tem a sua cor e o seu desenho, para quem não distingue bem as cores.',
         'controlos': [('Verter', 'clicar em dois biberões, ou 1 a 9, 0, A, B e C', 'tocar em dois biberões'), ('Desfazer', 'Z', 'botão Desfazer'), ('Biberão extra', 'X', 'botão Mais um biberão'), ('Pausa', 'Esc', 'botão de pausa')],
     },
+    {
+        'slug': 'azulejos', 'nome': 'Painel de Azulejos', 'cor': '#f0b93a', 'cor2': '#5f9bea', 'capa': 'img/azulejos-capa.jpg',
+        'genero': 'Peças que caem', 'do': 'calor-invictus', 'scripts': ['regras.js', 'paineis.js', 'jogo.js'],
+        'lema': 'Encaixa azulejos e destapa os painéis antigos da cidade.',
+        'resumo': 'Nas paredes das Sete Colinas, a cidade do Calor Invictus, há painéis escondidos. Encaixa os azulejos que caem: cada linha cheia destapa mais um bocado do desenho.',
+        'regras': [
+            'As peças caem uma a uma. Arrasta para as mover, toca para as rodar e puxa depressa para baixo para as largar.',
+            'Quando uma linha fica cheia de ponta a ponta, sai da parede e destapa um bocado do painel.',
+            'Várias linhas de uma vez, ou em peças seguidas, valem mais pontos.',
+            'Podes guardar uma peça para mais tarde e trocar com ela uma vez por jogada.',
+            'Se a parede encher até acima, acabou. Nos níveis altos as peças caem mais depressa e a parede já vem com azulejos partidos.',
+        ],
+        'modos': [
+            ('Restaurar painel', 'Destapa o desenho inteiro e passas ao seguinte: o elétrico, a caravela, a guitarra, a sardinha e outros. A dificuldade ajusta-se a ti.'),
+            ('Desafio do dia', 'As mesmas 60 peças para toda a gente. Ganha quem fizer mais pontos.'),
+            ('Sem fim', 'Painel atrás de painel, cada vez mais depressa.'),
+        ],
+        'saber': 'Os oito painéis foram desenhados para este jogo, a pensar nos azulejos azuis e brancos das ruas de Lisboa.',
+        'controlos': [('Mover', 'setas para os lados', 'arrastar'), ('Rodar', 'seta para cima', 'tocar, ou botão Rodar'), ('Descer e largar', 'seta para baixo e Espaço', 'arrastar, puxar depressa ou botão Largar'), ('Guardar a peça', 'C', 'botão Guardar'), ('Pausa', 'Esc', 'botão de pausa')],
+    },
 ]
 
 # As três bolas do logótipo e dos ícones: ficam sempre iguais, seja qual for a ordem dos jogos.

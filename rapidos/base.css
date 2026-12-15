@@ -31,3 +31,4 @@ body{background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,-apple-syste
 .pe .bt{pointer-events:auto;background:var(--pa);min-width:104px;min-height:44px;font-size:15px;padding:0 12px}.pe .bt svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.pe .bt.luz{background:var(--c);color:#140d00}.pe .bt:disabled{opacity:.45}
 @media(max-height:480px) and (orientation:landscape){.pe{left:auto;top:52px;flex-direction:column;justify-content:center;padding-left:0}}
 @media(max-width:360px){.barra b{font-size:15px}#hud{font-size:14px;gap:7px}}
+@media(max-width:360px){.pe{gap:6px;padding-left:8px;padding-right:8px}.pe .bt{min-width:92px;padding:0 8px;font-size:14px}}
