@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Porão da Arca — jogar | Games on Fire</title>
+<meta name="description" content="Arruma a carga da Arca, enche linhas e salta de estrela em estrela.">
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://gamesonfire.net/blocos/">
+<meta name="theme-color" content="#07091a">
+<script>(function(){var t;try{t=localStorage.getItem("gof-tema")}catch(e){}if(t!=="claro"&&t!=="escuro")t=matchMedia("(prefers-color-scheme: light)").matches?"claro":"escuro";document.documentElement.dataset.tema=t;document.querySelector("meta[name=theme-color]").content=t==="claro"?"#eef0fa":"#07091a"})()</script>
+<link rel="icon" type="image/png" href="../../img/favicon.png">
+<link rel="apple-touch-icon" href="../../img/icone-180.png">
+<link rel="manifest" href="../../manifest.webmanifest">
+<link rel="stylesheet" href="../../rapidos/base.css">
+</head>
+<body>
+<canvas id="jogo" tabindex="0" role="application" aria-label="Porão da Arca. Teclas 1, 2 e 3 escolhem a caixa, as setas movem-na e Enter pousa-a."></canvas>
+<header class="barra"><a class="ic" href="../" aria-label="Sair do jogo"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></a><b>Porão da Arca</b><span class="esp"></span><button class="ic" id="bMenu" type="button" aria-label="Pausa e opções"><svg viewBox="0 0 24 24"><path d="M9 5v14M15 5v14"/></svg></button></header>
+<div id="toast" role="status"></div><div class="sr" id="voz" aria-live="polite"></div>
+
+<div class="veu" id="pIni"><div class="cx">
+  <h1>Porão da Arca</h1><p>Arruma a carga, enche linhas e salta para a próxima estrela.</p>
+  <div class="col"><button class="bt p e" id="bVia" type="button"><span id="tVia">Começar viagem</span><small id="sVia"></small></button>
+  <button class="bt e" id="bDia" type="button"><span>Desafio do dia</span><small id="sDia"></small></button>
+  <button class="bt e" id="bFim" type="button"><span>Sem fim</span><small id="sFim"></small></button></div>
+  <div class="niv"><div class="cab"><b id="nN"></b><span id="nP"></span></div><div class="pb"><i id="nB"></i></div>
+  <div class="seg" id="nM" role="group" aria-label="Dificuldade"><button type="button" data-m="auto">Automática</button><button type="button" data-m="facil">Fácil</button><button type="button" data-m="normal">Normal</button></div></div>
+</div></div>
+
+<div class="veu" id="pMenu" hidden><div class="cx"><h2>Pausa</h2><p id="mT"></p>
+  <div class="seg" id="mO" role="group" aria-label="Opções" style="margin:0 0 12px"><button type="button" data-o="som">Som</button><button type="button" data-o="voz">Voz</button><button type="button" data-o="vib">Vibração</button></div>
+  <div class="col du"><button class="bt p" id="bCont" type="button">Continuar</button><button class="bt" id="bRec" type="button">Recomeçar</button><button class="bt" id="bIni" type="button">Mudar de modo</button></div></div></div>
+
+<div class="veu" id="pRes" hidden><div class="cx"><h2 id="rT"></h2><p id="rP"></p>
+  <div class="nums"><div><small>Pontos</small><strong id="rPts"></strong></div><div><small>Linhas</small><strong id="rL"></strong></div><div><small id="rXt">Recorde</small><strong id="rX"></strong></div></div>
+  <div class="facto" id="rF"><b></b><span></span></div>
+  <div class="col du"><button class="bt p" id="bOutra" type="button"></button><button class="bt" id="bPart" type="button">Partilhar</button><button class="bt" id="bIni2" type="button">Mudar de modo</button></div></div></div>
+
+<script src="../../rapidos/base.js"></script>
+<script src="../../rapidos/estrelas.js"></script>
+<script src="regras.js"></script>
+<script>
+{
+const { $, cl, num, tom } = GOF, P = PORAO, N = P.N, F = P.FORMAS, cv = $('jogo'), cx = cv.getContext('2d');
+const COR = ['', '#ffb02e', '#5fd4ff', '#ff6f91', '#8f7bff', '#4fd39a', '#ff8a4c'];
+const NV = GOF.nivel('blocos'), DIA = GOF.dia('blocos');
+const CARGAS = 20;   // o desafio do dia tem 20 cargas de três caixas, iguais para todos
+let REC = GOF.ler('blocos-rec', 0), EST = GOF.ler('blocos-est', 0);   // EST: em que estrela da rota vai a Arca
+const est = i => ESTRELAS[((i % ESTRELAS.length) + ESTRELAS.length) % ESTRELAS.length];
+const a_ = n => (n === 'Sol' ? 'ao ' : /^Estrela/.test(n) ? 'à ' : 'a ') + n;
+let V = null, R = Math.random, parado = true;
+
+// ---------- partida
+function q() { return V.modo === 'dia' ? { ajuda: 0, grande: -.05, meta: 5, presas: 0, detritos: 0 } : P.dif(V.modo === 'fim' ? Math.min(1, .15 + V.saltos * .075) : V.d) }
+function nova(modo) {
+  V = { modo, d: NV.dif(), t: Array(64).fill(0), ban: [], pts: 0, linhas: 0, carga: 0, saltos: 0, guincho: modo === 'dia' ? 2 : 1, seg: 0, est: modo === 'via' ? EST : 0, dia: GOF.hoje(), rng: 0 };
+  R = modo === 'dia' ? GOF.acaso(GOF.semente('porao-' + V.dia)) : Math.random;
+  P.espalha(V.t, R, q().presas, true); V.ban = P.carga(V.t, R, q()); V.cargas = 1; entra(); salva(); comeca() }
+function salva() { if (V) { if (V.modo === 'dia') V.rng = R.estado(); GOF.guardar('blocos-jogo', V.acabou ? null : V) } }
+function retoma(v) { V = v; R = V.modo === 'dia' ? GOF.acaso(V.rng) : Math.random; entra(); comeca() }
+function comeca() { fecha(); parado = false; SEL = null; GOF.inteiro(); cv.focus({ preventScroll: true }); acorda() }
+function fecha() { for (const p of ['pIni', 'pMenu', 'pRes']) $(p).hidden = true }
+function entra() { ANIM.ban = performance.now(); tom(240, .09, 'square', .04, 180) }
+
+function larga(i, x, y) {
+  const p = V.ban[i], f = F[p.f]; if (!P.cabeEm(V.t, f, x, y)) return false;
+  const r = P.pousa(V.t, f, x, y, p.cor), n = r.L.length; V.ban[i] = null; V.seg = n ? V.seg + 1 : 0;
+  const g = P.pontos(f.n, n, V.seg); V.pts += g; V.linhas += n; V.carga += n;
+  const agora = performance.now(); for (const [a, b] of f.c) ANIM.pousa[(y + b) * N + x + a] = agora;
+  tom(150 + f.n * 8, .09, 'triangle', .22, 90); GOF.ruido(.05, .12, 900); GOF.vib(12);
+  if (n) { r.fora.forEach(([c, cor], k) => faisca(c, cor, k * 12)); for (let k = 0; k <= Math.min(5, n + V.seg); k++) tom(392 * 2 ** ([0, 4, 7, 12, 16, 19][k] / 12), .22, 'sine', .14, 0, k * .055); GOF.vib(n > 1 ? [25, 30, 45] : 30); texto('+' + g, x + f.w / 2, y + f.h / 2, n > 1 ? (n + ' linhas') : V.seg > 1 ? V.seg + ' seguidas' : ''); if (!V.vista) { V.vista = 1; GOF.guardar('blocos-dica', 2) } }
+  else if (GOF.ler('blocos-dica', 0) < 1) GOF.guardar('blocos-dica', 1);
+  if (V.carga >= q().meta) salto();
+  if (V.acabou) return true;
+  if (!V.ban.some(Boolean)) { if (V.modo === 'dia' && V.cargas >= CARGAS) { fim(true); return true } V.cargas++; V.ban = P.carga(V.t, R, q()); entra() }
+  salva(); verFim(); return true }
+function salto() {
+  V.carga = 0; V.saltos++; V.est++; V.guincho = Math.min(3, V.guincho + 1); V.pts += 50; ANIM.salto = performance.now();
+  if (V.modo === 'via') { EST = V.est; GOF.guardar('blocos-est', EST) }
+  P.alija(V.t).forEach(([c, cor], k) => faisca(c, cor, k * 14)); const e = est(V.est);
+  tom(90, .9, 'sawtooth', .12, 620); GOF.ruido(.8, .16, 1800); GOF.vib([40, 40, 80, 40, 160]);
+  if (V.modo === 'via' && V.saltos >= P.SALTOS) return fim(true);
+  P.espalha(V.t, R, q().detritos); if (V.modo !== 'dia') GOF.toast('Chegámos ' + a_(e.n)); $('voz').textContent = 'Salto para ' + e.n; GOF.falar('Chegámos ' + a_(e.n) + '.') }
+function verFim() { if (P.acabou(V.t, V.ban)) { if (V.guincho > 0) { GOF.toast('Nada cabe. Usa o guincho para trocar a carga.'); ANIM.gui = performance.now() } else fim(false) } }
+function guincho() { if (parado || V.acabou || V.guincho < 1) return; V.guincho--; V.ban = P.carga(V.t, R, q()); SEL = null; entra(); GOF.ruido(.25, .12, 700); salva(); verFim() }
+function fim(ganhou) {
+  V.acabou = true; parado = true; let sub = null, rec = false;
+  if (V.modo === 'via') sub = NV.fim(ganhou); if (V.modo === 'fim') { rec = V.pts > REC; if (rec) { REC = V.pts; GOF.guardar('blocos-rec', REC) } } if (V.modo === 'dia') DIA.fim(V.pts);
+  salva(); if (!ganhou && V.modo !== 'dia') { tom(220, .5, 'sawtooth', .09, 70); GOF.vib([80, 60, 120]) }
+  setTimeout(() => { const e = est(V.est), dia = V.modo === 'dia';
+    $('rT').textContent = V.modo === 'via' ? (ganhou ? 'Viagem cumprida' : 'O porão encheu') : dia ? 'Desafio de hoje feito' : rec ? 'Novo recorde!' : 'O porão encheu';
+    $('rP').textContent = sub ? `Subiste de nível: ${sub}!` : V.modo === 'via' ? (ganhou ? `A Arca chegou ${a_(e.n)}.` : `Fizeste ${V.saltos} de ${P.SALTOS} saltos. A próxima viagem acerta a dificuldade.`) : dia ? (DIA.seguidos() > 1 ? `${DIA.seguidos()} dias seguidos. Amanhã há outro.` : 'Amanhã há outro, igual para todos.') : `${V.saltos} ${V.saltos === 1 ? 'salto' : 'saltos'} sem parar.`;
+    $('rPts').textContent = num(V.pts); $('rL').textContent = V.linhas; $('rXt').textContent = V.modo === 'via' ? 'Nível' : dia ? 'Melhor de hoje' : 'Recorde'; $('rX').textContent = V.modo === 'via' ? NV.nome() : num(dia ? DIA.pts() : REC);
+    $('rF').hidden = !V.saltos; $('rF').children[0].textContent = e.n; $('rF').children[1].textContent = e.r;
+    $('bOutra').textContent = V.modo === 'via' ? (ganhou ? 'Próxima viagem' : 'Tentar de novo') : 'Jogar outra vez'; $('pRes').hidden = false; $('bOutra').focus({ preventScroll: true }) }, ganhou ? 1100 : 800) }
+
+// ---------- painéis
+function inicio() {
+  parado = true; fecha(); const g = GOF.ler('blocos-jogo', null), c = g && (g.modo !== 'dia' || g.dia === GOF.hoje()) ? g.modo : '';
+  $('tVia').textContent = c === 'via' ? 'Continuar viagem' : 'Começar viagem'; $('sVia').textContent = c === 'via' ? `salto ${g.saltos + 1} de ${P.SALTOS}` : `partida: ${est(EST).n}`;
+  $('sDia').textContent = c === 'dia' ? 'a meio' : DIA.feito() ? num(DIA.pts()) + ' pontos hoje' : DIA.seguidos() ? DIA.seguidos() + (DIA.seguidos() > 1 ? ' dias seguidos' : ' dia seguido') : 'igual para todos'; $('sFim').textContent = c === 'fim' ? 'a meio' : REC ? 'recorde ' + num(REC) : '';
+  pintaNivel(); $('pIni').hidden = false }
+function pintaNivel() { $('nN').textContent = NV.nome(); $('nP').textContent = NV.D.modo !== 'auto' ? 'O nível só sobe na Automática' : NV.seguinte() ? 'a caminho de ' + NV.seguinte() : 'o nível mais alto'; $('nB').style.width = Math.round(NV.caminho() * 100) + '%'; for (const b of $('nM').children) b.setAttribute('aria-pressed', String(b.dataset.m === NV.D.modo)) }
+function pausa() { if (parado) return; parado = true; solta(); for (const b of $('mO').children) b.setAttribute('aria-pressed', String(GOF.op[b.dataset.o])); $('mT').textContent = { via: `Viagem: salto ${V.saltos + 1} de ${P.SALTOS}`, dia: 'Desafio do dia', fim: 'Sem fim' }[V.modo]; $('bRec').hidden = V.modo === 'dia'; $('pMenu').hidden = false; $('bCont').focus({ preventScroll: true }) }
+function joga(modo) { const g = GOF.ler('blocos-jogo', null); if (g && g.modo === modo && (modo !== 'dia' || g.dia === GOF.hoje())) retoma(g); else nova(modo) }
+$('bVia').onclick = () => joga('via'); $('bDia').onclick = () => joga('dia'); $('bFim').onclick = () => joga('fim');
+for (const b of $('nM').children) b.onclick = () => { NV.modo(b.dataset.m); pintaNivel() };
+for (const b of $('mO').children) b.onclick = () => b.setAttribute('aria-pressed', String(GOF.opcao(b.dataset.o)));
+$('bMenu').onclick = pausa; $('bCont').onclick = () => { fecha(); parado = false; cv.focus({ preventScroll: true }); acorda() }; $('bRec').onclick = () => nova(V.modo); $('bIni').onclick = $('bIni2').onclick = inicio; $('bOutra').onclick = () => nova(V.modo);
+$('bPart').onclick = () => GOF.partilhar(`Porão da Arca${V.modo === 'dia' ? ' · desafio de ' + V.dia.split('-').reverse().join('/') : ''}\n${num(V.pts)} pontos, ${V.linhas} linhas, ${V.saltos} ${V.saltos === 1 ? 'salto' : 'saltos'}\nhttps://gamesonfire.net/blocos/`);
+
+// ---------- disposição
+let W = 0, H = 0, L = {};
+function mede() { const d = Math.min(2.5, devicePixelRatio || 1); W = innerWidth; H = innerHeight; cv.width = Math.round(W * d); cv.height = Math.round(H * d); cx.setTransform(d, 0, 0, d, 0, 0);
+  const lado = W > H * 1.05;
+  if (lado) { const c = Math.floor(Math.min((H - 76) / 8, (W - 330) / 8, 74)), bx = Math.round(W / 2 - c * 4 - 120), by = Math.round(52 + (H - 60 - c * 8) / 2), px = bx + c * 8 + 24, pw = Math.min(250, W - px - 12), th = Math.min(c * 8 - 124, 420);
+    L = { c, bx, by, hx: px, hy: by, hw: pw, gy: by + c * 8 - 46, gx: px, gw: pw, s: [0, 1, 2].map(i => ({ x: px, y: by + 70 + i * th / 3, w: pw, h: th / 3 })) } }
+  else { const c = Math.floor(Math.min((W - 20) / 8, (H - 52 - 62 - 190) / 8, 70)), bx = Math.round((W - c * 8) / 2), by = 52 + 64 + Math.max(0, Math.round((H - 52 - 64 - c * 8 - 190) * .42)), sy = by + c * 8 + 12, sh = Math.min(126, H - sy - 58);
+    L = { c, bx, by, hx: bx, hy: by - 62, hw: c * 8, gy: sy + sh + 6, gx: W / 2 - 100, gw: 200, s: [0, 1, 2].map(i => ({ x: bx + i * c * 8 / 3, y: sy, w: c * 8 / 3, h: sh })) } }
+  acorda() }
+addEventListener('resize', mede);
+
+// ---------- arrastar e teclado
+let ARR = null, SEL = null;   // ARR: peça no dedo; SEL: peça escolhida pelo teclado
+const casaDe = (px, py, f) => [Math.round((px - L.bx) / L.c - f.w / 2), Math.round((py - L.by) / L.c - f.h / 2)];
+const dentro = (x, y, r) => x >= r.x && x <= r.x + r.w && y >= r.y && y <= r.y + r.h;
+cv.onpointerdown = e => { if (parado || ARR || V.acabou) return; const x = e.clientX, y = e.clientY; SEL = null;
+  if (dentro(x, y, { x: L.gx, y: L.gy, w: L.gw, h: 46 })) { guincho(); return }
+  const i = L.s.findIndex((s, i) => V.ban[i] && dentro(x, y, s)); if (i < 0) return; cv.setPointerCapture(e.pointerId); const s = L.s[i]; ARR = { i, id: e.pointerId, x, y, toque: e.pointerType !== 'mouse', dx: s.x + s.w / 2 - x, dy: s.y + s.h / 2 - y, t: performance.now() }; move(e); tom(330, .05, 'sine', .08, 420); GOF.vib(8); acorda() };
+function move(e) { const f = F[V.ban[ARR.i].f], k = Math.min(1, (performance.now() - ARR.t) / 120); ARR.x = e.clientX; ARR.y = e.clientY; ARR.px = e.clientX + ARR.dx * (1 - k); // a caixa vai acima do dedo, para se ver; junto ao fundo do ecrã desce até ele, para chegar à última linha
+  ARR.py = e.clientY - (ARR.toque ? L.c * (f.h / 2 + 1.25) * cl((H - 8 - e.clientY) / (L.c * 2), 0, 1) : 0) * k + ARR.dy * (1 - k);
+  const [cX, cY] = casaDe(ARR.px, ARR.py, f); ARR.em = null; let m = 1.3; for (let a = -1; a <= 1; a++) for (let b = -1; b <= 1; b++) if (P.cabeEm(V.t, f, cX + a, cY + b)) { const d = Math.hypot((ARR.px - L.bx) / L.c - f.w / 2 - cX - a, (ARR.py - L.by) / L.c - f.h / 2 - cY - b); if (d < m) { m = d; ARR.em = [cX + a, cY + b] } } }
+cv.onpointermove = e => { if (ARR && e.pointerId === ARR.id) { move(e); acorda() } };
+cv.onpointerup = e => { if (!ARR || e.pointerId !== ARR.id) return; move(e); const a = ARR; ARR = null; if (a.em) larga(a.i, ...a.em); else if (Math.abs(a.py - (L.s[a.i].y + L.s[a.i].h / 2)) > L.c) tom(160, .1, 'sine', .1, 110); acorda() };
+function solta() { ARR = null; SEL = null; acorda() }
+cv.onpointercancel = solta; cv.addEventListener('lostpointercapture', () => { if (ARR) solta() });
+addEventListener('keydown', e => { if (e.key === 'Escape') { if (!$('pMenu').hidden) $('bCont').click(); else pausa(); return } if (parado || !V || V.acabou || e.ctrlKey || e.metaKey || e.altKey) return;
+  if ('123'.includes(e.key)) { const i = e.key - 1; if (V.ban[i]) { const f = F[V.ban[i].f]; SEL = { i, x: Math.floor((N - f.w) / 2), y: Math.floor((N - f.h) / 2) } } }
+  else if (e.key === 'g' || e.key === 'G') guincho();
+  else if (SEL && e.key.startsWith('Arrow')) { const f = F[V.ban[SEL.i].f]; SEL.x = cl(SEL.x + (e.key === 'ArrowRight') - (e.key === 'ArrowLeft'), 0, N - f.w); SEL.y = cl(SEL.y + (e.key === 'ArrowDown') - (e.key === 'ArrowUp'), 0, N - f.h) }
+  else if (SEL && (e.key === 'Enter' || e.key === ' ')) { const s = SEL; if (larga(s.i, s.x, s.y)) SEL = null; else tom(160, .1, 'sine', .1, 110) } else return; e.preventDefault(); acorda() });
+document.addEventListener('visibilitychange', () => { if (document.hidden) pausa() });
+
+// ---------- desenho
+const ANIM = { pousa: {}, ban: 0, salto: 0, gui: 0, f: [], x: [] };
+function faisca(c, cor, at) { ANIM.f.push({ c, cor, t: performance.now() + at }) }
+function texto(t, x, y, s) { ANIM.x.push({ t, s, x, y, t0: performance.now() }) }
+const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const rr = (x, y, w, h, r) => { cx.beginPath(); cx.roundRect(x, y, w, h, r) };
+// uma caixa de carga: chapa, cantoneiras e a marca do material, para se distinguir sem ser só pela cor
+function caixa(x, y, c, v, a) { const presa = v > 10, k = v % 10, cor = COR[k], p = c * .04; cx.save(); cx.globalAlpha *= a == null ? 1 : a; rr(x + p, y + p, c - 2 * p, c - 2 * p, c * .14); cx.fillStyle = cor; cx.fill();
+  cx.fillStyle = 'rgba(255,255,255,.28)'; rr(x + p, y + p, c - 2 * p, c * .2, c * .12); cx.fill(); cx.fillStyle = 'rgba(0,0,0,.2)'; rr(x + p, y + c * .8, c - 2 * p, c * .16, c * .12); cx.fill();
+  cx.strokeStyle = cx.fillStyle = 'rgba(15,10,35,.5)'; cx.lineWidth = Math.max(1.5, c * .06); cx.lineCap = 'round'; const m = x + c / 2, n = y + c / 2, r = c * .14; cx.beginPath();
+  if (presa) { cx.fillStyle = '#39415f'; rr(x + c * .06, y + c * .4, c * .88, c * .2, 2); cx.fill(); rr(x + c * .4, y + c * .06, c * .2, c * .88, 2); cx.fill(); cx.fillStyle = '#e9edff'; cx.beginPath(); cx.arc(m, n, c * .12, 0, 7); cx.fill(); cx.restore(); return }
+  if (k === 1) { cx.moveTo(m - r, n); cx.lineTo(m + r, n) } else if (k === 2) cx.arc(m, n, r, 0, 7); else if (k === 3) { cx.moveTo(m - r, n - r); cx.lineTo(m + r, n + r); cx.moveTo(m + r, n - r); cx.lineTo(m - r, n + r) } else if (k === 4) cx.rect(m - r, n - r, 2 * r, 2 * r); else if (k === 5) { cx.moveTo(m, n - r); cx.lineTo(m + r, n + r); cx.lineTo(m - r, n + r); cx.closePath() } else { cx.moveTo(m, n - r * 1.2); cx.lineTo(m, n + r * 1.2) } cx.stroke(); cx.restore() }
+function forma(p, x, y, c, a) { for (const [i, j] of F[p.f].c) caixa(x + i * c, y + j * c, c, p.cor, a) }
+const ESTR = Array.from({ length: 90 }, () => [Math.random(), Math.random(), .3 + Math.random() * 1.2]);
+let vivo = 0, T = {};
+function cores() { T = { bg: css('--bg'), pa: css('--pa'), ink: css('--ink'), mut: css('--mut'), line: css('--line'), claro: document.documentElement.dataset.tema === 'claro' } }
+function acorda() { if (!vivo) vivo = requestAnimationFrame(desenha) }
+function desenha() { vivo = 0; const t = performance.now(), calmo = GOF.calmo(), { c, bx, by } = L, B = c * 8; let mexe = false;
+  cx.fillStyle = T.bg; cx.fillRect(0, 0, W, H);
+  // o céu: riscos de luz durante o salto
+  const js = (t - ANIM.salto) / 1000, sal = ANIM.salto && js < 1 && !calmo ? Math.sin(js * Math.PI) : 0; if (sal) mexe = true; cx.strokeStyle = T.claro ? 'rgba(60,70,150,.35)' : 'rgba(210,225,255,.75)';
+  for (const [a, b, s] of ESTR) { const x = a * W, y = b * H, dx = x - W / 2, dy = y - H / 2, e = sal * .35; cx.lineWidth = s; cx.beginPath(); cx.moveTo(x, y); cx.lineTo(x + dx * e + .6, y + dy * e); cx.globalAlpha = .35 + sal * .6; cx.stroke() } cx.globalAlpha = 1;
+  if (!V) return;
+  // cabeçalho: de que estrela para que estrela, carga do núcleo e pontos
+  const meta = q().meta, e0 = est(V.est), e1 = est(V.est + 1); cx.textBaseline = 'alphabetic'; cx.textAlign = 'left'; cx.fillStyle = T.mut; cx.font = '600 14px system-ui,sans-serif';
+  const pt = num(V.pts); cx.textAlign = 'right'; cx.fillStyle = T.ink; cx.font = '800 24px system-ui,sans-serif'; cx.fillText(pt, L.hx + L.hw, L.hy + 22); const lp = cx.measureText(pt).width; cx.textAlign = 'left';
+  const rot = V.modo === 'dia' ? `Carga ${V.cargas} de ${CARGAS}` : V.modo === 'fim' ? `Salto ${V.saltos + 1}` : `Salto ${Math.min(P.SALTOS, V.saltos + 1)} de ${P.SALTOS}`; cx.fillStyle = T.mut; cx.font = '600 13px system-ui,sans-serif'; cx.fillText(rot, L.hx, L.hy + 8, L.hw - lp - 10); cx.fillStyle = T.ink; cx.font = '700 15px system-ui,sans-serif'; cx.fillText(V.modo === 'dia' ? 'Núcleo de salto' : 'Rumo ' + a_(e1.n), L.hx, L.hy + 27, L.hw - lp - 10);
+  { const g = 3, w = (L.hw - g * (meta - 1)) / meta; for (let i = 0; i < meta; i++) { rr(L.hx + i * (w + g), L.hy + 37, w, 10, 4); cx.fillStyle = i < V.carga ? '#c79bff' : T.line; cx.fill() } }
+  // porão
+  rr(bx - 5, by - 5, B + 10, B + 10, 12); cx.fillStyle = T.pa; cx.fill(); cx.strokeStyle = T.claro ? '#9aa3c9' : '#3a4470'; cx.lineWidth = 2; cx.stroke();
+  for (let i = 0; i < 64; i++) { const x = bx + i % 8 * c, y = by + (i / 8 | 0) * c; rr(x + 1.5, y + 1.5, c - 3, c - 3, c * .12); cx.fillStyle = T.claro ? (((i % 8) + (i / 8 | 0)) % 2 ? '#e6e9f6' : '#dfe3f3') : (((i % 8) + (i / 8 | 0)) % 2 ? '#151b3c' : '#12172f'); cx.fill() }
+  // onde vai ficar, e que linhas enche
+  let alvo = null; if (ARR && ARR.em) alvo = { p: V.ban[ARR.i], x: ARR.em[0], y: ARR.em[1], ok: true }; else if (SEL) alvo = { p: V.ban[SEL.i], x: SEL.x, y: SEL.y, ok: P.cabeEm(V.t, F[V.ban[SEL.i].f], SEL.x, SEL.y) };
+  let luz = new Set(); if (alvo && alvo.ok) { const u = V.t.slice(); for (const [a, b] of F[alvo.p.f].c) u[(alvo.y + b) * 8 + alvo.x + a] = 1; luz = P.casas(P.cheias(u)) }
+  for (let i = 0; i < 64; i++) if (V.t[i]) { const x = bx + i % 8 * c, y = by + (i / 8 | 0) * c, k = (t - (ANIM.pousa[i] || 0)) / 160; let s = 1; if (k < 1 && !calmo) { s = 1 + .16 * Math.sin(k * Math.PI); mexe = true } cx.save(); cx.translate(x + c / 2, y + c / 2); cx.scale(s, s); caixa(-c / 2, -c / 2, c, V.t[i]); cx.restore() }
+  if (luz.size) for (const i of luz) { rr(bx + i % 8 * c + 1, by + (i / 8 | 0) * c + 1, c - 2, c - 2, c * .14); cx.fillStyle = 'rgba(255,255,255,.34)'; cx.fill() }
+  if (alvo) { forma(alvo.p, bx + alvo.x * c, by + alvo.y * c, c, alvo.ok ? (SEL ? .85 : .5) : .25); if (!alvo.ok || SEL) { cx.strokeStyle = alvo.ok ? '#5fd4ff' : '#ff5a6e'; cx.lineWidth = 3; for (const [a, b] of F[alvo.p.f].c) { rr(bx + (alvo.x + a) * c + 2, by + (alvo.y + b) * c + 2, c - 4, c - 4, c * .12); cx.stroke() } } }
+  // caixas que saem
+  ANIM.f = ANIM.f.filter(f => t - f.t < 420); for (const f of ANIM.f) { mexe = true; const k = cl((t - f.t) / 420, 0, 1), x = bx + (f.c % 8 + .5) * c, y = by + ((f.c / 8 | 0) + .5) * c; cx.save(); cx.translate(x, y - (calmo ? 0 : k * k * c * .8)); const s = calmo ? 1 : 1 + k * .25 - k * k * 1.1; cx.scale(Math.max(.01, s), Math.max(.01, s)); if (!calmo) cx.rotate(k * ((f.c % 3) - 1) * .7); caixa(-c / 2, -c / 2, c, f.cor, 1 - k); cx.restore() }
+  // carga à espera
+  V.ban.forEach((p, i) => { const s = L.s[i]; if (!p || (ARR && ARR.i === i)) return; const f = F[p.f], g = Math.min(c * .62, (s.w - 14) / Math.max(3, f.w), (s.h - 10) / Math.max(3, f.h)), k = cl((t - ANIM.ban - i * 60) / 220, 0, 1), o = calmo ? 1 : 1 - (1 - k) ** 3; if (k < 1) mexe = true;
+    const nao = !P.cabe(V.t, f); cx.save(); cx.globalAlpha = nao ? .32 : 1; forma(p, s.x + s.w / 2 - f.w * g / 2, s.y + s.h / 2 - f.h * g / 2 + (1 - o) * 40, g, o); cx.restore(); if (SEL && SEL.i === i) { rr(s.x + 3, s.y + 2, s.w - 6, s.h - 4, 10); cx.strokeStyle = '#5fd4ff'; cx.lineWidth = 2; cx.stroke() } });
+  // guincho
+  { const w = L.gw, pu = t - ANIM.gui < 1800 && V.guincho > 0 ? .5 + .5 * Math.sin(t / 110) : 0; if (pu) mexe = true; rr(L.gx, L.gy, w, 44, 12); cx.fillStyle = pu ? `rgba(255,176,46,${.25 + pu * .4})` : T.pa; cx.fill(); cx.strokeStyle = T.line; cx.lineWidth = 1; cx.stroke(); cx.globalAlpha = V.guincho ? 1 : .55; cx.fillStyle = T.ink; cx.font = '700 15px system-ui,sans-serif'; cx.textAlign = 'center'; cx.fillText(`Guincho: trocar carga · ${V.guincho}`, L.gx + w / 2, L.gy + 27, w - 16); cx.globalAlpha = 1; cx.textAlign = 'left' }
+  // dica de mão só até se perceber
+  const dc = GOF.ler('blocos-dica', 0); if (!parado && !ARR && dc < 2 && !(V.vista)) { const m = dc < 1 ? 'Arrasta a carga para o porão' : 'Enche uma linha ou uma coluna'; cx.font = '700 16px system-ui,sans-serif'; cx.textAlign = 'center'; const w = Math.min(B - 10, cx.measureText(m).width + 28); rr(bx + B / 2 - w / 2, by + B - 46, w, 36, 10); cx.fillStyle = 'rgba(7,9,26,.86)'; cx.fill(); cx.fillStyle = '#fff'; cx.fillText(m, bx + B / 2, by + B - 22, w - 16); cx.textAlign = 'left';
+    if (dc < 1 && !calmo) { mexe = true; const s = L.s[1], k = (t / 1500) % 1, u = k < .7 ? k / .7 : 1, x0 = s.x + s.w / 2, y0 = s.y + s.h / 2, x1 = bx + B / 2, y1 = by + B * .45, z = u * u * (3 - 2 * u); cx.globalAlpha = k > .85 ? (1 - k) / .15 : 1; cx.beginPath(); cx.arc(x0 + (x1 - x0) * z, y0 + (y1 - y0) * z, 15, 0, 7); cx.fillStyle = 'rgba(255,255,255,.85)'; cx.fill(); cx.strokeStyle = 'rgba(7,9,26,.6)'; cx.lineWidth = 2; cx.stroke(); cx.globalAlpha = 1 } }
+  // pontos ganhos
+  ANIM.x = ANIM.x.filter(f => t - f.t0 < 1000); cx.textAlign = 'center'; for (const f of ANIM.x) { mexe = true; const k = (t - f.t0) / 1000, x = cl(bx + f.x * c, bx + 60, bx + B - 60), y = by + f.y * c - (calmo ? 0 : k * 40); cx.globalAlpha = k > .6 ? (1 - k) / .4 : 1; cx.lineWidth = 5; cx.strokeStyle = 'rgba(7,9,26,.85)'; cx.fillStyle = '#fff'; cx.font = '850 30px system-ui,sans-serif'; cx.strokeText(f.t, x, y); cx.fillText(f.t, x, y); if (f.s) { cx.font = '750 17px system-ui,sans-serif'; cx.strokeText(f.s, x, y + 22); cx.fillStyle = '#ffd37a'; cx.fillText(f.s, x, y + 22) } } cx.globalAlpha = 1; cx.textAlign = 'left';
+  if (ARR) { const p = V.ban[ARR.i], f = F[p.f], k = cl((t - ARR.t) / 120, 0, 1); if (k < 1) mexe = true; const g = c * (.62 + .38 * k); forma(p, ARR.px - f.w * g / 2, ARR.py - f.h * g / 2, g, .95) }
+  if (mexe) acorda() }
+cores(); mede(); inicio(); if ('serviceWorker' in navigator) navigator.serviceWorker.register('../../sw.js').catch(() => {});
+window.__porao = { get V() { return V }, get L() { return L }, larga, guincho, nova, fim, F, NV, acorda };
+}
+</script>
+</body>
+</html>

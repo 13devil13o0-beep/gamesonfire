@@ -10,7 +10,7 @@ LEMA = 'Jogos grátis para jogar no telemóvel e no computador, sem instalar nad
 EMAIL = 'suporte@gamesonfire.net'
 RESPONSAVEL = 'Francisco Guedes'
 ADSENSE = 'ca-pub-5194189885671918'
-HOJE = datetime.date(2026, 12, 14)
+HOJE = datetime.date(2026, 12, 15)
 
 # Anúncios da Google (AdSense, anúncios automáticos). O script entra em todas as páginas com conteúdo;
 # a Google só mostra anúncios depois de aprovar o site, e o pedido de consentimento (RGPD) é a
@@ -142,6 +142,31 @@ JOGOS = [
         'termos': 'https://kagoshico.gamesonfire.net/termos.html',
         'notas': 'Entra-se com um link enviado por email, sem palavra-passe. '
                  'Menores de 18 anos não fazem compras com dinheiro real.',
+    },
+]
+
+# Jogos rápidos: partidas de poucos minutos que vivem dentro deste site, em /slug/ (página) e /slug/jogar/ (jogo, feito à mão).
+# Todos usam a base comum em rapidos/ (nível do perito, desafio do dia, som e painéis).
+RAPIDOS = [
+    {
+        'slug': 'blocos', 'nome': 'Porão da Arca', 'cor': '#ffb02e', 'capa': 'img/blocos-capa.jpg',
+        'genero': 'Encaixar blocos', 'do': 'skytravellers',
+        'lema': 'Arruma a carga da Arca e salta de estrela em estrela.',
+        'resumo': 'Encaixa caixas no porão da nave do Skytravellers. Cada linha cheia carrega o núcleo de salto, e cada salto leva-te a uma estrela que existe mesmo.',
+        'regras': [
+            'Arrasta as três caixas que esperam em baixo para o porão de 8 por 8. Não se rodam, por isso guarda lugar para as grandes.',
+            'Enche uma linha ou uma coluna inteira e ela sai do porão. Várias de uma vez, ou em jogadas seguidas, valem mais pontos.',
+            'Cada linha carrega o núcleo. Com ele cheio, a Arca salta e larga pelo caminho as duas linhas mais cheias.',
+            'Se nada couber, o guincho troca a carga. Ganhas mais um em cada salto.',
+            'Com quatro saltos, a viagem está cumprida. Nos níveis mais altos há caixas presas com cintas: a primeira linha solta-as, a segunda tira-as.',
+        ],
+        'modos': [
+            ('Viagem', 'Quatro saltos até uma estrela nova. A dificuldade ajusta-se a ti: aperta quando ganhas e alivia quando perdes, e o teu nível sobe de Cadete até Lenda.'),
+            ('Desafio do dia', 'Vinte cargas, as mesmas para toda a gente: ganha quem fizer mais pontos com elas. Conta os dias seguidos e podes partilhar o resultado.'),
+            ('Sem fim', 'Sem meta, só o teu recorde. Fica mais apertado a cada salto.'),
+        ],
+        'saber': 'As estrelas da rota são verdadeiras e vêm por ordem de distância ao Sol, com um facto sobre cada uma no fim da viagem. São as mesmas que visitas no Skytravellers.',
+        'controlos': [('Pousar a carga', 'arrastar com o rato, ou 1, 2, 3, setas e Enter', 'arrastar com o dedo'), ('Trocar a carga', 'G', 'botão Guincho'), ('Pausa', 'Esc', 'botão de pausa')],
     },
 ]
 
@@ -334,6 +359,53 @@ def cartao(j, r):
 </article>"""
 
 
+def cartao_rapido(j, r):
+    return f"""<article class="cartao" style="--c:{j['cor']}">
+  <a href="{r}{j['slug']}/jogar/" aria-label="Jogar {e(j['nome'])}"><img class="capa" src="{r}{j['capa']}" alt="" loading="lazy" width="1200" height="630"></a>
+  <div class="corpo"><div><div class="gen">{e(j['genero'])}</div><h3>{e(j['nome'])}</h3></div>
+    <p class="mut" style="margin:0">{e(j['lema'])}</p>
+    <div class="acoes"><a class="bt p" href="{r}{j['slug']}/jogar/">Jogar</a><a class="bt s" href="{r}{j['slug']}/">Como se joga</a></div></div>
+</article>"""
+
+
+def pagina_rapido(j):
+    r = '../'
+    pai = next(x for x in JOGOS if x['slug'] == j['do'])
+    regras = ''.join(f'<li>{e(x)}</li>' for x in j['regras'])
+    modos = ''.join(f'<div class="caixa"><h3>{e(a)}</h3><p>{e(b)}</p></div>' for a, b in j['modos'])
+    linhas = ''.join(f'<tr><td>{e(a)}</td><td>{e(b)}</td><td>{e(c)}</td></tr>' for a, b, c in j['controlos'])
+    outros = ''.join(cartao_rapido(o, r) for o in RAPIDOS if o is not j) + cartao(pai, r)
+    corpo = f"""<div class="w" style="--c:{j['cor']}">
+<div class="migalhas"><a href="{r}">Jogos</a> › {e(j['nome'])}</div>
+<section class="jogo-hero"><div>
+  <div class="gen" style="color:var(--ct);font-weight:800;text-transform:uppercase;letter-spacing:.07em;font-size:14px">{e(j['genero'])} · Jogo rápido</div>
+  <h1>{e(j['nome'])}</h1><p class="lead mut" style="font-size:19px">{e(j['resumo'])}</p>
+  <dl class="ficha"><dt>Preço</dt><dd>Grátis, sem conta</dd><dt>Idade</dt><dd>Para todas as idades</dd><dt>Partida</dt><dd>2 a 5 minutos</dd></dl>
+  <a class="bt p g" href="jogar/">Jogar agora</a></div>
+  <a href="jogar/" aria-label="Jogar {e(j['nome'])}"><img class="capa" src="{r}{j['capa']}" alt="{e(j['nome'])}" width="1200" height="630"></a></section></div>
+<section class="b" style="--c:{j['cor']}"><div class="w texto" style="margin-left:auto;margin-right:auto;max-width:1120px"><h2>Como se joga</h2><ol class="passos" style="max-width:760px">{regras}</ol></div></section>
+<section class="b" style="--c:{j['cor']}"><div class="w"><h2>Três maneiras de jogar</h2><div class="tres">{modos}</div><p class="mut texto" style="margin-top:22px">{e(j['saber'])}</p></div></section>
+<section class="b" style="--c:{j['cor']}"><div class="w"><h2>Comandos</h2><div style="overflow-x:auto"><table><thead><tr><th></th><th>Computador</th><th>Telemóvel</th></tr></thead><tbody>{linhas}</tbody></table></div>
+<p class="mut" style="margin-top:16px">O progresso, o nível e os recordes ficam só no teu aparelho.</p></div></section>
+<section class="b"><div class="w"><h2>Continua a jogar</h2><div class="grelha">{outros}</div></div></section>"""
+    ld = {"@context": "https://schema.org", "@type": "VideoGame", "name": j['nome'], "url": f"{BASE}/{j['slug']}/", "description": j['resumo'], "genre": j['genero'],
+          "inLanguage": "pt-PT", "gamePlatform": ["Navegador", "Android", "iOS", "Windows", "macOS"], "applicationCategory": "Game", "operatingSystem": "Qualquer (navegador)",
+          "image": f"{BASE}/{j['capa']}", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}
+    return pagina(f"{j['slug']}/", f"{j['nome']} — {j['lema']} | {NOME}", j['resumo'], corpo, imagem=j['capa'],
+                  extra_head=f'<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>\n')
+
+
+def estrelas():
+    """A rota do Porão da Arca: as estrelas da página Aprender, por ordem de distância ao Sol."""
+    nomes = {'61 Cyg': '61 Cygni', "Barnard's Star": 'Estrela de Barnard', "Luyten's Star": 'Estrela de Luyten', "Kapteyn's Star": 'Estrela de Kapteyn'}
+    ordem = ['Sol', 'Proxima Centauri', 'Rigil Kentaurus', 'Toliman', "Barnard's Star", 'Wolf 359', 'Lalande 21185', 'Sirius', 'Ran', 'Ross 128', '61 Cyg', 'Procyon', "Luyten's Star",
+             "Kapteyn's Star", 'Altair', 'Vega', 'Fomalhaut', 'Pollux', 'Arcturus', 'Capella', 'Castor', 'Aldebaran', 'Regulus', 'Mizar', 'Algol']
+    d = {f['n']: f['r'] for f in CEU['lug']}
+    assert set(ordem) == set(d), 'a rota e o ceu.json têm estrelas diferentes'
+    L = [{'n': nomes.get(n, n), 'r': d[n]} for n in ordem]
+    return '// Gerado por tools/gerar.py a partir de tools/ceu.json. Não editar à mão.\nconst ESTRELAS = ' + json.dumps(L, ensure_ascii=False, indent=1) + ';\n'
+
+
 def inicio():
     factos = [f for f in CEU['lug'] if f['n'] in ('Proxima Centauri', 'Algol', '61 Cyg')]
     nomes = {'61 Cyg': '61 Cygni', "Barnard's Star": 'Estrela de Barnard', "Luyten's Star": 'Estrela de Luyten', "Kapteyn's Star": 'Estrela de Kapteyn'}
@@ -342,9 +414,11 @@ def inicio():
 <section class="hero">
   <h1>Escolhe um jogo e começa já.</h1>
   <p class="lead">{e(LEMA)} Todos abrem no navegador, e todos se podem instalar no telemóvel como uma app.</p>
-  <ul class="pilulas"><li>Telemóvel e computador</li><li>Em português</li><li>Sem descarregar nada</li><li>{len(JOGOS)} jogos</li></ul>
+  <ul class="pilulas"><li>Telemóvel e computador</li><li>Em português</li><li>Sem descarregar nada</li><li>{len(JOGOS) + len(RAPIDOS)} jogos</li></ul>
 </section>
 <div class="grelha">{''.join(cartao(j, '') for j in JOGOS)}</div>
+<section id="rapidos" style="scroll-margin-top:80px"><h2>Jogos rápidos</h2><p class="mut texto">Partidas de poucos minutos, com um dedo só. A dificuldade ajusta-se a ti e há um desafio novo todos os dias.</p>
+<div class="grelha">{''.join(cartao_rapido(j, '') for j in RAPIDOS)}</div></section>
 {espaco('inicio', '')}
 </div>
 <section class="b"><div class="w" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:34px;align-items:start">
@@ -362,7 +436,8 @@ def inicio():
   </div>
 </div></section>"""
     ld = {"@context": "https://schema.org", "@type": "ItemList", "name": NOME,
-          "itemListElement": [{"@type": "ListItem", "position": i + 1, "url": f"{BASE}/jogos/{j['slug']}/", "name": j['nome']} for i, j in enumerate(JOGOS)]}
+          "itemListElement": [{"@type": "ListItem", "position": i + 1, "url": f"{BASE}/jogos/{j['slug']}/", "name": j['nome']} for i, j in enumerate(JOGOS)]
+          + [{"@type": "ListItem", "position": len(JOGOS) + i + 1, "url": f"{BASE}/{j['slug']}/", "name": j['nome']} for i, j in enumerate(RAPIDOS)]}
     return pagina('', f'{NOME} — jogos grátis no telemóvel e no computador',
                   f'{LEMA} Calor Invictus, Skytravellers e Human Kagoshico: escolhe e joga.', corpo, 'inicio',
                   extra_head=f'<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>\n')
@@ -564,11 +639,11 @@ encher('rkCasas','/casas/ranking',r=>'<li><b>'+esc(r.nome)+'</b><span>'+(MOD[r.m
 def privacidade():
     corpo = f"""<div class="w texto"><section class="hero">
 <h1>Privacidade</h1>
-<p class="lead">Este site é uma montra: mostra os jogos e leva-te até eles. Não tem contas nem formulários. Os únicos cookies são os dos anúncios da Google, e só com o teu consentimento.</p>
+<p class="lead">Este site mostra os jogos, leva-te até eles e tem alguns jogos rápidos. Não tem contas nem formulários. Os únicos cookies são os dos anúncios da Google, e só com o teu consentimento.</p>
 </section>
 <p class="mut">Versão de {HOJE.day} de dezembro de {HOJE.year}.</p>
 <h2>O que este site guarda</h2>
-<p>Nós não guardamos nada sobre ti. As páginas são ficheiros estáticos, servidos pela Cloudflare (Cloudflare Pages). Como qualquer servidor, a Cloudflare trata o endereço IP e os dados técnicos do pedido para entregar a página e proteger o serviço contra abusos; não os usamos para mais nada.</p>
+<p>Nós não guardamos nada sobre ti. Os Jogos rápidos, que se jogam aqui, guardam o progresso, o nível e os recordes só no teu navegador: não os recebemos. As páginas são ficheiros estáticos, servidos pela Cloudflare (Cloudflare Pages). Como qualquer servidor, a Cloudflare trata o endereço IP e os dados técnicos do pedido para entregar a página e proteger o serviço contra abusos; não os usamos para mais nada.</p>
 <h2>Os jogos</h2>
 <p>Cada jogo abre no seu próprio endereço e tem a sua política de privacidade, que é a que conta quando estás a jogar:</p>
 <ul>
@@ -673,6 +748,9 @@ def main():
     escrever('index.html', inicio())
     for j in JOGOS:
         escrever(f'jogos/{j["slug"]}/index.html', pagina_jogo(j))
+    for j in RAPIDOS:
+        escrever(f'{j["slug"]}/index.html', pagina_rapido(j))
+    escrever('rapidos/estrelas.js', estrelas())
     escrever('aprender/index.html', aprender())
     escrever('sobre/index.html', sobre())
     escrever('contacto/index.html', contacto())
@@ -681,7 +759,7 @@ def main():
     escrever('avenca/index.html', avenca())
     escrever('rankings/index.html', rankings())
     escrever('404.html', nao_encontrada())
-    urls = [''] + [f'jogos/{j["slug"]}/' for j in JOGOS] + ['aprender/', 'sobre/', 'contacto/', 'anunciar/', 'avenca/', 'rankings/', 'privacidade/']
+    urls = [''] + [f'jogos/{j["slug"]}/' for j in JOGOS] + [f'{j["slug"]}/' for j in RAPIDOS] + ['aprender/', 'sobre/', 'contacto/', 'anunciar/', 'avenca/', 'rankings/', 'privacidade/']
     escrever('sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
              ''.join(f'  <url><loc>{BASE}/{u}</loc><lastmod>{HOJE.isoformat()}</lastmod></url>\n' for u in urls) + '</urlset>\n')
     escrever('robots.txt', f'User-agent: *\nAllow: /\n\nSitemap: {BASE}/sitemap.xml\n')

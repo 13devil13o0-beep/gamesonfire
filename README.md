@@ -26,6 +26,14 @@ No ar em https://gamesonfire.net (projeto Pages `gamesonfire`, domínios gameson
 
 Junta-o à lista `JOGOS` em `tools/gerar.py` (nome, endereço, textos, imagens em `img/`) e corre o gerador. Jogos novos podem viver dentro deste site (por exemplo `/jogos/nome/jogar/`) em vez de terem domínio próprio.
 
+## Jogos rápidos
+
+Vivem neste site: a página em `/slug/` é gerada (lista `RAPIDOS` em `tools/gerar.py`) e o jogo, em `/slug/jogar/`, é feito à mão.
+
+- `rapidos/base.js` e `base.css`: base comum (nível do perito, dificuldade automática, desafio do dia, som, voz, vibração, painéis e temas).
+- `rapidos/estrelas.js`: gerado, é a rota de estrelas com os factos.
+- **Porão da Arca** (`blocos/`): regras em `blocos/jogar/regras.js`, sem ecrã. `node tools/simular-blocos.js` simula carreiras e mostra se cada tipo de jogador fica perto de 70% de vitórias; correr depois de mexer na dificuldade.
+
 ## Créditos
 
 Factos do céu: resumos nossos; posições das estrelas do catálogo HYG (CC BY-SA 4.0).
