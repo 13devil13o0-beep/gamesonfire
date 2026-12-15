@@ -29,7 +29,47 @@ PATROCINIOS = [
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 e = html.escape
 
+# A ordem desta lista é a ordem em que os jogos aparecem em todo o site.
 JOGOS = [
+    {
+        'slug': 'calor-invictus', 'nome': 'Calor Invictus', 'cor': '#ff4fa3', 'cor2': '#2fd6c4',
+        'url': 'https://calor.gamesonfire.net', 'icone': 'img/calor-icone.png', 'capa': 'img/calor-invictus.jpg',
+        'lema': 'Foge à polícia numa cidade inventada ou na tua cidade real.',
+        'genero': 'Ação em mundo aberto', 'estado': 'Disponível', 'idade': 'Maiores de 13 anos',
+        'preco': 'Grátis, com compras opcionais',
+        'resumo': 'Ação vista de cima, em mundo aberto: assaltos, perseguições e uma polícia que se lembra de ti. '
+                  'Joga-se nas Sete Colinas, uma cidade com a alma de Lisboa, ou em qualquer cidade real do mapa.',
+        'texto': [
+            'O Calor Invictus é um jogo de ação em mundo aberto, visto de cima, para o telemóvel e o computador. O objetivo é juntar 10 000 euros '
+            'com assaltos e missões, sem acabar no Forte da Ilha. A polícia não se limita a perseguir: guarda uma descrição de ti, a cor do carro e a roupa que vestes. '
+            'Mudar de roupa, pintar o carro ou trocar de veículo faz com que só te reconheçam de perto.',
+            'As testemunhas ligam à polícia, e a chamada demora uns segundos: se fugires a tempo, só fica o local. O rádio da polícia é falado em português e diz o que '
+            'eles sabem, com o nome das ruas. Há dia e noite, chuva, quatro tipos de veículo com condução própria, rádio no carro com três estações e missões da Rita.',
+            'No ecrã inicial podes trocar a cidade inventada por uma cidade real: escreves um lugar, como "Alfama, Lisboa", e o jogo constrói as ruas e os prédios '
+            'verdadeiros a partir do OpenStreetMap, num raio de 5 km. Tudo é ficção: nada no jogo incentiva comportamentos reais deste tipo.',
+        ],
+        'destaques': [
+            ('A tua cidade', 'Ruas e prédios reais de qualquer lugar, a partir do OpenStreetMap.'),
+            ('Polícia com memória', 'Lembra-se do carro e da roupa; muda de visual para a despistar.'),
+            ('Rádio falado', 'A polícia fala em português e diz o nome das ruas por onde vais.'),
+            ('Dia, noite e chuva', 'À noite e à chuva todos veem pior, e a cidade muda.'),
+            ('Quatro veículos', 'Carro, mota, carrinha e desportivo, cada um com a sua condução.'),
+            ('Em 14 línguas', 'Português, inglês, espanhol, francês e mais dez.'),
+        ],
+        'controlos': [
+            ('Mover / conduzir', 'W A S D ou setas', 'polegar esquerdo'),
+            ('Apontar e disparar', 'rato', 'polegar direito'),
+            ('Roubar carro, vestir, pintar', 'E', 'botão rosa'),
+            ('Correr a pé', 'Shift', 'joystick até ao fundo'),
+            ('Pausa e guia rápido', 'P e H', 'botões de pausa e ?'),
+        ],
+        'galeria': [('img/calor-invictus-rua.jpg', 'Perseguição de carro pelas ruas da cidade'),
+                    ('img/calor-invictus.jpg', 'Calor Invictus')],
+        'privacidade': 'https://calor.gamesonfire.net/privacidade.html',
+        'termos': 'https://calor.gamesonfire.net/termos.html',
+        'notas': 'Joga-se sem conta. A conta, que é opcional, guarda o progresso; entre os 13 e os 17 anos as compras precisam de autorização de um tutor. '
+                 'Na versão grátis pode haver anúncios.',
+    },
     {
         'slug': 'skytravellers', 'nome': 'Skytravellers', 'cor': '#ffb02e', 'cor2': '#5fd4ff',
         'url': 'https://skytravellers.gamesonfire.net', 'icone': 'img/skytravellers-icone.png',
@@ -73,45 +113,6 @@ JOGOS = [
                  'As fotografias vêm da Wikimedia Commons, com os créditos de cada uma.',
     },
     {
-        'slug': 'calor-invictus', 'nome': 'Calor Invictus', 'cor': '#ff4fa3', 'cor2': '#2fd6c4',
-        'url': 'https://calor.gamesonfire.net', 'icone': 'img/calor-icone.png', 'capa': 'img/calor-invictus.jpg',
-        'lema': 'Foge à polícia numa cidade inventada ou na tua cidade real.',
-        'genero': 'Ação em mundo aberto', 'estado': 'Disponível', 'idade': 'Maiores de 13 anos',
-        'preco': 'Grátis, com compras opcionais',
-        'resumo': 'Ação vista de cima, em mundo aberto: assaltos, perseguições e uma polícia que se lembra de ti. '
-                  'Joga-se nas Sete Colinas, uma cidade com a alma de Lisboa, ou em qualquer cidade real do mapa.',
-        'texto': [
-            'O Calor Invictus é um jogo de ação em mundo aberto, visto de cima, para o telemóvel e o computador. O objetivo é juntar 10 000 euros '
-            'com assaltos e missões, sem acabar no Forte da Ilha. A polícia não se limita a perseguir: guarda uma descrição de ti, a cor do carro e a roupa que vestes. '
-            'Mudar de roupa, pintar o carro ou trocar de veículo faz com que só te reconheçam de perto.',
-            'As testemunhas ligam à polícia, e a chamada demora uns segundos: se fugires a tempo, só fica o local. O rádio da polícia é falado em português e diz o que '
-            'eles sabem, com o nome das ruas. Há dia e noite, chuva, quatro tipos de veículo com condução própria, rádio no carro com três estações e missões da Rita.',
-            'No ecrã inicial podes trocar a cidade inventada por uma cidade real: escreves um lugar, como "Alfama, Lisboa", e o jogo constrói as ruas e os prédios '
-            'verdadeiros a partir do OpenStreetMap, num raio de 5 km. Tudo é ficção: nada no jogo incentiva comportamentos reais deste tipo.',
-        ],
-        'destaques': [
-            ('A tua cidade', 'Ruas e prédios reais de qualquer lugar, a partir do OpenStreetMap.'),
-            ('Polícia com memória', 'Lembra-se do carro e da roupa; muda de visual para a despistar.'),
-            ('Rádio falado', 'A polícia fala em português e diz o nome das ruas por onde vais.'),
-            ('Dia, noite e chuva', 'À noite e à chuva todos veem pior, e a cidade muda.'),
-            ('Quatro veículos', 'Carro, mota, carrinha e desportivo, cada um com a sua condução.'),
-            ('Em 14 línguas', 'Português, inglês, espanhol, francês e mais dez.'),
-        ],
-        'controlos': [
-            ('Mover / conduzir', 'W A S D ou setas', 'polegar esquerdo'),
-            ('Apontar e disparar', 'rato', 'polegar direito'),
-            ('Roubar carro, vestir, pintar', 'E', 'botão rosa'),
-            ('Correr a pé', 'Shift', 'joystick até ao fundo'),
-            ('Pausa e guia rápido', 'P e H', 'botões de pausa e ?'),
-        ],
-        'galeria': [('img/calor-invictus-rua.jpg', 'Perseguição de carro pelas ruas da cidade'),
-                    ('img/calor-invictus.jpg', 'Calor Invictus')],
-        'privacidade': 'https://calor.gamesonfire.net/privacidade.html',
-        'termos': 'https://calor.gamesonfire.net/termos.html',
-        'notas': 'Joga-se sem conta. A conta, que é opcional, guarda o progresso; entre os 13 e os 17 anos as compras precisam de autorização de um tutor. '
-                 'Na versão grátis pode haver anúncios.',
-    },
-    {
         'slug': 'human-kagoshico', 'nome': 'Human Kagoshico', 'cor': '#7b5cff', 'cor2': '#ffb3c7',
         'url': 'https://kagoshico.gamesonfire.net', 'icone': 'img/kagoshico-icone.png', 'capa': 'img/human-kagoshico.jpg',
         'lema': 'Cuida de um humano virtual desde o biberão até aos 21 anos.',
@@ -143,6 +144,9 @@ JOGOS = [
                  'Menores de 18 anos não fazem compras com dinheiro real.',
     },
 ]
+
+# As três bolas do logótipo e dos ícones: ficam sempre iguais, seja qual for a ordem dos jogos.
+CORES_LOGO = ['#ffb02e', '#ff4fa3', '#7b5cff']
 
 CEU = json.load(open(os.path.join(RAIZ, 'tools', 'ceu.json'), encoding='utf-8'))
 TIPOS = {'neb': 'Nebulosa', 'pn': 'Nebulosa planetária', 'sn': 'Resto de supernova', 'gc': 'Enxame globular',
@@ -225,7 +229,7 @@ def pagina(caminho, titulo, descricao, corpo, ativo='', imagem='img/partilha.png
     adsense = (f'<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client={ADSENSE}" crossorigin="anonymous"></script>\n'
                if ADSENSE_ATIVO and anuncios else '')
     url = BASE + '/' + caminho
-    cores = ''.join(f'<b style="background:{j["cor"]}"></b>' for j in JOGOS)
+    cores = ''.join(f'<b style="background:{c}"></b>' for c in CORES_LOGO)
     def nav(href, txt, chave, cls=''):
         cur = ' aria-current="page"' if chave == ativo else ''
         return f'<a class="{cls}" href="{r}{href}"{cur}>{txt}</a>'
@@ -337,13 +341,13 @@ def inicio():
   <div class="tres" style="margin-top:18px">
     <div class="caixa"><h3>Android e computador</h3><p>No Chrome, Edge ou Samsung Internet, abre o jogo e toca em «Instalar» (no ecrã inicial do jogo ou no menu do navegador).</p></div>
     <div class="caixa"><h3>iPhone e iPad</h3><p>No Safari, abre o jogo, toca em Partilhar e depois em «Adicionar ao ecrã principal».</p></div>
-    <div class="caixa"><h3>Sem conta, se quiseres</h3><p>O Skytravellers e o Calor Invictus jogam-se sem criar conta. O progresso fica no teu aparelho.</p></div>
+    <div class="caixa"><h3>Sem conta, se quiseres</h3><p>O Calor Invictus e o Skytravellers jogam-se sem criar conta. O progresso fica no teu aparelho.</p></div>
   </div>
 </div></section>"""
     ld = {"@context": "https://schema.org", "@type": "ItemList", "name": NOME,
           "itemListElement": [{"@type": "ListItem", "position": i + 1, "url": f"{BASE}/jogos/{j['slug']}/", "name": j['nome']} for i, j in enumerate(JOGOS)]}
     return pagina('', f'{NOME} — jogos grátis no telemóvel e no computador',
-                  f'{LEMA} Skytravellers, Calor Invictus e Human Kagoshico: escolhe e joga.', corpo, 'inicio',
+                  f'{LEMA} Calor Invictus, Skytravellers e Human Kagoshico: escolhe e joga.', corpo, 'inicio',
                   extra_head=f'<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>\n')
 
 
@@ -425,7 +429,7 @@ def sobre():
 <h1>Sobre</h1>
 <p class="lead">{e(NOME)} junta os jogos que fazemos em Portugal: jogos para o telemóvel e o computador, que abrem no navegador e se instalam como uma app.</p>
 </section>
-<p>Cada jogo tem um mundo e um público diferentes. O <a href="../jogos/skytravellers/">Skytravellers</a> é uma aventura espacial que ensina o céu verdadeiro. O <a href="../jogos/calor-invictus/">Calor Invictus</a> é ação em mundo aberto, na cidade que escolheres. O <a href="../jogos/human-kagoshico/">Human Kagoshico</a> é uma simulação de vida, em que se cuida de um humano virtual até aos 21 anos.</p>
+<p>Cada jogo tem um mundo e um público diferentes. O <a href="../jogos/calor-invictus/">Calor Invictus</a> é ação em mundo aberto, na cidade que escolheres. O <a href="../jogos/skytravellers/">Skytravellers</a> é uma aventura espacial que ensina o céu verdadeiro. O <a href="../jogos/human-kagoshico/">Human Kagoshico</a> é uma simulação de vida, em que se cuida de um humano virtual até aos 21 anos.</p>
 <p>O que os une é a forma de os fazer: tudo em português de Portugal, sem obrigar a descarregar nada, com voz e som pensados para o telemóvel, e com a privacidade levada a sério. Nenhum dos jogos pede mais dados do que precisa, e os que se jogam sem conta guardam o progresso só no teu aparelho.</p>
 <p>Gostamos de jogos que deixam alguma coisa quando se fecham. No Skytravellers isso é literal: cada estrela visitada traz um facto real, sempre separado da ficção. Os factos estão também na página <a href="../aprender/">Aprender</a>.</p>
 <h2 style="margin-top:34px">Quem somos</h2>
@@ -522,11 +526,11 @@ def rankings():
 <section class="b" style="--c:#ff4fa3"><h2>Calor Invictus · casas mais cobiçadas</h2>
 <p class="mut texto">As casas com mais valor neste momento (recheio e peças fixas). É só uma montra: não dá prémios.</p>
 <ol class="rank" id="rkCasas"><li class="mut">A carregar…</li></ol></section>
+<section class="b" style="--c:#ffb02e"><h2>Skytravellers</h2>
+<p class="mut texto">O ranking da viagem até à Nova Terra está a ser preparado.</p></section>
 <section class="b" style="--c:#7b5cff"><h2>Human Kagoshico</h2>
 <p class="mut texto">Cada geração (o mês em que a criança nasce) tem o seu ranking, e as vidas aceleradas têm rankings à parte. Vê-os dentro do jogo, no separador do ranking.</p>
 <a class="bt s" href="https://kagoshico.gamesonfire.net" rel="noopener">Abrir o Human Kagoshico</a></section>
-<section class="b" style="--c:#ffb02e"><h2>Skytravellers</h2>
-<p class="mut texto">O ranking da viagem até à Nova Terra está a ser preparado.</p></section>
 {espaco('rankings', '../')}
 <div style="height:30px"></div></div>
 <script>
@@ -551,8 +555,8 @@ def privacidade():
 <h2>Os jogos</h2>
 <p>Cada jogo abre no seu próprio endereço e tem a sua política de privacidade, que é a que conta quando estás a jogar:</p>
 <ul>
-<li><b>Skytravellers</b>: sem conta; o progresso fica no teu navegador. As fotografias do céu carregam da Wikimedia Commons.</li>
 <li><b>Calor Invictus</b>: <a href="https://calor.gamesonfire.net/privacidade.html">política de privacidade</a>.</li>
+<li><b>Skytravellers</b>: sem conta; o progresso fica no teu navegador. As fotografias do céu carregam da Wikimedia Commons.</li>
 <li><b>Human Kagoshico</b>: <a href="https://kagoshico.gamesonfire.net/privacidade.html">política de privacidade</a>.</li>
 </ul>
 <h2>Publicidade</h2>
@@ -600,16 +604,16 @@ def imagens():
         c.save(); c.translate(cx, cy - r * .95); h = k * .27
         c.move_to(0, -h); c.curve_to(h * .55, -h * .45, h * .42, 0, 0, h * .08); c.curve_to(-h * .42, 0, -h * .55, -h * .45, 0, -h); c.close_path()
         g = cairo.LinearGradient(0, -h, 0, h * .1); g.add_color_stop_rgb(0, 1, .92, .55); g.add_color_stop_rgb(1, 1, .55, .2); c.set_source(g); c.fill(); c.restore()
-        for i, j in enumerate(JOGOS):
-            c.set_source_rgb(*rgb(j['cor'])); c.arc(cx + (i - 1) * r * 1.55, cy, r, 0, 2 * math.pi); c.fill()
+        for i, cor in enumerate(CORES_LOGO):
+            c.set_source_rgb(*rgb(cor)); c.arc(cx + (i - 1) * r * 1.55, cy, r, 0, 2 * math.pi); c.fill()
         s.write_to_png(os.path.join(RAIZ, fn))
     icone(64, 'img/favicon.png'); icone(180, 'img/icone-180.png')
     icone(192, 'img/app-192.png'); icone(512, 'img/app-512.png'); icone(512, 'img/app-mascara-512.png', .78)
 
     W, H = 1200, 630
     s = cairo.ImageSurface(cairo.FORMAT_ARGB32, W, H); c = cairo.Context(s); fundo(c, W, H)
-    for k, j in enumerate(JOGOS):
-        c.set_source_rgb(*rgb(j['cor'])); c.arc(110 + k * 70, 150, 26, 0, 2 * math.pi); c.fill()
+    for k, cor in enumerate(CORES_LOGO):
+        c.set_source_rgb(*rgb(cor)); c.arc(110 + k * 70, 150, 26, 0, 2 * math.pi); c.fill()
     c.select_font_face('DejaVu Sans', cairo.FONT_SLANT_NORMAL, cairo.FONT_WEIGHT_BOLD)
     c.set_source_rgb(.94, .95, 1); c.set_font_size(96); c.move_to(80, 330); c.show_text(NOME)
     c.set_font_size(38); c.set_source_rgb(.68, .71, .86)
@@ -623,7 +627,7 @@ def app():
     """O site instala-se como app (PWA): manifesto e um service worker pequeno, que guarda as páginas para abrirem sem rede."""
     import json
     escrever('manifest.webmanifest', json.dumps({
-        'name': NOME, 'short_name': NOME, 'description': 'Os jogos grátis Games on Fire: Calor Invictus, Human Kagoshico e Skytravellers.',
+        'name': NOME, 'short_name': NOME, 'description': 'Os jogos grátis Games on Fire: Calor Invictus, Skytravellers e Human Kagoshico.',
         'lang': 'pt-PT', 'start_url': '/', 'scope': '/', 'display': 'standalone', 'background_color': '#07091a', 'theme_color': '#07091a',
         'icons': [{'src': '/img/app-192.png', 'sizes': '192x192', 'type': 'image/png'},
                   {'src': '/img/app-512.png', 'sizes': '512x512', 'type': 'image/png'},
