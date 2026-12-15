@@ -17,7 +17,8 @@ const GOF = (() => {
     g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(v || .2, t + .008); g.gain.exponentialRampToValueAtTime(.0008, t + d); o.connect(g); g.connect(m); o.start(t); o.stop(t + d + .03) };
   const ruido = (d, v, f) => { if (!ac || !op.som) return; const n = Math.floor(ac.sampleRate * d), b = ac.createBuffer(1, n, ac.sampleRate), x = b.getChannelData(0); for (let i = 0; i < n; i++) x[i] = (Math.random() * 2 - 1) * (1 - i / n); const s = ac.createBufferSource(), q = ac.createBiquadFilter(), g = ac.createGain(); s.buffer = b; q.type = 'lowpass'; q.frequency.value = f || 1200; g.gain.value = v || .2; s.connect(q); q.connect(g); g.connect(m); s.start() };
   const vib = p => { if (op.vib && navigator.vibrate) try { navigator.vibrate(p) } catch (e) {} };
-  const falar = t => { if (!op.voz || !op.som) return; try { const v = speechSynthesis.getVoices(), u = new SpeechSynthesisUtterance(t); u.lang = 'pt-PT'; u.voice = v.find(x => /pt[-_]PT/i.test(x.lang)) || v.find(x => /^pt/i.test(x.lang)) || null; u.rate = 1.05; speechSynthesis.cancel(); speechSynthesis.speak(u) } catch (e) {} };
+  const ditas = new Set(); // cada frase só se ouve uma vez por sessão
+  const falar = t => { if (!op.voz || !op.som || ditas.has(t)) return; ditas.add(t); try { const v = speechSynthesis.getVoices(), u = new SpeechSynthesisUtterance(t); u.lang = 'pt-PT'; u.voice = v.find(x => /pt[-_]PT/i.test(x.lang)) || v.find(x => /^pt/i.test(x.lang)) || null; u.rate = 1.05; speechSynthesis.cancel(); speechSynthesis.speak(u) } catch (e) {} };
 
   // ---- nível do perito: g vai de 0 a 1, sobe com as vitórias e desce mais do dobro com as derrotas, e por isso estabiliza
   // perto de 7 vitórias em cada 10. O nível com nome nunca desce. Duas derrotas seguidas aliviam logo a partida seguinte.

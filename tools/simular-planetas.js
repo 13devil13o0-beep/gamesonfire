@@ -1,0 +1,10 @@
+// Carreiras simuladas da Chuva de Planetas. `erro` é o desvio da mira, em radianos; `cego` a frequência com que não escolhe o melhor tiro.
+global.window = global; global.addEventListener = () => {}; global.localStorage = { getItem: () => null, setItem() {} };
+const G = require('../rapidos/base.js'), P = require('../planetas/jogar/regras.js'), R = Math.random;
+const copia = e => ({ par: e.par, falhou: e.falhou, res: e.res, g: e.g.map(l => l.slice()) });
+function partida(d, erro, cego) { const q = P.dif(d), e = P.novo(R, q); let a = P.proxima(e, R), b = P.proxima(e, R), n = 0, com = 0;
+  for (; n < 400; n++) { let m = null; for (const [cor, troca] of [[a, 0], [b, 1]]) for (let k = 0; k < 44; k++) { const an = -Math.PI * (.06 + .88 * k / 43), t = P.tiro(e, an); if (!t) continue; const u = copia(e), r = P.pousa(u, t.l, t.c, cor), v = r.reb.length * 2 + r.cai.length * 3 - t.l * .25 + (P.viz(e, t.l, t.c).some(([x, y]) => P.em(e, x, y) === cor) ? 1.5 : 0) - troca * .2 + (R() < cego ? R() * 12 : 0); if (!m || v > m.v) m = { v, an, troca } } if (!m) return { v: 0, n }; if (m.troca) [a, b] = [b, a];
+    const t = P.tiro(e, m.an + (R() + R() - 1) * erro) || P.tiro(e, m.an); P.pousa(e, t.l, t.c, a); if (P.limpo(e)) return { v: 1, n }; a = b; b = P.proxima(e, R); if (P.deve(e, q)) P.desce(e, R, q); if (!P.cores(e).includes(a)) a = P.proxima(e, R); if (P.perdeu(e)) return { v: 0, n } } return { v: 0, n } }
+const J = [['perito', .01, .02], ['bom', .04, .15], ['mediano', .07, .35], ['fraco', .12, .6], ['muito fraco', .2, .9]];
+for (const d of [0, .25, .5, .75, 1]) console.log(d, J.map(([n, e, c]) => { let w = 0, s = 0; for (let i = 0; i < 24; i++) { const r = partida(d, e, c); w += r.v; s += r.n } return n + ' ' + Math.round(w / .24) + '% ' + Math.round(s / 24) + 't' }).join(' | '));
+if (process.argv[2]) for (const [n, e, c] of J) { const L = G.nivel('x'), H = []; for (let i = 0; i < 70; i++) { const v = partida(P.curva(L.dif()), e, c).v; H.push(v); L.fim(v) } const p = a => Math.round(a.reduce((x, y) => x + y, 0) / a.length * 100) + '%'; console.log(n, '| 1-20', p(H.slice(0, 20)), '| 21-70', p(H.slice(20)), '| g', L.D.g.toFixed(2), L.nome()) }

@@ -149,6 +149,7 @@ JOGOS = [
 # Todos usam a base comum em rapidos/ (nível do perito, desafio do dia, som e painéis).
 RAPIDOS = [
     {
+        'mao': True,      # o jogo tem a sua própria página em blocos/jogar/index.html
         'slug': 'blocos', 'nome': 'Porão da Arca', 'cor': '#ffb02e', 'capa': 'img/blocos-capa.jpg',
         'genero': 'Encaixar blocos', 'do': 'skytravellers',
         'lema': 'Arruma a carga da Arca e salta de estrela em estrela.',
@@ -167,6 +168,107 @@ RAPIDOS = [
         ],
         'saber': 'As estrelas da rota são verdadeiras e vêm por ordem de distância ao Sol, com um facto sobre cada uma no fim da viagem. São as mesmas que visitas no Skytravellers.',
         'controlos': [('Pousar a carga', 'arrastar com o rato, ou 1, 2, 3, setas e Enter', 'arrastar com o dedo'), ('Trocar a carga', 'G', 'botão Guincho'), ('Pausa', 'Esc', 'botão de pausa')],
+    },
+    {
+        'slug': 'cartas', 'nome': 'Cartas na Tasca', 'cor': '#ff4fa3', 'cor2': '#2fd6c4', 'capa': 'img/cartas-capa.jpg',
+        'genero': 'FreeCell e Paciência', 'do': 'calor-invictus', 'scripts': ['regras.js', 'baralhos.js', 'jogo.js'],
+        'lema': 'FreeCell e Paciência numa tasca das Sete Colinas.',
+        'resumo': 'A polícia do Calor Invictus anda à tua procura e tu estás escondido numa tasca, a jogar às cartas. Cada naipe arrumado tira-te uma estrela de procurado.',
+        'partida': '3 a 10 minutos',
+        'regras': [
+            'O objetivo é o mesmo nos dois jogos: arrumar os quatro naipes, do ás ao rei, nos quatro lugares de cima.',
+            'Nas colunas, as cartas põem-se por ordem a descer e com as cores alternadas: um 7 preto em cima de um 8 vermelho.',
+            'Na Paciência, vira o monte para teres cartas novas. Uma coluna vazia só recebe um rei.',
+            'No FreeCell, todas as cartas estão à vista e há casas livres onde podes guardar uma carta de cada vez.',
+            'Toca numa carta e ela vai para o melhor sítio, ou arrasta-a tu. As que já não fazem falta arrumam-se sozinhas.',
+        ],
+        'modos': [
+            ('Paciência', 'O clássico. Começa a virar uma carta de cada vez e, nos níveis altos, passa a virar três.'),
+            ('FreeCell', 'Só conta a cabeça, não a sorte: tudo está à vista. Nos níveis altos há menos uma casa livre.'),
+            ('Desafio do dia', 'O mesmo baralho para toda a gente, um dia FreeCell e no outro Paciência. Conta o tempo e as jogadas.'),
+        ],
+        'saber': 'Todos os baralhos têm solução: foram resolvidos antes de entrarem no jogo e estão por ordem de dificuldade. O teu nível escolhe o seguinte, e desfazer é sempre de graça. Aqui não há fichas nem apostas.',
+        'controlos': [('Mover cartas', 'clicar ou arrastar; ou 1 a 8 para a coluna e depois o destino', 'tocar ou arrastar'), ('Virar o monte', 'clicar, ou Espaço', 'tocar no monte'), ('Desfazer e dica', 'Z e H', 'botões em baixo'), ('Pausa', 'Esc', 'botão de pausa')],
+    },
+    {
+        'slug': 'planetas', 'nome': 'Chuva de Planetas', 'cor': '#49b8ff', 'cor2': '#ffd25a', 'capa': 'img/planetas-capa.jpg',
+        'genero': 'Bolas da mesma cor', 'do': 'skytravellers', 'scripts': ['../../rapidos/estrelas.js', 'regras.js', 'jogo.js'],
+        'lema': 'Junta três planetas da mesma cor e abre caminho à Arca.',
+        'resumo': 'Chovem planetas em cima da Arca, a nave do Skytravellers. Dispara outro da mesma cor: três juntos rebentam, e tudo o que estava pendurado neles cai no vazio.',
+        'regras': [
+            'Arrasta o dedo para apontar e larga para disparar. O percurso mostra os ressaltos nas margens e onde o planeta vai pousar.',
+            'Três ou mais da mesma cor rebentam. Os que ficam sem apoio caem, e valem muito mais pontos.',
+            'Cada tiro que não rebenta nada gasta uma das bolinhas ao lado da nave. Sem bolinhas, a chuva desce uma linha; quando já não há mais chuva, desce o teto.',
+            'Por cada oito planetas que caem ganhas um cometa, que leva tudo à volta.',
+            'Se os planetas chegarem à linha tracejada, acabou. Nos níveis altos há mais cores e rochas, que só saem a cair.',
+        ],
+        'modos': [
+            ('Abrir caminho', 'Limpa o céu e passas à estrela seguinte, com um facto sobre ela. A dificuldade ajusta-se a ti, de Cadete até Lenda.'),
+            ('Desafio do dia', 'O mesmo céu e 40 tiros para toda a gente. Ganha quem fizer mais pontos.'),
+            ('Sem fim', 'A chuva nunca pára. Até onde chegas?'),
+        ],
+        'saber': 'As estrelas por onde passas são verdadeiras e as mesmas do Skytravellers. Os planetas desta chuva é que são inventados.',
+        'controlos': [('Apontar e disparar', 'rato, ou setas e Espaço', 'arrastar e largar'), ('Trocar de planeta', 'X', 'botão Trocar, ou tocar no seguinte'), ('Cometa', 'C', 'botão Cometa'), ('Pausa', 'Esc', 'botão de pausa')],
+    },
+    {
+        'slug': 'biberoes', 'nome': 'Hora do Biberão', 'cor': '#a884ff', 'cor2': '#ff9ab0', 'capa': 'img/biberoes-capa.jpg',
+        'genero': 'Separar cores', 'do': 'human-kagoshico', 'scripts': ['regras.js', 'jogo.js'],
+        'lema': 'Separa as papas por sabores, antes que o bebé comece a chorar.',
+        'resumo': 'Na creche do Human Kagoshico misturaram as papas todas. Verte de um biberão para outro até cada um ter um só sabor, e não gastes a paciência do bebé.',
+        'regras': [
+            'Toca num biberão e depois noutro, para verter. Só se verte para cima do mesmo sabor, ou para um biberão vazio.',
+            'Cada biberão leva quatro doses. Com quatro doses iguais fica pronto e ganha a tetina.',
+            'Cada vez que vertes gastas um pouco da paciência do bebé. Se ela acabar, ele chora.',
+            'Podes desfazer três vezes e pedir um biberão a mais em cada partida.',
+            'Nos níveis altos há mais sabores e papas surpresa, marcadas com «?», que só se veem quando ficam em cima.',
+        ],
+        'modos': [
+            ('Creche', 'Um bebé de cada vez. A quantidade de sabores e a paciência ajustam-se a ti, de Cadete até Lenda.'),
+            ('Desafio do dia', 'Os mesmos oito sabores, misturados da mesma maneira, para toda a gente. Ganha quem verter menos vezes.'),
+            ('Turno da noite', 'Três minutos no relógio. Cada bebé alimentado dá-te mais uns segundos.'),
+        ],
+        'saber': 'Todas as misturas têm solução: o jogo resolve-as antes de as mostrar. Cada sabor tem a sua cor e o seu desenho, para quem não distingue bem as cores.',
+        'controlos': [('Verter', 'clicar em dois biberões, ou 1 a 9, 0, A, B e C', 'tocar em dois biberões'), ('Desfazer', 'Z', 'botão Desfazer'), ('Biberão extra', 'X', 'botão Mais um biberão'), ('Pausa', 'Esc', 'botão de pausa')],
+    },
+    {
+        'slug': 'azulejos', 'nome': 'Painel de Azulejos', 'cor': '#f0b93a', 'cor2': '#5f9bea', 'capa': 'img/azulejos-capa.jpg',
+        'genero': 'Peças que caem', 'do': 'calor-invictus', 'scripts': ['regras.js', 'paineis.js', 'jogo.js'],
+        'lema': 'Encaixa azulejos e destapa os painéis antigos da cidade.',
+        'resumo': 'Nas paredes das Sete Colinas, a cidade do Calor Invictus, há painéis escondidos. Encaixa os azulejos que caem: cada linha cheia destapa mais um bocado do desenho.',
+        'regras': [
+            'As peças caem uma a uma. Arrasta para as mover, toca para as rodar e puxa depressa para baixo para as largar.',
+            'Quando uma linha fica cheia de ponta a ponta, sai da parede e destapa um bocado do painel.',
+            'Várias linhas de uma vez, ou em peças seguidas, valem mais pontos.',
+            'Podes guardar uma peça para mais tarde e trocar com ela uma vez por jogada.',
+            'Se a parede encher até acima, acabou. Nos níveis altos as peças caem mais depressa e a parede já vem com azulejos partidos.',
+        ],
+        'modos': [
+            ('Restaurar painel', 'Destapa o desenho inteiro e passas ao seguinte: o elétrico, a caravela, a guitarra, a sardinha e outros. A dificuldade ajusta-se a ti.'),
+            ('Desafio do dia', 'As mesmas 60 peças para toda a gente. Ganha quem fizer mais pontos.'),
+            ('Sem fim', 'Painel atrás de painel, cada vez mais depressa.'),
+        ],
+        'saber': 'Os oito painéis foram desenhados para este jogo, a pensar nos azulejos azuis e brancos das ruas de Lisboa.',
+        'controlos': [('Mover', 'setas para os lados', 'arrastar'), ('Rodar', 'seta para cima', 'tocar, ou botão Rodar'), ('Descer e largar', 'seta para baixo e Espaço', 'arrastar, puxar depressa ou botão Largar'), ('Guardar a peça', 'C', 'botão Guardar'), ('Pausa', 'Esc', 'botão de pausa')],
+    },
+    {
+        'slug': 'telhados', 'nome': 'Telhados', 'cor': '#ff5f7e', 'cor2': '#2fd6c4', 'capa': 'img/telhados-capa.jpg',
+        'genero': 'Corrida com um dedo', 'do': 'calor-invictus', 'scripts': ['regras.js', 'jogo.js'], 'partida': '1 a 3 minutos',
+        'lema': 'Foge pelos telhados de Lisboa, de corda em corda, com um dedo só.',
+        'resumo': 'A Rita, do Calor Invictus, corre pelos telhados com o helicóptero da polícia atrás. Salta de prédio em prédio, balança-te nas luzes da rua e apanha pastéis de nata pelo caminho.',
+        'regras': [
+            'A Rita corre sozinha. Um toque salta.',
+            'No ar, segura o dedo perto de uma luz da rua e ela lança a corda. Larga quando já vais a subir do outro lado, para voares mais longe.',
+            'Tropeçar numa chaminé ou cair entre os prédios deixa a polícia aproximar-se. Se o avanço chegar a zero, foste apanhada.',
+            'Se falhares por pouco, a Rita agarra-se ao beiral e sobe.',
+            'Os pastéis de nata dão um pouco de avanço e desbloqueiam lenços novos.',
+        ],
+        'modos': [
+            ('Fuga', 'Chega à bandeira antes de seres apanhada. A velocidade, os vãos e a distância ajustam-se a ti, de Cadete até Lenda.'),
+            ('Corrida do dia', 'Os mesmos telhados para toda a gente. Corres contra o fantasma da tua melhor corrida de hoje.'),
+            ('Sem fim', 'Cada vez mais depressa, até onde conseguires.'),
+        ],
+        'saber': 'A cidade constrói-se à tua frente, sempre diferente, e todos os vãos se conseguem passar. É ficção: na vida real, os telhados são para os gatos.',
+        'controlos': [('Saltar', 'Espaço, seta para cima ou clique', 'tocar'), ('Lançar a corda', 'manter carregado no ar', 'segurar no ar'), ('Soltar a corda', 'largar', 'largar'), ('Pausa', 'Esc', 'botão de pausa')],
     },
 ]
 
@@ -380,7 +482,7 @@ def pagina_rapido(j):
 <section class="jogo-hero"><div>
   <div class="gen" style="color:var(--ct);font-weight:800;text-transform:uppercase;letter-spacing:.07em;font-size:14px">{e(j['genero'])} · Jogo rápido</div>
   <h1>{e(j['nome'])}</h1><p class="lead mut" style="font-size:19px">{e(j['resumo'])}</p>
-  <dl class="ficha"><dt>Preço</dt><dd>Grátis, sem conta</dd><dt>Idade</dt><dd>Para todas as idades</dd><dt>Partida</dt><dd>2 a 5 minutos</dd></dl>
+  <dl class="ficha"><dt>Preço</dt><dd>Grátis, sem conta</dd><dt>Idade</dt><dd>Para todas as idades</dd><dt>Partida</dt><dd>{j.get('partida', '2 a 5 minutos')}</dd></dl>
   <a class="bt p g" href="jogar/">Jogar agora</a></div>
   <a href="jogar/" aria-label="Jogar {e(j['nome'])}"><img class="capa" src="{r}{j['capa']}" alt="{e(j['nome'])}" width="1200" height="630"></a></section></div>
 <section class="b" style="--c:{j['cor']}"><div class="w texto" style="margin-left:auto;margin-right:auto;max-width:1120px"><h2>Como se joga</h2><ol class="passos" style="max-width:760px">{regras}</ol></div></section>
@@ -393,6 +495,32 @@ def pagina_rapido(j):
           "image": f"{BASE}/{j['capa']}", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}
     return pagina(f"{j['slug']}/", f"{j['nome']} — {j['lema']} | {NOME}", j['resumo'], corpo, imagem=j['capa'],
                   extra_head=f'<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>\n')
+
+
+def casca(j):
+    """A página do jogo em si: só a base comum e os ficheiros dele. O resto monta-se em rapidos/ecra.js."""
+    s = ''.join(f'<script src="{x}"></script>\n' for x in ['../../rapidos/base.js', '../../rapidos/ecra.js'] + j['scripts'])
+    return f"""<!doctype html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>{e(j['nome'])} — jogar | {NOME}</title>
+<meta name="description" content="{e(j['lema'])}">
+<meta name="robots" content="noindex">
+<link rel="canonical" href="{BASE}/{j['slug']}/">
+<meta name="theme-color" content="#07091a">
+<script>(function(){{var t;try{{t=localStorage.getItem("gof-tema")}}catch(e){{}}if(t!=="claro"&&t!=="escuro")t=matchMedia("(prefers-color-scheme: light)").matches?"claro":"escuro";document.documentElement.dataset.tema=t;document.querySelector("meta[name=theme-color]").content=t==="claro"?"#eef0fa":"#07091a"}})()</script>
+<link rel="icon" type="image/png" href="../../img/favicon.png">
+<link rel="apple-touch-icon" href="../../img/icone-180.png">
+<link rel="manifest" href="../../manifest.webmanifest">
+<link rel="stylesheet" href="../../rapidos/base.css">
+<style>:root{{--c:{j['cor']};--c2:{j['cor2']}}}</style>
+</head>
+<body>
+{s}</body>
+</html>
+"""
 
 
 def estrelas():
@@ -439,7 +567,7 @@ def inicio():
           "itemListElement": [{"@type": "ListItem", "position": i + 1, "url": f"{BASE}/jogos/{j['slug']}/", "name": j['nome']} for i, j in enumerate(JOGOS)]
           + [{"@type": "ListItem", "position": len(JOGOS) + i + 1, "url": f"{BASE}/{j['slug']}/", "name": j['nome']} for i, j in enumerate(RAPIDOS)]}
     return pagina('', f'{NOME} — jogos grátis no telemóvel e no computador',
-                  f'{LEMA} Calor Invictus, Skytravellers e Human Kagoshico: escolhe e joga.', corpo, 'inicio',
+                  f'{LEMA} Calor Invictus, Skytravellers, Human Kagoshico e jogos rápidos: escolhe e joga.', corpo, 'inicio',
                   extra_head=f'<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>\n')
 
 
@@ -750,6 +878,8 @@ def main():
         escrever(f'jogos/{j["slug"]}/index.html', pagina_jogo(j))
     for j in RAPIDOS:
         escrever(f'{j["slug"]}/index.html', pagina_rapido(j))
+        if not j.get('mao'):
+            escrever(f'{j["slug"]}/jogar/index.html', casca(j))
     escrever('rapidos/estrelas.js', estrelas())
     escrever('aprender/index.html', aprender())
     escrever('sobre/index.html', sobre())
