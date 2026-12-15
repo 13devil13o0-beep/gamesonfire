@@ -252,20 +252,21 @@ RAPIDOS = [
     },
     {
         'slug': 'telhados', 'nome': 'Telhados', 'cor': '#ff5f7e', 'cor2': '#2fd6c4', 'capa': 'img/telhados-capa.jpg',
-        'genero': 'Corrida com um dedo', 'do': 'calor-invictus', 'scripts': ['regras.js', 'jogo.js'], 'partida': '1 a 3 minutos',
+        'genero': 'Corrida com um dedo', 'do': 'calor-invictus', 'scripts': ['regras.js', 'jogo.js'], 'partida': '2 a 10 minutos',
         'lema': 'Foge pelos telhados de Lisboa, de corda em corda, com um dedo só.',
         'resumo': 'A Rita, do Calor Invictus, corre pelos telhados com o helicóptero da polícia atrás. Salta de prédio em prédio, balança-te nas luzes da rua e apanha pastéis de nata pelo caminho.',
         'regras': [
             'A Rita corre sozinha. Um toque salta.',
             'Nas avenidas há várias luzes seguidas: vai de corda em corda sem tocar no chão, e cada balanço a mais dá natas.',
             'No ar, segura o dedo perto de uma luz da rua e ela lança a corda. Larga quando já vais a subir do outro lado, para voares mais longe.',
+            'Cada bairro tem a sua hora e a sua manha: os lençóis estendidos de Alfama, o elétrico da Baixa, que serve de ponte, os balões da Ribeira e as avenidas compridas do Bairro Alto.',
             'Os toldos às riscas atiram-te para o ar. Os drones andam à altura de um salto: passa por baixo a correr.',
             'Tropeçar numa chaminé, bater num drone ou cair entre os prédios deixa a polícia aproximar-se. Se o avanço chegar a zero, foste apanhada.',
             'Se falhares por pouco, a Rita agarra-se ao beiral e sobe.',
             'Os pastéis de nata dão um pouco de avanço e desbloqueiam lenços novos.',
         ],
         'modos': [
-            ('Fuga', 'Chega à bandeira antes de seres apanhada. A velocidade, os vãos e a distância ajustam-se a ti, de Cadete até Lenda.'),
+            ('Fuga', 'De bairro em bairro, sem parar: passas a bandeira e continuas a correr. Se fores apanhada, recomeças no bairro onde ias. A velocidade, os vãos e a distância ajustam-se a ti, de Cadete até Lenda.'),
             ('Corrida do dia', 'Os mesmos telhados para toda a gente. Corres contra o teu fantasma, e podes mandar a corrida a um amigo para ele tentar bater-te.'),
             ('Sem fim', 'Cada vez mais depressa, até onde conseguires.'),
         ],

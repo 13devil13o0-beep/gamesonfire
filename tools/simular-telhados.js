@@ -1,7 +1,7 @@
 // Corredores simulados nos Telhados. `j`: erro no tempo de cada toque, em segundos; `f`: toques que falha de todo.
 global.window = global; global.addEventListener = () => {}; global.localStorage = { getItem: () => null, setItem() {} };
 const G = require('../rapidos/base.js'), T = require('../telhados/jogar/regras.js'), R = Math.random, gau = () => (R() + R() + R() - 1.5) * .82;
-function corrida(d, j, f, max) { const e = T.novo(G.acaso(Math.floor(R() * 1e9)), T.dif(d)); let alvo = null, er = 0, rel = .62;
+function corrida(d, j, f, max) { const e = T.novo(G.acaso(Math.floor(R() * 1e9)), T.dif(d), Math.floor(R() * 4)); let alvo = null, er = 0, rel = .62;
   for (let k = 0; k < 120 * 400 && !e.fim; k++) { if (e.chao) { if (e.seg) T.larga(e); const t = e.c.T.find(t => e.x >= t.x - .4 && e.x <= t.x + t.w + .3); if (t) { let ob = t.x + t.w, m = .35, id = t; for (const c of t.c) if (!c.b && c.x > e.x && c.x < ob) { ob = c.x; m = e.vx * .2 + .35; id = c } if (alvo !== id) { alvo = id; er = R() < f ? -1 : gau() * j * 1.6; rel = .62 + gau() * j * 4 } if (ob - e.x < m - er * e.vx) T.prime(e) } } else if (!e.seg) { const prox = e.c.T.find(t => t.x > e.x); if (prox && prox.g && !(er <= -1) && e.ar > .2 && T.gancho(e) && (e.ar > .24 + Math.abs(er))) T.prime(e) } else if (e.corda) { if (Math.atan2(e.x - e.corda.x, e.corda.y - e.y) > rel) T.larga(e) } else if (e.ar > .3 && e.seg && !T.gancho(e)) T.larga(e);
     T.passo(e); if (e.x >= (max || e.q.meta)) return { v: 1, x: e.x, q: e.quedas, t: e.t } } return { v: 0, x: e.x, q: e.quedas, t: e.t } }
 const J = [['perito', .015, .003], ['bom', .04, .012], ['mediano', .07, .03], ['fraco', .11, .06], ['muito fraco', .16, .11]];
