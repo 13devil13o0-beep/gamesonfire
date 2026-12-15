@@ -33,7 +33,7 @@ e = html.escape
 JOGOS = [
     {
         'slug': 'calor-invictus', 'nome': 'Calor Invictus', 'cor': '#ff4fa3', 'cor2': '#2fd6c4',
-        'url': 'https://calor.gamesonfire.net', 'icone': 'img/calor-icone.png', 'capa': 'img/calor-invictus.jpg',
+        'url': 'https://calor.gamesonfire.net', 'icone': 'img/calor-icone.png', 'capa': 'img/calor-capa.jpg',
         'lema': 'Foge à polícia numa cidade inventada ou na tua cidade real.',
         'genero': 'Ação em mundo aberto', 'estado': 'Disponível', 'idade': 'Maiores de 13 anos',
         'preco': 'Grátis, com compras opcionais',
@@ -64,7 +64,7 @@ JOGOS = [
             ('Pausa e guia rápido', 'P e H', 'botões de pausa e ?'),
         ],
         'galeria': [('img/calor-invictus-rua.jpg', 'Perseguição de carro pelas ruas da cidade'),
-                    ('img/calor-invictus.jpg', 'Calor Invictus')],
+                    ('img/calor-capa.jpg', 'Calor Invictus')],
         'privacidade': 'https://calor.gamesonfire.net/privacidade.html',
         'termos': 'https://calor.gamesonfire.net/termos.html',
         'notas': 'Joga-se sem conta. A conta, que é opcional, guarda o progresso; entre os 13 e os 17 anos as compras precisam de autorização de um tutor. '
@@ -114,7 +114,7 @@ JOGOS = [
     },
     {
         'slug': 'human-kagoshico', 'nome': 'Human Kagoshico', 'cor': '#7b5cff', 'cor2': '#ffb3c7',
-        'url': 'https://kagoshico.gamesonfire.net', 'icone': 'img/kagoshico-icone.png', 'capa': 'img/human-kagoshico.jpg',
+        'url': 'https://kagoshico.gamesonfire.net', 'icone': 'img/kagoshico-icone.png', 'capa': 'img/kagoshico-capa.jpg',
         'lema': 'Cuida de um humano virtual desde o biberão até aos 21 anos.',
         'genero': 'Simulação de vida', 'estado': 'Disponível', 'idade': 'Maiores de 13 anos',
         'preco': 'Grátis, com Premium opcional',
@@ -137,7 +137,7 @@ JOGOS = [
             ('Gerações mensais', 'Classificação por apelido, emblemas e herança.'),
         ],
         'controlos': None,
-        'galeria': [('img/human-kagoshico.jpg', 'Human Kagoshico')],
+        'galeria': [('img/kagoshico-capa.jpg', 'Human Kagoshico')],
         'privacidade': 'https://kagoshico.gamesonfire.net/privacidade.html',
         'termos': 'https://kagoshico.gamesonfire.net/termos.html',
         'notas': 'Entra-se com um link enviado por email, sem palavra-passe. '
