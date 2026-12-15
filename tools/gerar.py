@@ -310,6 +310,7 @@ p{margin:0 0 1em}.mut{color:var(--mut)}
 .pilulas{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0;padding:0;list-style:none}
 .pilulas li{border:1px solid var(--line);border-radius:999px;padding:5px 12px;font-size:14px;color:var(--mut)}
 .grelha{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:20px;margin:10px 0 50px}
+@media(min-width:720px){.grelha.dois{grid-template-columns:1fr 1fr}}
 .cartao{position:relative;display:flex;flex-direction:column;background:var(--bg2);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;transition:transform .2s,border-color .2s}
 .cartao:hover{transform:translateY(-3px);border-color:var(--c)}
 .cartao .capa{aspect-ratio:1200/630;object-fit:cover;width:100%;height:auto;border-bottom:1px solid var(--line)}
@@ -463,12 +464,14 @@ def cartao(j, r):
 </article>"""
 
 
-def cartao_rapido(j, r):
-    return f"""<article class="cartao" style="--c:{j['cor']}">
+def cartao_rapido(j, r, destaque=False):
+    etq = '<span class="etq">Novo</span>' if destaque else ''
+    pil = '<ul class="pilulas" style="margin:4px 0 0"><li>Grátis, sem conta</li><li>Para todas as idades</li></ul>' if destaque else ''
+    return f"""<article class="cartao" style="--c:{j['cor']}">{etq}
   <a href="{r}{j['slug']}/jogar/" aria-label="Jogar {e(j['nome'])}"><img class="capa" src="{r}{j['capa']}" alt="" loading="lazy" width="1200" height="630"></a>
   <div class="corpo"><div><div class="gen">{e(j['genero'])}</div><h3>{e(j['nome'])}</h3></div>
     <p class="mut" style="margin:0">{e(j['lema'])}</p>
-    <div class="acoes"><a class="bt p" href="{r}{j['slug']}/jogar/">Jogar</a><a class="bt s" href="{r}{j['slug']}/">Como se joga</a></div></div>
+    {pil}<div class="acoes"><a class="bt p" href="{r}{j['slug']}/jogar/">Jogar</a><a class="bt s" href="{r}{j['slug']}/">Como se joga</a></div></div>
 </article>"""
 
 
@@ -537,6 +540,12 @@ def estrelas():
     return '// Gerado por tools/gerar.py a partir de tools/ceu.json. Não editar à mão.\nconst ESTRELAS = ' + json.dumps(L, ensure_ascii=False, indent=1) + ';\n'
 
 
+# Ordem dos jogos em destaque no início. Os Jogos rápidos que aqui entram saem da secção de baixo, para não aparecerem duas vezes.
+TOPO = ['calor-invictus', 'telhados', 'skytravellers', 'human-kagoshico']
+DESTAQUE = [next(x for x in JOGOS + RAPIDOS if x['slug'] == k) for k in TOPO]
+RESTO = [x for x in RAPIDOS if x['slug'] not in TOPO]
+
+
 def inicio():
     factos = [f for f in CEU['lug'] if f['n'] in ('Proxima Centauri', 'Algol', '61 Cyg')]
     nomes = {'61 Cyg': '61 Cygni', "Barnard's Star": 'Estrela de Barnard', "Luyten's Star": 'Estrela de Luyten', "Kapteyn's Star": 'Estrela de Kapteyn'}
@@ -547,9 +556,9 @@ def inicio():
   <p class="lead">{e(LEMA)} Todos abrem no navegador, e todos se podem instalar no telemóvel como uma app.</p>
   <ul class="pilulas"><li>Telemóvel e computador</li><li>Em português</li><li>Sem descarregar nada</li><li>{len(JOGOS) + len(RAPIDOS)} jogos</li></ul>
 </section>
-<div class="grelha">{''.join(cartao(j, '') for j in JOGOS)}</div>
+<div class="grelha dois">{''.join(cartao(j, '') if j in JOGOS else cartao_rapido(j, '', True) for j in DESTAQUE)}</div>
 <section id="rapidos" style="scroll-margin-top:80px"><h2>Jogos rápidos</h2><p class="mut texto">Partidas de poucos minutos, com um dedo só. A dificuldade ajusta-se a ti e há um desafio novo todos os dias.</p>
-<div class="grelha">{''.join(cartao_rapido(j, '') for j in RAPIDOS)}</div></section>
+<div class="grelha">{''.join(cartao_rapido(j, '') for j in RESTO)}</div></section>
 {espaco('inicio', '')}
 </div>
 <section class="b"><div class="w" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:34px;align-items:start">
@@ -567,8 +576,7 @@ def inicio():
   </div>
 </div></section>"""
     ld = {"@context": "https://schema.org", "@type": "ItemList", "name": NOME,
-          "itemListElement": [{"@type": "ListItem", "position": i + 1, "url": f"{BASE}/jogos/{j['slug']}/", "name": j['nome']} for i, j in enumerate(JOGOS)]
-          + [{"@type": "ListItem", "position": len(JOGOS) + i + 1, "url": f"{BASE}/{j['slug']}/", "name": j['nome']} for i, j in enumerate(RAPIDOS)]}
+          "itemListElement": [{"@type": "ListItem", "position": i + 1, "url": f"{BASE}/{'jogos/' if j in JOGOS else ''}{j['slug']}/", "name": j['nome']} for i, j in enumerate(DESTAQUE + RESTO)]}
     return pagina('', f'{NOME} — jogos grátis no telemóvel e no computador',
                   f'{LEMA} Calor Invictus, Skytravellers, Human Kagoshico e jogos rápidos: escolhe e joga.', corpo, 'inicio',
                   extra_head=f'<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>\n')
