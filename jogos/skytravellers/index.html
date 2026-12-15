@@ -14,26 +14,31 @@
 <meta property="og:image" content="https://gamesonfire.net/img/skytravellers-combate.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#07091a">
+<script>/* tema: o escolhido no botão ou, sem escolha, o do aparelho */(function(){var t;try{t=localStorage.getItem("gof-tema")}catch(e){}if(t!=="claro"&&t!=="escuro")t=matchMedia("(prefers-color-scheme: light)").matches?"claro":"escuro";document.documentElement.dataset.tema=t;document.querySelector("meta[name=theme-color]").content=t==="claro"?"#f6f6fc":"#07091a"})()</script>
 <meta name="google-adsense-account" content="ca-pub-5194189885671918">
 <link rel="icon" type="image/png" href="../../img/favicon.png">
 <link rel="apple-touch-icon" href="../../img/icone-180.png">
 <link rel="manifest" href="../../manifest.webmanifest">
 <meta name="apple-mobile-web-app-title" content="Games on Fire">
 <style>
-:root{color-scheme:dark;--bg:#07091a;--bg2:#0e1330;--ink:#eef1ff;--mut:#a3abcf;--line:rgba(160,175,240,.18);--ac:#ffb02e;--r:18px}
+:root{color-scheme:dark;--bg:#07091a;--bg2:#0e1330;--ink:#eef1ff;--mut:#a3abcf;--line:rgba(160,175,240,.18);--ac:#ffb02e;--r:18px;--topo:rgba(7,9,26,.72);--etq:rgba(7,9,26,.85);--leve:rgba(255,255,255,.06);--leve2:rgba(255,255,255,.03);--luz1:#24184d;--luz2:#0f2a4a;--tinta:100%}
+:root[data-tema=claro]{color-scheme:light;--bg:#f6f6fc;--bg2:#fff;--ink:#15182e;--mut:#535b7c;--line:rgba(45,55,120,.17);--topo:rgba(255,255,255,.82);--etq:rgba(255,255,255,.93);--leve:rgba(45,55,120,.08);--leve2:rgba(45,55,120,.03);--luz1:#ffe3ef;--luz2:#e2edff;--tinta:52%}
+/* no claro, as cores vivas dos jogos escurecem quando são texto, para se lerem */
+.cartao,.caixa,.ceu,.rank,.jogo-hero,section{--ct:color-mix(in srgb,var(--c,var(--ac)) var(--tinta),#1b1030)}
+.tema{flex:none;width:40px;height:40px;display:grid;place-items:center;border-radius:12px;border:1px solid var(--line);background:none;color:var(--ink);cursor:pointer;padding:0}.tema svg{width:19px;height:19px}.tema .sol{display:none}[data-tema=claro] .tema .sol{display:block}[data-tema=claro] .tema .lua{display:none}
 *{box-sizing:border-box}html{scroll-behavior:smooth}
-body{margin:0;background:radial-gradient(1200px 600px at 80% -10%,#24184d 0,transparent 60%),radial-gradient(900px 500px at -10% 20%,#0f2a4a 0,transparent 55%),var(--bg);
+body{margin:0;background:radial-gradient(1200px 600px at 80% -10%,var(--luz1) 0,transparent 60%),radial-gradient(900px 500px at -10% 20%,var(--luz2) 0,transparent 55%),var(--bg);
   color:var(--ink);font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased}
 a{color:inherit}img{max-width:100%;display:block}
 .w{max-width:1120px;margin:0 auto;padding:0 20px}
-header.top{position:sticky;top:0;z-index:5;backdrop-filter:blur(10px);background:rgba(7,9,26,.72);border-bottom:1px solid var(--line)}
+header.top{position:sticky;top:0;z-index:5;backdrop-filter:blur(10px);background:var(--topo);border-bottom:1px solid var(--line)}
 header.top .w{display:flex;align-items:center;gap:18px;height:62px}
-.inst{margin-left:auto;flex:none;font:inherit;font-weight:700;font-size:15px;color:#fff;background:linear-gradient(90deg,#ff4fa3,#7b5cff);border:0;border-radius:999px;padding:8px 14px;cursor:pointer}
+.inst{flex:none;font:inherit;font-weight:700;font-size:15px;color:#fff;background:linear-gradient(90deg,#ff4fa3,#7b5cff);border:0;border-radius:999px;padding:8px 14px;cursor:pointer}
 .ios{position:fixed;inset:0;z-index:50;display:flex;align-items:flex-end;justify-content:center;background:rgba(3,4,12,.7);padding:16px}.ios>div{max-width:440px;width:100%;background:var(--bg2);border:1px solid var(--line);border-radius:18px;padding:20px}.ios ol{padding-left:22px;margin:10px 0 16px}
 .marca{white-space:nowrap;display:flex;align-items:center;gap:10px;font-weight:800;font-size:19px;text-decoration:none;letter-spacing:-.01em}
 .marca i{display:flex;gap:4px}.marca i b{width:10px;height:10px;border-radius:50%}
 nav.m{margin-left:auto;display:flex;gap:4px}nav.m a{text-decoration:none;color:var(--mut);padding:8px 12px;border-radius:10px;font-size:15px}
-nav.m a:hover,nav.m a[aria-current]{color:var(--ink);background:rgba(255,255,255,.06)}
+nav.m a:hover,nav.m a[aria-current]{color:var(--ink);background:var(--leve)}
 @media(max-width:560px){nav.m a.sec{display:none}.inst{padding:7px 10px;font-size:15px}.inst span{display:none}header.top .w{gap:10px}}
 @media(max-width:340px){.marca{font-size:15px}.marca i{display:none}}
 @media(max-width:420px){nav.m a.ini{display:none}.marca{font-size:17px}nav.m a{padding:8px 9px}}
@@ -49,22 +54,22 @@ p{margin:0 0 1em}.mut{color:var(--mut)}
 .cartao .capa{aspect-ratio:1200/630;object-fit:cover;width:100%;height:auto;border-bottom:1px solid var(--line)}
 .cartao .corpo{padding:18px 18px 20px;display:flex;flex-direction:column;gap:8px;flex:1}
 .cartao .cab{display:flex;align-items:center;gap:12px}.cartao .cab img{width:46px;height:46px;border-radius:12px}
-.cartao h3{margin:0}.cartao .gen{font-size:13px;color:var(--c);font-weight:700;text-transform:uppercase;letter-spacing:.06em}
-.cartao .acoes{display:flex;gap:10px;margin-top:auto;padding-top:8px}
-.etq{position:absolute;top:12px;left:12px;background:rgba(7,9,26,.85);border:1px solid var(--c);color:var(--ink);font-size:13px;font-weight:700;padding:4px 10px;border-radius:999px}
-.bt{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 20px;border-radius:12px;font-weight:750;text-decoration:none;font-size:16px;border:1px solid transparent}
+.cartao h3{margin:0}.cartao .gen{font-size:13px;color:var(--ct);font-weight:700;text-transform:uppercase;letter-spacing:.06em}
+.cartao .acoes{display:flex;flex-wrap:wrap;gap:10px;margin-top:auto;padding-top:8px}
+.etq{position:absolute;top:12px;left:12px;background:var(--etq);border:1px solid var(--c);color:var(--ink);font-size:13px;font-weight:700;padding:4px 10px;border-radius:999px}
+button.bt{font-family:inherit;cursor:pointer}.bt[hidden]{display:none}.bt{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 20px;border-radius:12px;font-weight:750;text-decoration:none;font-size:16px;border:1px solid transparent}
 .bt.p{background:var(--c,var(--ac));color:#140d00}.bt.p:hover{filter:brightness(1.08)}
-.bt.s{border-color:var(--line);color:var(--ink);background:rgba(255,255,255,.03)}.bt.s:hover{border-color:var(--c,var(--ac))}
+.bt.s{border-color:var(--line);color:var(--ink);background:var(--leve2)}.bt.s:hover{border-color:var(--c,var(--ac))}
 .bt.g{min-height:56px;font-size:18px;padding:0 28px}
 section.b{padding:46px 0;border-top:1px solid var(--line)}
 .tres{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
 .caixa{background:var(--bg2);border:1px solid var(--line);border-radius:var(--r);padding:20px}
-.caixa h3{color:var(--c,var(--ac));font-size:17px;margin-bottom:6px}.caixa p{margin:0;color:var(--mut);font-size:15.5px}
+.caixa h3{color:var(--ct);font-size:17px;margin-bottom:6px}.caixa p{margin:0;color:var(--mut);font-size:15.5px}
 .facto{border-left:3px solid var(--ac);padding:2px 0 2px 16px;margin:0 0 18px}.facto b{display:block}
 .jogo-hero{padding:40px 0 30px;display:grid;grid-template-columns:1.05fr 1fr;gap:34px;align-items:center}
 @media(max-width:860px){.jogo-hero{grid-template-columns:1fr}}
 .jogo-hero img.capa{border-radius:var(--r);border:1px solid var(--line);width:100%;height:auto;aspect-ratio:1200/630;object-fit:cover}
-.ficha{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;margin:18px 0 22px;font-size:15.5px}.ficha dt{color:var(--mut)}.ficha dd{margin:0;font-weight:650}
+.jogo-hero .bt.s{margin-left:4px}.ficha{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;margin:18px 0 22px;font-size:15.5px}.ficha dt{color:var(--mut)}.ficha dd{margin:0;font-weight:650}
 table{width:100%;border-collapse:collapse;font-size:15.5px;background:var(--bg2);border-radius:var(--r);overflow:hidden}
 th,td{text-align:left;padding:11px 14px;border-bottom:1px solid var(--line)}th{color:var(--mut);font-weight:600;font-size:14px}
 .galeria{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
@@ -74,7 +79,7 @@ th,td{text-align:left;padding:11px 14px;border-bottom:1px solid var(--line)}th{c
 .passos li{counter-increment:p;position:relative;padding-left:44px}.passos li:before{content:counter(p);position:absolute;left:0;top:0;width:30px;height:30px;border-radius:50%;background:var(--c,var(--ac));color:#140d00;font-weight:800;display:grid;place-items:center;font-size:15px}
 .texto{max-width:760px}.texto p{font-size:17.5px}
 .ceu{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
-.ceu .caixa b{display:block;margin-bottom:4px;color:var(--ink)}.ceu .caixa small{color:var(--ac);font-weight:700;font-size:12.5px;text-transform:uppercase;letter-spacing:.05em}
+.ceu .caixa b{display:block;margin-bottom:4px;color:var(--ink)}.ceu .caixa small{color:var(--ct);font-weight:700;font-size:12.5px;text-transform:uppercase;letter-spacing:.05em}
 footer{border-top:1px solid var(--line);padding:34px 0 50px;color:var(--mut);font-size:15px}
 footer .w{display:flex;flex-wrap:wrap;gap:16px 28px;align-items:center}footer nav{display:flex;gap:18px;flex-wrap:wrap}footer a{text-decoration:none}footer a:hover{color:var(--ink)}
 .patro{margin:0 0 40px}.patro .rot{font-size:12.5px;color:var(--mut);margin:0 0 6px;letter-spacing:.02em}
@@ -82,7 +87,7 @@ footer .w{display:flex;flex-wrap:wrap;gap:16px 28px;align-items:center}footer na
 .patro .conv{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;padding:22px 24px;border-radius:14px;border:1px dashed rgba(255,176,46,.55);background:linear-gradient(100deg,rgba(255,176,46,.10),rgba(255,79,163,.08) 50%,rgba(123,92,255,.10))}
 .patro .conv b{font-size:19px;display:block}.patro .conv span{color:var(--mut);font-size:15px}
 .precos{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}
-.rank{list-style:none;counter-reset:r;padding:0;margin:14px 0 0;display:grid;gap:8px;max-width:680px}.rank li{counter-increment:r;display:flex;gap:12px;align-items:baseline;flex-wrap:wrap;background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:10px 14px}.rank li:not(.mut)::before{content:counter(r)'.';font-weight:800;color:var(--c,#ffb02e);min-width:26px}.rank li span{color:var(--mut);font-size:15px}
+.rank{list-style:none;counter-reset:r;padding:0;margin:14px 0 0;display:grid;gap:8px;max-width:680px}.rank li{counter-increment:r;display:flex;gap:12px;align-items:baseline;flex-wrap:wrap;background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:10px 14px}.rank li:not(.mut)::before{content:counter(r)'.';font-weight:800;color:var(--ct);min-width:26px}.rank li span{color:var(--mut);font-size:15px}
 .precos .caixa ul{margin:10px 0 0;padding-left:18px;color:var(--mut);font-size:15px}
 footer button.lnk{background:none;border:0;color:inherit;font:inherit;padding:0;cursor:pointer}footer button.lnk:hover{color:var(--ink)}
 .migalhas{font-size:14px;color:var(--mut);padding-top:22px}.migalhas a{text-decoration:none}
@@ -95,6 +100,7 @@ footer button.lnk{background:none;border:0;color:inherit;font:inherit;padding:0;
 <header class="top"><div class="w">
   <a class="marca" href="../../"><i aria-hidden="true"><b style="background:#ffb02e"></b><b style="background:#ff4fa3"></b><b style="background:#7b5cff"></b></i>Games on Fire</a>
   <nav class="m" aria-label="Principal"><a class="ini" href="../../">Jogos</a><a class="" href="../../rankings/">Rankings</a><a class="sec" href="../../aprender/">Aprender</a><a class="sec" href="../../avenca/">Avença</a><a class="sec" href="../../sobre/">Sobre</a><a class="sec" href="../../contacto/">Contacto</a></nav>
+  <button class="tema" id="tema" type="button" aria-label="Mudar para o tema claro"><svg class="lua" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.500A8.500 8.500 0 019.500 4a8.500 8.500 0 1010.500 10.500z"/></svg><svg class="sol" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.500"/><path d="M12 2v2.500M12 19.500V22M2 12h2.500M19.500 12H22M5 5l1.700 1.700M17.300 17.300L19 19M19 5l-1.700 1.700M6.700 17.300L5 19"/></svg></button>
   <button class="inst" id="instalar" type="button" aria-label="Instalar a app" hidden>📲<span> Instalar</span></button>
 </div></header>
 <main>
@@ -102,11 +108,11 @@ footer button.lnk{background:none;border:0;color:inherit;font:inherit;padding:0;
 <div class="migalhas"><a href="../../">Jogos</a> › Skytravellers</div>
 <section class="jogo-hero">
   <div>
-    <div class="gen" style="color:#ffb02e;font-weight:800;text-transform:uppercase;letter-spacing:.07em;font-size:14px">Aventura espacial · Novo</div>
+    <div class="gen" style="color:var(--ct);font-weight:800;text-transform:uppercase;letter-spacing:.07em;font-size:14px">Aventura espacial · Novo</div>
     <h1>Skytravellers</h1>
     <p class="lead mut" style="font-size:19px">Uma frota humana em fuga salta de estrela em estrela pelo céu real que rodeia o Sol. Cada estrela do mapa existe mesmo, no sítio certo, e cada viagem ensina alguma coisa sobre ela.</p>
     <dl class="ficha"><dt>Preço</dt><dd>Grátis, sem conta</dd><dt>Idade</dt><dd>Para todas as idades</dd><dt>Onde</dt><dd>Telemóvel e computador, no navegador</dd><dt>Endereço</dt><dd>skytravellers.gamesonfire.net</dd></dl>
-    <a class="bt p g" href="https://skytravellers.gamesonfire.net" rel="noopener">Jogar agora</a>
+    <a class="bt p g" data-jogo="https://skytravellers.gamesonfire.net" href="https://skytravellers.gamesonfire.net" rel="noopener">Jogar agora</a> <button class="bt s g" data-inst="https://skytravellers.gamesonfire.net" type="button" hidden>Instalar</button>
   </div>
   <img class="capa" src="../../img/skytravellers-combate.jpg" alt="Skytravellers" width="1200" height="630">
 </section>
@@ -119,7 +125,7 @@ footer button.lnk{background:none;border:0;color:inherit;font:inherit;padding:0;
 <section class="b" style="--c:#ffb02e"><div class="w" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:34px">
   <div><h2>Instalar no telemóvel</h2><ol class="passos">
     <li>Abre <a href="https://skytravellers.gamesonfire.net">skytravellers.gamesonfire.net</a> no navegador do telemóvel.</li>
-    <li><b>Android:</b> toca em «Instalar» no jogo ou no menu do Chrome. <b>iPhone:</b> no Safari, toca em Partilhar e em «Adicionar ao ecrã principal».</li>
+    <li><b>Android:</b> escolhe «Instalar e jogar» à entrada. <b>iPhone:</b> no Safari, toca em Partilhar e em «Adicionar ao ecrã principal».</li>
     <li>O ícone fica no ecrã e o jogo abre em ecrã inteiro, como uma app.</li></ol></div>
   <div><h2>Idade e privacidade</h2><p class="mut">Para todas as idades. Não pede conta nem guarda dados fora do teu aparelho: o progresso fica no próprio navegador. As fotografias vêm da Wikimedia Commons, com os créditos de cada uma.</p></div>
 </div></section>
@@ -130,7 +136,7 @@ footer button.lnk{background:none;border:0;color:inherit;font:inherit;padding:0;
     <div class="cab"><img src="../../img/calor-icone.png" alt="" width="46" height="46"><div><div class="gen">Ação em mundo aberto</div><h3>Calor Invictus</h3></div></div>
     <p class="mut" style="margin:0">Foge à polícia numa cidade inventada ou na tua cidade real.</p>
     <ul class="pilulas" style="margin:4px 0 0"><li>Grátis, com compras opcionais</li><li>Maiores de 13 anos</li></ul>
-    <div class="acoes"><a class="bt p" href="https://calor.gamesonfire.net" rel="noopener">Jogar agora</a><a class="bt s" href="../../jogos/calor-invictus/">Saber mais</a></div>
+    <div class="acoes"><a class="bt p" data-jogo="https://calor.gamesonfire.net" href="https://calor.gamesonfire.net" rel="noopener">Jogar agora</a><button class="bt s" data-inst="https://calor.gamesonfire.net" type="button" hidden>Instalar</button><a class="bt s" href="../../jogos/calor-invictus/">Saber mais</a></div>
   </div>
 </article><article class="cartao" style="--c:#7b5cff">
   <span class="etq">Disponível</span>
@@ -139,7 +145,7 @@ footer button.lnk{background:none;border:0;color:inherit;font:inherit;padding:0;
     <div class="cab"><img src="../../img/kagoshico-icone.png" alt="" width="46" height="46"><div><div class="gen">Simulação de vida</div><h3>Human Kagoshico</h3></div></div>
     <p class="mut" style="margin:0">Cuida de um humano virtual desde o biberão até aos 21 anos.</p>
     <ul class="pilulas" style="margin:4px 0 0"><li>Grátis, com Premium opcional</li><li>Maiores de 13 anos</li></ul>
-    <div class="acoes"><a class="bt p" href="https://kagoshico.gamesonfire.net" rel="noopener">Jogar agora</a><a class="bt s" href="../../jogos/human-kagoshico/">Saber mais</a></div>
+    <div class="acoes"><a class="bt p" data-jogo="https://kagoshico.gamesonfire.net" href="https://kagoshico.gamesonfire.net" rel="noopener">Jogar agora</a><button class="bt s" data-inst="https://kagoshico.gamesonfire.net" type="button" hidden>Instalar</button><a class="bt s" href="../../jogos/human-kagoshico/">Saber mais</a></div>
   </div>
 </article></div></div></section>
 </main>
@@ -159,6 +165,17 @@ if(ios&&!inst)b.hidden=false;
 b.onclick=async()=>{if(ev){ev.prompt();await ev.userChoice;ev=null;b.hidden=true;return}
   const o=document.createElement('div');o.className='ios';o.innerHTML='<div><h3 style="margin:0">Instalar o Games on Fire</h3><ol><li>Toca em <b>Partilhar</b> (o quadrado com a seta, em baixo ou em cima no Safari).</li><li>Escolhe <b>Adicionar ao ecrã principal</b>.</li><li>Toca em <b>Adicionar</b>.</li></ol><button class="bt p" style="--c:#ffb02e;border:0" type="button">Percebi</button></div>';
   o.onclick=e=>{if(e.target===o||e.target.tagName==='BUTTON')o.remove()};document.body.appendChild(o)}}
+</script>
+<script>
+// Tema claro ou escuro: fica guardado neste aparelho.
+{const b=document.getElementById('tema'),R=document.documentElement,rot=()=>b.setAttribute('aria-label','Mudar para o tema '+(R.dataset.tema==='claro'?'escuro':'claro'));rot();
+b.onclick=()=>{const t=R.dataset.tema==='claro'?'escuro':'claro';R.dataset.tema=t;document.querySelector('meta[name=theme-color]').content=t==='claro'?'#f6f6fc':'#07091a';try{localStorage.setItem('gof-tema',t)}catch(e){}rot()}}
+// Jogos instalados: no Android sabe-se daqui (o manifesto e os assetlinks de cada jogo ligam-nos a este site).
+// No computador, o Chrome e o Edge recentes instalam o jogo a partir daqui. Nos outros casos, instala-se à entrada do jogo.
+{const L=document.querySelectorAll('[data-jogo]'),B=document.querySelectorAll('[data-inst]');
+if(L.length&&navigator.getInstalledRelatedApps)navigator.getInstalledRelatedApps().then(A=>{for(const a of L)if(A.some(x=>x.url&&x.url.startsWith(a.dataset.jogo+'/')))a.textContent='Abrir a app'}).catch(()=>{});
+if(typeof navigator.install==='function'&&!/android|iphone|ipad|ipod/i.test(navigator.userAgent))for(const b of B){b.hidden=false;b.onclick=()=>{const u=b.dataset.inst;
+  navigator.install({manifest:u+'/manifest.webmanifest',manifestId:u+'/'}).then(()=>{b.textContent='Instalado';b.disabled=true}).catch(e=>{if(e&&(e.name==='AbortError'||e.name==='NotAllowedError'))return;location.href=u})}}}
 </script>
 <script>
 // Volta a abrir a mensagem de consentimento da Google (só existe depois de o AdSense a carregar).
