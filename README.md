@@ -44,6 +44,10 @@ Vivem neste site: a página em `/slug/` é gerada (lista `RAPIDOS` em `tools/ger
 | Painel de Azulejos | `azulejos/` | `tools/simular-azulejos.js` |
 | Telhados | `telhados/` | `tools/simular-telhados.js`; vãos possíveis: `tools/vaos-telhados.js` |
 
+### Instalar cada jogo
+
+Cada jogo instala-se a partir do seu endereço (`slug.gamesonfire.net`), que serve este mesmo site. Para ligar um: acrescentar o endereço ao projeto no Cloudflare Pages, confirmar que abre, pôr o slug em `SUBDOMINIOS` (`tools/gerar.py`) e gerar. `rapidos/casa.js` trata do resto: leva o progresso, muda o manifesto e mostra o botão «Instalar o jogo». Os ícones saem de `tools/icones/*.svg` com `python3 tools/icones.py`.
+
 ### Anúncios entre partidas
 
 `rapidos/pub.js` é o único sítio: todos os jogos passam por `PUB.entre()` no fim de cada partida. Está desligado (`ATIVA = false`). Só se liga depois de a conta AdSense ser aprovada, de a Google aceitar o site no H5 Games Ads e de haver aviso de consentimento certificado.

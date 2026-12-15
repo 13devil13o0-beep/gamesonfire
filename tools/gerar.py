@@ -384,6 +384,7 @@ def pagina(caminho, titulo, descricao, corpo, ativo='', imagem='img/partilha.png
 <meta property="og:image" content="{BASE}/{imagem}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#07091a">
+<script>/* os endereços dos jogos rápidos só servem o jogo; o resto está em {BASE} */(function(){{var h=location.hostname.match(/^([a-z]+)[.]gamesonfire[.]net$/),s={json.dumps([x['slug'] for x in RAPIDOS])};if(h&&s.indexOf(h[1])>=0)location.replace(location.pathname==='/'?'/'+h[1]+'/jogar/':'{BASE}'+location.pathname)}})()</script>
 <script>/* tema: o escolhido no botão ou, sem escolha, o do aparelho */(function(){{var t;try{{t=localStorage.getItem("gof-tema")}}catch(e){{}}if(t!=="claro"&&t!=="escuro")t=matchMedia("(prefers-color-scheme: light)").matches?"claro":"escuro";document.documentElement.dataset.tema=t;document.querySelector("meta[name=theme-color]").content=t==="claro"?"#f6f6fc":"#07091a"}})()</script>
 <meta name="google-adsense-account" content="{ADSENSE}">
 <link rel="icon" type="image/png" href="{r}img/favicon.png">
@@ -519,8 +520,10 @@ def casca(j):
 <meta name="theme-color" content="#07091a">
 <script>(function(){{var t;try{{t=localStorage.getItem("gof-tema")}}catch(e){{}}if(t!=="claro"&&t!=="escuro")t=matchMedia("(prefers-color-scheme: light)").matches?"claro":"escuro";document.documentElement.dataset.tema=t;document.querySelector("meta[name=theme-color]").content=t==="claro"?"#eef0fa":"#07091a"}})()</script>
 <link rel="icon" type="image/png" href="../../img/favicon.png">
-<link rel="apple-touch-icon" href="../../img/icone-180.png">
-<link rel="manifest" href="../../manifest.webmanifest">
+<link rel="apple-touch-icon" href="../icone-180.png">
+<meta name="apple-mobile-web-app-title" content="{e(j['nome'])}">
+<script src="../../rapidos/subs.js"></script>
+<script src="../../rapidos/casa.js"></script>
 <link rel="stylesheet" href="../../rapidos/base.css">
 <style>:root{{--c:{j['cor']};--c2:{j['cor2']}}}</style>
 </head>
@@ -528,6 +531,17 @@ def casca(j):
 {s}</body>
 </html>
 """
+
+
+def manifesto_jogo(j):
+    """Manifesto da app de um Jogo rápido, para o endereço próprio dele."""
+    ic = lambda n, t, **k: {'src': f"/{j['slug']}/{n}.png", 'sizes': f'{t}x{t}', 'type': 'image/png', **k}
+    return json.dumps({
+        'id': '/', 'name': j['nome'], 'short_name': j['nome'], 'description': j['lema'], 'lang': 'pt-PT', 'dir': 'ltr',
+        'start_url': f"/{j['slug']}/jogar/", 'scope': '/', 'display_override': ['fullscreen', 'standalone'], 'display': 'standalone', 'orientation': 'any',
+        'background_color': '#07091a', 'theme_color': '#07091a', 'categories': ['games', 'entertainment'],
+        'icons': [ic('icone-192', 192), ic('icone-512', 512), ic('icone-mascara-512', 512, purpose='maskable')],
+    }, ensure_ascii=False, indent=1) + '\n'
 
 
 def estrelas():
@@ -540,6 +554,10 @@ def estrelas():
     L = [{'n': nomes.get(n, n), 'r': d[n]} for n in ordem]
     return '// Gerado por tools/gerar.py a partir de tools/ceu.json. Não editar à mão.\nconst ESTRELAS = ' + json.dumps(L, ensure_ascii=False, indent=1) + ';\n'
 
+
+# Jogos rápidos que já têm endereço próprio no Cloudflare (slug.gamesonfire.net). Só entram aqui depois de o endereço abrir:
+# a partir daí, quem joga em gamesonfire.net é levado para lá com o progresso, e o jogo instala-se como app com o seu ícone.
+SUBDOMINIOS = []
 
 # Ordem dos jogos em destaque no início. Os Jogos rápidos que aqui entram saem da secção de baixo, para não aparecerem duas vezes.
 TOPO = ['calor-invictus', 'telhados', 'skytravellers', 'human-kagoshico']
@@ -888,8 +906,10 @@ def main():
     escrever('index.html', inicio())
     for j in JOGOS:
         escrever(f'jogos/{j["slug"]}/index.html', pagina_jogo(j))
+    escrever('rapidos/subs.js', '// Gerado por tools/gerar.py (SUBDOMINIOS). Não editar à mão.\nwindow.GOF_SUBS = ' + json.dumps(SUBDOMINIOS) + ';\n')
     for j in RAPIDOS:
         escrever(f'{j["slug"]}/index.html', pagina_rapido(j))
+        escrever(f'{j["slug"]}/app.webmanifest', manifesto_jogo(j))
         if not j.get('mao'):
             escrever(f'{j["slug"]}/jogar/index.html', casca(j))
     escrever('rapidos/estrelas.js', estrelas())
