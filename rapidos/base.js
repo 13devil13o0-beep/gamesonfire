@@ -16,6 +16,7 @@ const GOF = (() => {
   const tom = (f, d, tp, v, f2, esp) => { if (!ac || !op.som) return; const t = ac.currentTime + (esp || 0), o = ac.createOscillator(), g = ac.createGain(); o.type = tp || 'sine'; o.frequency.setValueAtTime(f, t); if (f2) o.frequency.exponentialRampToValueAtTime(Math.max(20, f2), t + d);
     g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(v || .2, t + .008); g.gain.exponentialRampToValueAtTime(.0008, t + d); o.connect(g); g.connect(m); o.start(t); o.stop(t + d + .03) };
   const ruido = (d, v, f) => { if (!ac || !op.som) return; const n = Math.floor(ac.sampleRate * d), b = ac.createBuffer(1, n, ac.sampleRate), x = b.getChannelData(0); for (let i = 0; i < n; i++) x[i] = (Math.random() * 2 - 1) * (1 - i / n); const s = ac.createBufferSource(), q = ac.createBiquadFilter(), g = ac.createGain(); s.buffer = b; q.type = 'lowpass'; q.frequency.value = f || 1200; g.gain.value = v || .2; s.connect(q); q.connect(g); g.connect(m); s.start() };
+  const cala = c => { if (m) m.gain.value = c ? 0 : .55; if (c) try { speechSynthesis.cancel() } catch (e) {} };
   const vib = p => { if (op.vib && navigator.vibrate) try { navigator.vibrate(p) } catch (e) {} };
   const ditas = new Set(); // cada frase só se ouve uma vez por sessão
   const falar = t => { if (!op.voz || !op.som || ditas.has(t)) return; ditas.add(t); try { const v = speechSynthesis.getVoices(), u = new SpeechSynthesisUtterance(t); u.lang = 'pt-PT'; u.voice = v.find(x => /pt[-_]PT/i.test(x.lang)) || v.find(x => /^pt/i.test(x.lang)) || null; u.rate = 1.05; speechSynthesis.cancel(); speechSynthesis.speak(u) } catch (e) {} };
@@ -48,6 +49,6 @@ const GOF = (() => {
   const num = n => Math.round(n).toLocaleString('pt-PT');
   const partilhar = async t => { try { if (navigator.share) { await navigator.share({ text: t }); return } await navigator.clipboard.writeText(t); toast('Resultado copiado') } catch (e) { if (e && e.name !== 'AbortError') toast('Não foi possível partilhar') } };
   const calmo = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
-  return { $, cl, ler, guardar, op, opcao, tom, ruido, vib, falar, NIVEIS, nivel, semente, acaso, hoje, dia, inteiro, toast, num, partilhar, calmo, toque };
+  return { $, cl, ler, guardar, op, opcao, cala, tom, ruido, vib, falar, NIVEIS, nivel, semente, acaso, hoje, dia, inteiro, toast, num, partilhar, calmo, toque };
 })();
 if (typeof module !== 'undefined') module.exports = GOF;

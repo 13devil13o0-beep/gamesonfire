@@ -38,6 +38,7 @@
   <div class="col du"><button class="bt p" id="bOutra" type="button"></button><button class="bt" id="bPart" type="button">Partilhar</button><button class="bt" id="bIni2" type="button">Mudar de modo</button></div></div></div>
 
 <script src="../../rapidos/base.js"></script>
+<script src="../../rapidos/pub.js"></script>
 <script src="../../rapidos/estrelas.js"></script>
 <script src="regras.js"></script>
 <script>
@@ -107,7 +108,7 @@ function joga(modo) { const g = GOF.ler('blocos-jogo', null); if (g && g.modo ==
 $('bVia').onclick = () => joga('via'); $('bDia').onclick = () => joga('dia'); $('bFim').onclick = () => joga('fim');
 for (const b of $('nM').children) b.onclick = () => { NV.modo(b.dataset.m); pintaNivel() };
 for (const b of $('mO').children) b.onclick = () => b.setAttribute('aria-pressed', String(GOF.opcao(b.dataset.o)));
-$('bMenu').onclick = pausa; $('bCont').onclick = () => { fecha(); parado = false; cv.focus({ preventScroll: true }); acorda() }; $('bRec').onclick = () => nova(V.modo); $('bIni').onclick = $('bIni2').onclick = inicio; $('bOutra').onclick = () => nova(V.modo);
+$('bMenu').onclick = pausa; $('bCont').onclick = () => { fecha(); parado = false; cv.focus({ preventScroll: true }); acorda() }; $('bRec').onclick = () => nova(V.modo); $('bIni').onclick = inicio; $('bIni2').onclick = () => PUB.entre('blocos', inicio); $('bOutra').onclick = () => PUB.entre('blocos', () => nova(V.modo));
 $('bPart').onclick = () => GOF.partilhar(`Porão da Arca${V.modo === 'dia' ? ' · desafio de ' + V.dia.split('-').reverse().join('/') : ''}\n${num(V.pts)} pontos, ${V.linhas} linhas, ${V.saltos} ${V.saltos === 1 ? 'salto' : 'saltos'}\nhttps://gamesonfire.net/blocos/`);
 
 // ---------- disposição
