@@ -524,6 +524,7 @@ def casca(j):
 <meta name="apple-mobile-web-app-title" content="{e(j['nome'])}">
 <script src="../../rapidos/subs.js"></script>
 <script src="../../rapidos/casa.js"></script>
+<script src="../../rapidos/lingua.js"></script>
 <link rel="stylesheet" href="../../rapidos/base.css">
 <style>:root{{--c:{j['cor']};--c2:{j['cor2']}}}</style>
 </head>
@@ -552,7 +553,7 @@ def estrelas():
     d = {f['n']: f['r'] for f in CEU['lug']}
     assert set(ordem) == set(d), 'a rota e o ceu.json têm estrelas diferentes'
     L = [{'n': nomes.get(n, n), 'r': d[n]} for n in ordem]
-    return '// Gerado por tools/gerar.py a partir de tools/ceu.json. Não editar à mão.\nconst ESTRELAS = ' + json.dumps(L, ensure_ascii=False, indent=1) + ';\n'
+    return '// Gerado por tools/gerar.py a partir de tools/ceu.json. Não editar à mão.\nconst ESTRELAS = ' + json.dumps(L, ensure_ascii=False, indent=1) + ';\nLINGUA.estrelas(ESTRELAS);\n'
 
 
 # Jogos rápidos que já têm endereço próprio no Cloudflare (slug.gamesonfire.net). Só entram aqui depois de o endereço abrir:

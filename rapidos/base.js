@@ -19,11 +19,11 @@ const GOF = (() => {
   const cala = c => { if (m) m.gain.value = c ? 0 : .55; if (c) try { speechSynthesis.cancel() } catch (e) {} };
   const vib = p => { if (op.vib && navigator.vibrate) try { navigator.vibrate(p) } catch (e) {} };
   const ditas = new Set(); // cada frase só se ouve uma vez por sessão
-  const falar = t => { if (!op.voz || !op.som || ditas.has(t)) return; ditas.add(t); try { const v = speechSynthesis.getVoices(), u = new SpeechSynthesisUtterance(t); u.lang = 'pt-PT'; u.voice = v.find(x => /pt[-_]PT/i.test(x.lang)) || v.find(x => /^pt/i.test(x.lang)) || null; u.rate = 1.05; speechSynthesis.cancel(); speechSynthesis.speak(u) } catch (e) {} };
+  const falar = t => { if (!op.voz || !op.som || ditas.has(t)) return; ditas.add(t); try { const v = speechSynthesis.getVoices(), u = new SpeechSynthesisUtterance(t); u.lang = LOCAIS[LANG]; u.voice = v.find(x => x.lang.replace('_', '-').toLowerCase() === LOCAIS[LANG].toLowerCase()) || v.find(x => x.lang.slice(0, 2).toLowerCase() === LANG) || null; if (!PT && v.length && !u.voice) return; /* sem voz nesta língua, fica só o texto */ u.rate = 1.05; speechSynthesis.cancel(); speechSynthesis.speak(u) } catch (e) {} };
 
   // ---- nível do perito: g vai de 0 a 1, sobe com as vitórias e desce mais do dobro com as derrotas, e por isso estabiliza
   // perto de 7 vitórias em cada 10. O nível com nome nunca desce. Duas derrotas seguidas aliviam logo a partida seguinte.
-  const NIVEIS = ['Cadete', 'Piloto', 'Ás', 'Comandante', 'Lenda'], NG = [0, .32, .5, .67, .82];
+  const NIVEIS = [$t`Cadete`, $t`Piloto`, $t`Ás`, $t`Comandante`, $t`Lenda`], NG = [0, .32, .5, .67, .82];
   const nivel = jogo => {
     const D = Object.assign({ g: .2, top: 0, der: 0, n: 0, modo: 'auto' }, ler(jogo + '-nivel', {}));
     return { D, nome: () => NIVEIS[D.top], seguinte: () => NIVEIS[D.top + 1],
@@ -46,9 +46,12 @@ const GOF = (() => {
   const toque = () => matchMedia('(pointer: coarse)').matches;
   const inteiro = () => { const e = document.documentElement; if (toque() && !document.fullscreenElement && e.requestFullscreen) e.requestFullscreen({ navigationUI: 'hide' }).catch(() => {}) };
   let tt = 0; const toast = t => { const e = $('toast'); e.textContent = t; e.classList.add('v'); clearTimeout(tt); tt = setTimeout(() => e.classList.remove('v'), 2600) };
-  const num = n => Math.round(n).toLocaleString('pt-PT');
-  const partilhar = async t => { try { if (navigator.share) { await navigator.share({ text: t }); return } await navigator.clipboard.writeText(t); toast('Resultado copiado') } catch (e) { if (e && e.name !== 'AbortError') toast('Não foi possível partilhar') } };
+  const num = n => Math.round(n).toLocaleString(LOCAIS[LANG]);
+  const partilhar = async t => { try { if (navigator.share) { await navigator.share({ text: t }); return } await navigator.clipboard.writeText(t); toast($t`Resultado copiado`) } catch (e) { if (e && e.name !== 'AbortError') toast($t`Não foi possível partilhar`) } };
+  // parte um texto em linhas que caibam em `w`; e a dica: caixa escura centrada em x, com a primeira linha em y
+  const linhas = (cx, t, w) => { const L = ['']; for (const p of t.split(' ')) { const u = L[L.length - 1]; if (u && cx.measureText(u + ' ' + p).width > w) L.push(p); else L[L.length - 1] = u ? u + ' ' + p : p } return L };
+  const dica = (cx, t, x, y, max, sobe) => { cx.textAlign = 'center'; cx.textBaseline = 'alphabetic'; const L = linhas(cx, t, max - 24), w = Math.min(max, Math.max(...L.map(l => cx.measureText(l).width)) + 24), h = L.length * 19 + 17; if (sobe) y -= h - 36; cx.beginPath(); cx.roundRect(x - w / 2, y, w, h, 11); cx.fillStyle = 'rgba(7,9,26,.9)'; cx.fill(); cx.fillStyle = '#fff'; L.forEach((l, i) => cx.fillText(l, x, y + 23 + i * 19, w - 10)) };
   const calmo = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
-  return { $, cl, ler, guardar, op, opcao, cala, tom, ruido, vib, falar, NIVEIS, nivel, semente, acaso, hoje, dia, inteiro, toast, num, partilhar, calmo, toque };
+  return { $, cl, ler, guardar, op, opcao, cala, tom, ruido, vib, falar, NIVEIS, nivel, semente, acaso, hoje, dia, inteiro, toast, linhas, dica, num, partilhar, calmo, toque };
 })();
 if (typeof module !== 'undefined') module.exports = GOF;

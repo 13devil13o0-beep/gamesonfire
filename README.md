@@ -44,6 +44,10 @@ Vivem neste site: a página em `/slug/` é gerada (lista `RAPIDOS` em `tools/ger
 | Painel de Azulejos | `azulejos/` | `tools/simular-azulejos.js` |
 | Telhados | `telhados/` | `tools/simular-telhados.js`; vãos possíveis: `tools/vaos-telhados.js` |
 
+### Línguas dos jogos rápidos
+
+Os textos escrevem-se em português dentro de `` $t`…` `` (`rapidos/lingua.js`), com as partes variáveis em `${…}`. Cada língua tem um ficheiro em `tools/i18n/xx.json`. Depois de mudar ou acrescentar um texto: `node tools/i18n.js falta` mostra o que falta traduzir e gera `rapidos/lang/xx.js`. Os nomes dos jogos e dos bairros ficam em português. Os factos das estrelas só existem em português e inglês; nas outras línguas não aparecem. Para experimentar: `?lingua=fr`.
+
 ### Instalar cada jogo
 
 Cada jogo instala-se a partir do seu endereço (`slug.gamesonfire.net`), que serve este mesmo site. Para ligar um: acrescentar o endereço ao projeto no Cloudflare Pages, confirmar que abre, pôr o slug em `SUBDOMINIOS` (`tools/gerar.py`) e gerar. `rapidos/casa.js` trata do resto: leva o progresso, muda o manifesto e mostra o botão «Instalar o jogo». Os ícones saem de `tools/icones/*.svg` com `python3 tools/icones.py`.

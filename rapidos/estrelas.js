@@ -101,3 +101,4 @@ const ESTRELAS = [
   "r": "A estrela do diabo: perde brilho a cada 2,9 dias, quando uma companheira passa à frente dela."
  }
 ];
+LINGUA.estrelas(ESTRELAS);
