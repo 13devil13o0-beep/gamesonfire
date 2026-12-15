@@ -210,6 +210,26 @@ RAPIDOS = [
         'saber': 'As estrelas por onde passas são verdadeiras e as mesmas do Skytravellers. Os planetas desta chuva é que são inventados.',
         'controlos': [('Apontar e disparar', 'rato, ou setas e Espaço', 'arrastar e largar'), ('Trocar de planeta', 'X', 'botão Trocar, ou tocar no seguinte'), ('Cometa', 'C', 'botão Cometa'), ('Pausa', 'Esc', 'botão de pausa')],
     },
+    {
+        'slug': 'biberoes', 'nome': 'Hora do Biberão', 'cor': '#a884ff', 'cor2': '#ff9ab0', 'capa': 'img/biberoes-capa.jpg',
+        'genero': 'Separar cores', 'do': 'human-kagoshico', 'scripts': ['regras.js', 'jogo.js'],
+        'lema': 'Separa as papas por sabores, antes que o bebé comece a chorar.',
+        'resumo': 'Na creche do Human Kagoshico misturaram as papas todas. Verte de um biberão para outro até cada um ter um só sabor, e não gastes a paciência do bebé.',
+        'regras': [
+            'Toca num biberão e depois noutro, para verter. Só se verte para cima do mesmo sabor, ou para um biberão vazio.',
+            'Cada biberão leva quatro doses. Com quatro doses iguais fica pronto e ganha a tetina.',
+            'Cada vez que vertes gastas um pouco da paciência do bebé. Se ela acabar, ele chora.',
+            'Podes desfazer três vezes e pedir um biberão a mais em cada partida.',
+            'Nos níveis altos há mais sabores e papas surpresa, marcadas com «?», que só se veem quando ficam em cima.',
+        ],
+        'modos': [
+            ('Creche', 'Um bebé de cada vez. A quantidade de sabores e a paciência ajustam-se a ti, de Cadete até Lenda.'),
+            ('Desafio do dia', 'Os mesmos oito sabores, misturados da mesma maneira, para toda a gente. Ganha quem verter menos vezes.'),
+            ('Turno da noite', 'Três minutos no relógio. Cada bebé alimentado dá-te mais uns segundos.'),
+        ],
+        'saber': 'Todas as misturas têm solução: o jogo resolve-as antes de as mostrar. Cada sabor tem a sua cor e o seu desenho, para quem não distingue bem as cores.',
+        'controlos': [('Verter', 'clicar em dois biberões, ou 1 a 9, 0, A, B e C', 'tocar em dois biberões'), ('Desfazer', 'Z', 'botão Desfazer'), ('Biberão extra', 'X', 'botão Mais um biberão'), ('Pausa', 'Esc', 'botão de pausa')],
+    },
 ]
 
 # As três bolas do logótipo e dos ícones: ficam sempre iguais, seja qual for a ordem dos jogos.
