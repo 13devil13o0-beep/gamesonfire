@@ -250,6 +250,26 @@ RAPIDOS = [
         'saber': 'Os oito painéis foram desenhados para este jogo, a pensar nos azulejos azuis e brancos das ruas de Lisboa.',
         'controlos': [('Mover', 'setas para os lados', 'arrastar'), ('Rodar', 'seta para cima', 'tocar, ou botão Rodar'), ('Descer e largar', 'seta para baixo e Espaço', 'arrastar, puxar depressa ou botão Largar'), ('Guardar a peça', 'C', 'botão Guardar'), ('Pausa', 'Esc', 'botão de pausa')],
     },
+    {
+        'slug': 'telhados', 'nome': 'Telhados', 'cor': '#ff5f7e', 'cor2': '#2fd6c4', 'capa': 'img/telhados-capa.jpg',
+        'genero': 'Corrida com um dedo', 'do': 'calor-invictus', 'scripts': ['regras.js', 'jogo.js'], 'partida': '1 a 3 minutos',
+        'lema': 'Foge pelos telhados de Lisboa, de corda em corda, com um dedo só.',
+        'resumo': 'A Rita, do Calor Invictus, corre pelos telhados com o helicóptero da polícia atrás. Salta de prédio em prédio, balança-te nas luzes da rua e apanha pastéis de nata pelo caminho.',
+        'regras': [
+            'A Rita corre sozinha. Um toque salta.',
+            'No ar, segura o dedo perto de uma luz da rua e ela lança a corda. Larga quando já vais a subir do outro lado, para voares mais longe.',
+            'Tropeçar numa chaminé ou cair entre os prédios deixa a polícia aproximar-se. Se o avanço chegar a zero, foste apanhada.',
+            'Se falhares por pouco, a Rita agarra-se ao beiral e sobe.',
+            'Os pastéis de nata dão um pouco de avanço e desbloqueiam lenços novos.',
+        ],
+        'modos': [
+            ('Fuga', 'Chega à bandeira antes de seres apanhada. A velocidade, os vãos e a distância ajustam-se a ti, de Cadete até Lenda.'),
+            ('Corrida do dia', 'Os mesmos telhados para toda a gente. Corres contra o fantasma da tua melhor corrida de hoje.'),
+            ('Sem fim', 'Cada vez mais depressa, até onde conseguires.'),
+        ],
+        'saber': 'A cidade constrói-se à tua frente, sempre diferente, e todos os vãos se conseguem passar. É ficção: na vida real, os telhados são para os gatos.',
+        'controlos': [('Saltar', 'Espaço, seta para cima ou clique', 'tocar'), ('Lançar a corda', 'manter carregado no ar', 'segurar no ar'), ('Soltar a corda', 'largar', 'largar'), ('Pausa', 'Esc', 'botão de pausa')],
+    },
 ]
 
 # As três bolas do logótipo e dos ícones: ficam sempre iguais, seja qual for a ordem dos jogos.
@@ -547,7 +567,7 @@ def inicio():
           "itemListElement": [{"@type": "ListItem", "position": i + 1, "url": f"{BASE}/jogos/{j['slug']}/", "name": j['nome']} for i, j in enumerate(JOGOS)]
           + [{"@type": "ListItem", "position": len(JOGOS) + i + 1, "url": f"{BASE}/{j['slug']}/", "name": j['nome']} for i, j in enumerate(RAPIDOS)]}
     return pagina('', f'{NOME} — jogos grátis no telemóvel e no computador',
-                  f'{LEMA} Calor Invictus, Skytravellers e Human Kagoshico: escolhe e joga.', corpo, 'inicio',
+                  f'{LEMA} Calor Invictus, Skytravellers, Human Kagoshico e jogos rápidos: escolhe e joga.', corpo, 'inicio',
                   extra_head=f'<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>\n')
 
 

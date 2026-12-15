@@ -32,7 +32,17 @@ Vivem neste site: a página em `/slug/` é gerada (lista `RAPIDOS` em `tools/ger
 
 - `rapidos/base.js` e `base.css`: base comum (nível do perito, dificuldade automática, desafio do dia, som, voz, vibração, painéis e temas).
 - `rapidos/estrelas.js`: gerado, é a rota de estrelas com os factos.
-- **Porão da Arca** (`blocos/`): regras em `blocos/jogar/regras.js`, sem ecrã. `node tools/simular-blocos.js` simula carreiras e mostra se cada tipo de jogador fica perto de 70% de vitórias; correr depois de mexer na dificuldade.
+- `rapidos/ecra.js`: barra, início, pausa, resultado e tela, iguais em todos. A página `/slug/jogar/` é gerada por `casca()` (menos a do Porão da Arca, que é própria).
+- Cada jogo tem as regras em `slug/jogar/regras.js`, sem ecrã, e um simulador em `tools/`. Depois de mexer na dificuldade, correr o simulador: cada tipo de jogador deve ficar perto de 70% de vitórias.
+
+| Jogo | Pasta | Simulador |
+|---|---|---|
+| Porão da Arca | `blocos/` | `tools/simular-blocos.js` |
+| Cartas na Tasca | `cartas/` | `tools/simular-cartas.js`; baralhos com solução: `tools/baralhos.js` |
+| Chuva de Planetas | `planetas/` | `tools/simular-planetas.js 1` |
+| Hora do Biberão | `biberoes/` | `tools/simular-biberoes.js` |
+| Painel de Azulejos | `azulejos/` | `tools/simular-azulejos.js` |
+| Telhados | `telhados/` | `tools/simular-telhados.js`; vãos possíveis: `tools/vaos-telhados.js` |
 
 ## Créditos
 
