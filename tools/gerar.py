@@ -257,17 +257,19 @@ RAPIDOS = [
         'resumo': 'A Rita, do Calor Invictus, corre pelos telhados com o helicóptero da polícia atrás. Salta de prédio em prédio, balança-te nas luzes da rua e apanha pastéis de nata pelo caminho.',
         'regras': [
             'A Rita corre sozinha. Um toque salta.',
+            'Nas avenidas há várias luzes seguidas: vai de corda em corda sem tocar no chão, e cada balanço a mais dá natas.',
             'No ar, segura o dedo perto de uma luz da rua e ela lança a corda. Larga quando já vais a subir do outro lado, para voares mais longe.',
-            'Tropeçar numa chaminé ou cair entre os prédios deixa a polícia aproximar-se. Se o avanço chegar a zero, foste apanhada.',
+            'Os toldos às riscas atiram-te para o ar. Os drones andam à altura de um salto: passa por baixo a correr.',
+            'Tropeçar numa chaminé, bater num drone ou cair entre os prédios deixa a polícia aproximar-se. Se o avanço chegar a zero, foste apanhada.',
             'Se falhares por pouco, a Rita agarra-se ao beiral e sobe.',
             'Os pastéis de nata dão um pouco de avanço e desbloqueiam lenços novos.',
         ],
         'modos': [
             ('Fuga', 'Chega à bandeira antes de seres apanhada. A velocidade, os vãos e a distância ajustam-se a ti, de Cadete até Lenda.'),
-            ('Corrida do dia', 'Os mesmos telhados para toda a gente. Corres contra o fantasma da tua melhor corrida de hoje.'),
+            ('Corrida do dia', 'Os mesmos telhados para toda a gente. Corres contra o teu fantasma, e podes mandar a corrida a um amigo para ele tentar bater-te.'),
             ('Sem fim', 'Cada vez mais depressa, até onde conseguires.'),
         ],
-        'saber': 'A cidade constrói-se à tua frente, sempre diferente, e todos os vãos se conseguem passar. É ficção: na vida real, os telhados são para os gatos.',
+        'saber': 'Há três missões novas por dia, que dão natas. A cidade constrói-se à tua frente, sempre diferente, e todos os vãos se conseguem passar. É ficção: na vida real, os telhados são para os gatos.',
         'controlos': [('Saltar', 'Espaço, seta para cima ou clique', 'tocar'), ('Lançar a corda', 'manter carregado no ar', 'segurar no ar'), ('Soltar a corda', 'largar', 'largar'), ('Pausa', 'Esc', 'botão de pausa')],
     },
 ]
@@ -499,7 +501,7 @@ def pagina_rapido(j):
 
 def casca(j):
     """A página do jogo em si: só a base comum e os ficheiros dele. O resto monta-se em rapidos/ecra.js."""
-    s = ''.join(f'<script src="{x}"></script>\n' for x in ['../../rapidos/base.js', '../../rapidos/ecra.js'] + j['scripts'])
+    s = ''.join(f'<script src="{x}"></script>\n' for x in ['../../rapidos/base.js', '../../rapidos/pub.js', '../../rapidos/ecra.js'] + j['scripts'])
     return f"""<!doctype html>
 <html lang="pt-PT">
 <head>
@@ -509,6 +511,7 @@ def casca(j):
 <meta name="description" content="{e(j['lema'])}">
 <meta name="robots" content="noindex">
 <link rel="canonical" href="{BASE}/{j['slug']}/">
+<meta property="og:type" content="website"><meta property="og:title" content="{e(j['nome'])} | {NOME}"><meta property="og:description" content="{e(j['lema'])}"><meta property="og:image" content="{BASE}/{j['capa']}"><meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#07091a">
 <script>(function(){{var t;try{{t=localStorage.getItem("gof-tema")}}catch(e){{}}if(t!=="claro"&&t!=="escuro")t=matchMedia("(prefers-color-scheme: light)").matches?"claro":"escuro";document.documentElement.dataset.tema=t;document.querySelector("meta[name=theme-color]").content=t==="claro"?"#eef0fa":"#07091a"}})()</script>
 <link rel="icon" type="image/png" href="../../img/favicon.png">
@@ -771,7 +774,7 @@ def privacidade():
 </section>
 <p class="mut">Versão de {HOJE.day} de dezembro de {HOJE.year}.</p>
 <h2>O que este site guarda</h2>
-<p>Nós não guardamos nada sobre ti. Os Jogos rápidos, que se jogam aqui, guardam o progresso, o nível e os recordes só no teu navegador: não os recebemos. As páginas são ficheiros estáticos, servidos pela Cloudflare (Cloudflare Pages). Como qualquer servidor, a Cloudflare trata o endereço IP e os dados técnicos do pedido para entregar a página e proteger o serviço contra abusos; não os usamos para mais nada.</p>
+<p>Nós não guardamos nada sobre ti. Os Jogos rápidos, que se jogam aqui, guardam o progresso, o nível e os recordes só no teu navegador: não os recebemos. Nos Telhados podes desafiar um amigo com um link: leva o nome que escreveres e a tua corrida, vai só para quem o enviares, e nós não o recebemos. As páginas são ficheiros estáticos, servidos pela Cloudflare (Cloudflare Pages). Como qualquer servidor, a Cloudflare trata o endereço IP e os dados técnicos do pedido para entregar a página e proteger o serviço contra abusos; não os usamos para mais nada.</p>
 <h2>Os jogos</h2>
 <p>Cada jogo abre no seu próprio endereço e tem a sua política de privacidade, que é a que conta quando estás a jogar:</p>
 <ul>

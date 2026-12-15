@@ -44,6 +44,14 @@ Vivem neste site: a página em `/slug/` é gerada (lista `RAPIDOS` em `tools/ger
 | Painel de Azulejos | `azulejos/` | `tools/simular-azulejos.js` |
 | Telhados | `telhados/` | `tools/simular-telhados.js`; vãos possíveis: `tools/vaos-telhados.js` |
 
+### Anúncios entre partidas
+
+`rapidos/pub.js` é o único sítio: todos os jogos passam por `PUB.entre()` no fim de cada partida. Está desligado (`ATIVA = false`). Só se liga depois de a conta AdSense ser aprovada, de a Google aceitar o site no H5 Games Ads e de haver aviso de consentimento certificado.
+
+### Desafios dos Telhados
+
+O link leva a data, o nome e os toques da corrida (`F.escreve`), e o aparelho de quem recebe refaz a corrida (`F.refaz`). Se a física ou a cidade mudarem, sobe `VER` em `telhados/jogar/regras.js`. A tabela de amigos é feita com os links recebidos e fica no aparelho.
+
 ## Créditos
 
 Factos do céu: resumos nossos; posições das estrelas do catálogo HYG (CC BY-SA 4.0).
