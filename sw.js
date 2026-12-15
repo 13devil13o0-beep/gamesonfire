@@ -1,6 +1,6 @@
 // Games on Fire: as páginas vêm da rede e guardam-se; sem rede, abre a cópia guardada.
 // Só o próprio site: anúncios e jogos (outros endereços) passam ao lado.
-const C = 'gof-2026-12-14';
+const C = 'gof-2026-12-15';
 self.addEventListener('install', e => { self.skipWaiting(); e.waitUntil(caches.open(C).then(c => c.addAll(['/', '/img/app-192.png']))) });
 self.addEventListener('activate', e => e.waitUntil(caches.keys().then(k => Promise.all(k.filter(n => n !== C).map(n => caches.delete(n)))).then(() => self.clients.claim())));
 self.addEventListener('fetch', e => {
