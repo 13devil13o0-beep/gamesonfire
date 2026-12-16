@@ -31,8 +31,6 @@
  "igual para todos": "same for everyone",
  "{0} dias seguidos. Amanhã há outro.": "{0} days in a row. There's another one tomorrow.",
  "Amanhã há outro, igual para todos.": "There's another one tomorrow, the same for everyone.",
- "Instalar o jogo": "Install the game",
- "fica com ícone": "adds an icon",
  "cor-de-rosa": "pink",
  "turquesa": "turquoise",
  "amarelo": "yellow",
@@ -316,6 +314,8 @@
  "<ol><li>Toca nos <b>três pontos</b></li><li>Escolhe <b>Instalar</b> ou <b>Adicionar ao ecrã principal</b></li></ol>": "<ol><li>Tap the <b>three dots</b></li><li>Choose <b>Install</b> or <b>Add to Home screen</b></li></ol>",
  "<ol><li>Toca nos <b>três pontos ⋮</b> em cima, à direita</li><li>Escolhe <b>Instalar app</b> (ou <b>Adicionar ao ecrã principal</b> → <b>Instalar</b>)</li></ol>": "<ol><li>Tap the <b>three dots ⋮</b> at the top right</li><li>Choose <b>Install app</b> (or <b>Add to Home screen</b> → <b>Install</b>)</li></ol>",
  "Jogo instalado!": "Game installed!",
- "Fechar": "Close",
- "<p>Abre-o pelo ícone, no ecrã principal ou na lista de apps. Assim não aparece a barra do navegador.</p>": "<p>Open it from its icon, on the home screen or in the app list. That way the browser bar doesn't show.</p>"
+ "<p>Abre-o pelo ícone, no ecrã principal ou na lista de apps. Assim não aparece a barra do navegador.</p>": "<p>Open it from its icon, on the home screen or in the app list. That way the browser bar doesn't show.</p>",
+ "Instalar": "Install",
+ "ícone de acesso direto e rápido na próxima vez": "quick access icon for next time",
+ "Jogar": "Play"
 }

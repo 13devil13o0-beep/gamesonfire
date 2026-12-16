@@ -31,8 +31,6 @@
  "igual para todos": "人人相同",
  "{0} dias seguidos. Amanhã há outro.": "连续 {0} 天。明天还有新的。",
  "Amanhã há outro, igual para todos.": "明天还有新的,人人相同。",
- "Instalar o jogo": "安装游戏",
- "fica com ícone": "自带图标",
  "cor-de-rosa": "粉色",
  "turquesa": "青绿色",
  "amarelo": "黄色",
@@ -291,6 +289,8 @@
  "<ol><li>Toca nos <b>três pontos</b></li><li>Escolhe <b>Instalar</b> ou <b>Adicionar ao ecrã principal</b></li></ol>": "<ol><li>点<b>三个点</b></li><li>选择<b>安装</b>或<b>添加到主屏幕</b></li></ol>",
  "<ol><li>Toca nos <b>três pontos ⋮</b> em cima, à direita</li><li>Escolhe <b>Instalar app</b> (ou <b>Adicionar ao ecrã principal</b> → <b>Instalar</b>)</li></ol>": "<ol><li>点右上角的<b>三个点 ⋮</b></li><li>选择<b>安装应用</b>（或<b>添加到主屏幕</b> → <b>安装</b>）</li></ol>",
  "Jogo instalado!": "游戏已安装！",
- "Fechar": "关闭",
- "<p>Abre-o pelo ícone, no ecrã principal ou na lista de apps. Assim não aparece a barra do navegador.</p>": "<p>请从主屏幕或应用列表中的图标打开,这样就不会出现浏览器地址栏。</p>"
+ "<p>Abre-o pelo ícone, no ecrã principal ou na lista de apps. Assim não aparece a barra do navegador.</p>": "<p>请从主屏幕或应用列表中的图标打开,这样就不会出现浏览器地址栏。</p>",
+ "Instalar": "安装",
+ "ícone de acesso direto e rápido na próxima vez": "下次可用图标快速打开",
+ "Jogar": "开始游戏"
 }

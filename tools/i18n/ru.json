@@ -31,8 +31,6 @@
  "igual para todos": "одинаково для всех",
  "{0} dias seguidos. Amanhã há outro.": "Дней подряд: {0}. Завтра будет новое.",
  "Amanhã há outro, igual para todos.": "Завтра будет новое, одинаковое для всех.",
- "Instalar o jogo": "Установить игру",
- "fica com ícone": "со своим значком",
  "cor-de-rosa": "розовый",
  "turquesa": "бирюзовый",
  "amarelo": "жёлтый",
@@ -291,6 +289,8 @@
  "<ol><li>Toca nos <b>três pontos</b></li><li>Escolhe <b>Instalar</b> ou <b>Adicionar ao ecrã principal</b></li></ol>": "<ol><li>Нажми <b>три точки</b></li><li>Выбери <b>Установить</b> или <b>Добавить на главный экран</b></li></ol>",
  "<ol><li>Toca nos <b>três pontos ⋮</b> em cima, à direita</li><li>Escolhe <b>Instalar app</b> (ou <b>Adicionar ao ecrã principal</b> → <b>Instalar</b>)</li></ol>": "<ol><li>Нажми <b>три точки ⋮</b> справа вверху</li><li>Выбери <b>Установить приложение</b> (или <b>Добавить на главный экран</b> → <b>Установить</b>)</li></ol>",
  "Jogo instalado!": "Игра установлена!",
- "Fechar": "Закрыть",
- "<p>Abre-o pelo ícone, no ecrã principal ou na lista de apps. Assim não aparece a barra do navegador.</p>": "<p>Открывайте её значком на главном экране или в списке приложений. Тогда панели браузера не будет.</p>"
+ "<p>Abre-o pelo ícone, no ecrã principal ou na lista de apps. Assim não aparece a barra do navegador.</p>": "<p>Открывайте её значком на главном экране или в списке приложений. Тогда панели браузера не будет.</p>",
+ "Instalar": "Установить",
+ "ícone de acesso direto e rápido na próxima vez": "значок для быстрого запуска в следующий раз",
+ "Jogar": "Играть"
 }

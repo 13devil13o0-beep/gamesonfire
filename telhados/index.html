@@ -57,12 +57,11 @@ p{margin:0 0 1em}.mut{color:var(--mut)}
 .cartao .corpo{padding:18px 18px 20px;display:flex;flex-direction:column;gap:8px;flex:1}
 .cartao .cab{display:flex;align-items:center;gap:12px}.cartao .cab img{width:46px;height:46px;border-radius:12px}
 .cartao h3{margin:0}.cartao .gen{font-size:13px;color:var(--ct);font-weight:700;text-transform:uppercase;letter-spacing:.06em}
-.cartao .acoes{display:flex;flex-wrap:wrap;gap:10px;margin-top:auto;padding-top:8px}
+.cartao .acoes{display:flex;flex-wrap:wrap;gap:10px;margin-top:auto;padding-top:8px}.cartao .abre{color:inherit;text-decoration:none}.cartao .abre::after{content:"";position:absolute;inset:0;z-index:1;border-radius:inherit}.cartao .abre:focus-visible{outline:0}.cartao:has(.abre:focus-visible){outline:3px solid var(--ct);outline-offset:3px}.cartao:active{transform:scale(.985)}.cartao .mais{position:relative;z-index:2;color:var(--mut);font-size:15px;padding:10px 12px 10px 0;margin:-6px 0 -8px}.cartao .etq.tem{left:auto;right:14px}
 .etq{position:absolute;top:12px;left:12px;background:var(--etq);border:1px solid var(--c);color:var(--ink);font-size:13px;font-weight:700;padding:4px 10px;border-radius:999px}
-install.bt.s.s{background-color:var(--bg2);color:var(--ink);border:1px solid var(--mut);font:750 16px Inter,system-ui,sans-serif}install.bt>a{color:inherit;text-decoration:none}button.bt{font-family:inherit;cursor:pointer}.bt[hidden]{display:none}.bt{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 20px;border-radius:12px;font-weight:750;text-decoration:none;font-size:16px;border:1px solid transparent}
+button.bt{font-family:inherit;cursor:pointer}.bt[hidden]{display:none}.bt{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 20px;border-radius:12px;font-weight:750;text-decoration:none;font-size:16px;border:1px solid transparent}
 .bt.p{background:var(--c,var(--ac));color:#140d00}.bt.p:hover{filter:brightness(1.08)}
 .bt.s{border-color:var(--line);color:var(--ink);background:var(--leve2)}.bt.s:hover{border-color:var(--c,var(--ac))}
-dialog.inst{font-weight:400;width:min(440px,calc(100% - 28px));box-sizing:border-box;padding:22px;border:1px solid var(--line);border-radius:20px;background:var(--bg2);color:var(--ink)}dialog.inst::backdrop{background:rgba(4,6,18,.7)}dialog.inst h2{margin:0 0 8px;font-size:24px}dialog.inst p{margin:0 0 12px}dialog.inst ol{padding-left:22px;margin:0 0 14px}dialog.inst li{margin:8px 0}dialog.inst .bt{width:100%;box-sizing:border-box;margin:0 0 10px}
 .bt.g{min-height:56px;font-size:18px;padding:0 28px}
 section.b{padding:46px 0;border-top:1px solid var(--line)}
 .tres{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
@@ -113,45 +112,45 @@ footer button.lnk{background:none;border:0;color:inherit;font:inherit;padding:0;
   <div class="gen" style="color:var(--ct);font-weight:800;text-transform:uppercase;letter-spacing:.07em;font-size:14px">Corrida com um dedo · Jogo rápido</div>
   <h1>Telhados</h1><p class="lead mut" style="font-size:19px">A Rita, do Calor Invictus, corre pelos telhados com o helicóptero da polícia atrás. Salta de prédio em prédio, balança-te nas luzes da rua e apanha pastéis de nata pelo caminho.</p>
   <dl class="ficha"><dt>Preço</dt><dd>Grátis, sem conta</dd><dt>Idade</dt><dd>Para todas as idades</dd><dt>Partida</dt><dd>2 a 10 minutos</dd><dt>Línguas</dt><dd>15: abre na do teu aparelho ou em inglês</dd></dl>
-  <a class="bt p g" data-jogo="https://telhados.gamesonfire.net" href="jogar/">Jogar agora</a> <a class="bt s g" data-inst="https://telhados.gamesonfire.net" data-man="https://telhados.gamesonfire.net/telhados/app.webmanifest" href="https://telhados.gamesonfire.net/telhados/jogar/?instalar=1">Instalar</a></div>
+  <a class="bt p g" data-jogo="https://telhados.gamesonfire.net" href="jogar/">Jogar agora</a></div>
   <a href="jogar/" aria-label="Jogar Telhados"><img class="capa" src="../img/telhados-capa.jpg" alt="Telhados" width="1200" height="630"></a></section></div>
 <section class="b" style="--c:#ff5f7e"><div class="w texto" style="margin-left:auto;margin-right:auto;max-width:1120px"><h2>Como se joga</h2><ol class="passos" style="max-width:760px"><li>A Rita corre sozinha. Um toque salta.</li><li>Nas avenidas há várias luzes seguidas: vai de corda em corda sem tocar no chão, e cada balanço a mais dá natas.</li><li>No ar, segura o dedo perto de uma luz da rua e ela lança a corda. Larga quando já vais a subir do outro lado, para voares mais longe.</li><li>Cada bairro tem a sua hora e a sua manha: os lençóis estendidos de Alfama, o elétrico da Baixa, que serve de ponte, os balões da Ribeira e as avenidas compridas do Bairro Alto.</li><li>Os toldos às riscas atiram-te para o ar. Os drones andam à altura de um salto: passa por baixo a correr.</li><li>Tropeçar numa chaminé, bater num drone ou cair entre os prédios deixa a polícia aproximar-se. Se o avanço chegar a zero, foste apanhada.</li><li>Se falhares por pouco, a Rita agarra-se ao beiral e sobe.</li><li>Os pastéis de nata dão um pouco de avanço e desbloqueiam lenços novos.</li></ol></div></section>
 <section class="b" style="--c:#ff5f7e"><div class="w"><h2>Três maneiras de jogar</h2><div class="tres"><div class="caixa"><h3>Fuga</h3><p>De bairro em bairro, sem parar: passas a bandeira e continuas a correr. Se fores apanhada, recomeças no bairro onde ias. A velocidade, os vãos e a distância ajustam-se a ti, de Cadete até Lenda.</p></div><div class="caixa"><h3>Corrida do dia</h3><p>Os mesmos telhados para toda a gente. Corres contra o teu fantasma, e podes mandar a corrida a um amigo para ele tentar bater-te.</p></div><div class="caixa"><h3>Sem fim</h3><p>Cada vez mais depressa, até onde conseguires.</p></div></div><p class="mut texto" style="margin-top:22px">Há três missões novas por dia, que dão natas. A cidade constrói-se à tua frente, sempre diferente, e todos os vãos se conseguem passar. É ficção: na vida real, os telhados são para os gatos.</p></div></section>
 <section class="b" style="--c:#ff5f7e"><div class="w"><h2>Comandos</h2><div style="overflow-x:auto"><table><thead><tr><th></th><th>Computador</th><th>Telemóvel</th></tr></thead><tbody><tr><td>Saltar</td><td>Espaço, seta para cima ou clique</td><td>tocar</td></tr><tr><td>Lançar a corda</td><td>manter carregado no ar</td><td>segurar no ar</td></tr><tr><td>Soltar a corda</td><td>largar</td><td>largar</td></tr><tr><td>Pausa</td><td>Esc</td><td>botão de pausa</td></tr></tbody></table></div>
 <p class="mut" style="margin-top:16px">O progresso, o nível e os recordes ficam só no teu aparelho.</p></div></section>
 <section class="b"><div class="w"><h2>Continua a jogar</h2><div class="grelha"><article class="cartao" style="--c:#ffb02e">
-  <a href="../blocos/jogar/" aria-label="Jogar Porão da Arca"><img class="capa" src="../img/blocos-capa.jpg" alt="" loading="lazy" width="1200" height="630"></a>
-  <div class="corpo"><div><div class="gen">Encaixar blocos</div><h3>Porão da Arca</h3></div>
+  <img class="capa" src="../img/blocos-capa.jpg" alt="" loading="lazy" width="1200" height="630">
+  <div class="corpo"><div><div class="gen">Encaixar blocos</div><h3><a class="abre" data-jogo="https://blocos.gamesonfire.net" href="../blocos/jogar/">Porão da Arca</a></h3></div>
     <p class="mut" style="margin:0">Arruma a carga da Arca e salta de estrela em estrela.</p>
-    <div class="acoes"><a class="bt p" data-jogo="https://blocos.gamesonfire.net" href="../blocos/jogar/">Jogar</a><a class="bt s" data-inst="https://blocos.gamesonfire.net" data-man="https://blocos.gamesonfire.net/blocos/app.webmanifest" href="https://blocos.gamesonfire.net/blocos/jogar/?instalar=1">Instalar</a><a class="bt s" href="../blocos/">Como se joga</a></div></div>
+    <div class="acoes"><a class="mais" href="../blocos/">Como se joga</a></div></div>
 </article><article class="cartao" style="--c:#ff4fa3">
-  <a href="../cartas/jogar/" aria-label="Jogar Cartas na Tasca"><img class="capa" src="../img/cartas-capa.jpg" alt="" loading="lazy" width="1200" height="630"></a>
-  <div class="corpo"><div><div class="gen">FreeCell e Paciência</div><h3>Cartas na Tasca</h3></div>
+  <img class="capa" src="../img/cartas-capa.jpg" alt="" loading="lazy" width="1200" height="630">
+  <div class="corpo"><div><div class="gen">FreeCell e Paciência</div><h3><a class="abre" data-jogo="https://cartas.gamesonfire.net" href="../cartas/jogar/">Cartas na Tasca</a></h3></div>
     <p class="mut" style="margin:0">FreeCell e Paciência numa tasca das Sete Colinas.</p>
-    <div class="acoes"><a class="bt p" data-jogo="https://cartas.gamesonfire.net" href="../cartas/jogar/">Jogar</a><a class="bt s" data-inst="https://cartas.gamesonfire.net" data-man="https://cartas.gamesonfire.net/cartas/app.webmanifest" href="https://cartas.gamesonfire.net/cartas/jogar/?instalar=1">Instalar</a><a class="bt s" href="../cartas/">Como se joga</a></div></div>
+    <div class="acoes"><a class="mais" href="../cartas/">Como se joga</a></div></div>
 </article><article class="cartao" style="--c:#49b8ff">
-  <a href="../planetas/jogar/" aria-label="Jogar Chuva de Planetas"><img class="capa" src="../img/planetas-capa.jpg" alt="" loading="lazy" width="1200" height="630"></a>
-  <div class="corpo"><div><div class="gen">Bolas da mesma cor</div><h3>Chuva de Planetas</h3></div>
+  <img class="capa" src="../img/planetas-capa.jpg" alt="" loading="lazy" width="1200" height="630">
+  <div class="corpo"><div><div class="gen">Bolas da mesma cor</div><h3><a class="abre" data-jogo="https://planetas.gamesonfire.net" href="../planetas/jogar/">Chuva de Planetas</a></h3></div>
     <p class="mut" style="margin:0">Junta três planetas da mesma cor e abre caminho à Arca.</p>
-    <div class="acoes"><a class="bt p" data-jogo="https://planetas.gamesonfire.net" href="../planetas/jogar/">Jogar</a><a class="bt s" data-inst="https://planetas.gamesonfire.net" data-man="https://planetas.gamesonfire.net/planetas/app.webmanifest" href="https://planetas.gamesonfire.net/planetas/jogar/?instalar=1">Instalar</a><a class="bt s" href="../planetas/">Como se joga</a></div></div>
+    <div class="acoes"><a class="mais" href="../planetas/">Como se joga</a></div></div>
 </article><article class="cartao" style="--c:#a884ff">
-  <a href="../biberoes/jogar/" aria-label="Jogar Hora do Biberão"><img class="capa" src="../img/biberoes-capa.jpg" alt="" loading="lazy" width="1200" height="630"></a>
-  <div class="corpo"><div><div class="gen">Separar cores</div><h3>Hora do Biberão</h3></div>
+  <img class="capa" src="../img/biberoes-capa.jpg" alt="" loading="lazy" width="1200" height="630">
+  <div class="corpo"><div><div class="gen">Separar cores</div><h3><a class="abre" data-jogo="https://biberoes.gamesonfire.net" href="../biberoes/jogar/">Hora do Biberão</a></h3></div>
     <p class="mut" style="margin:0">Separa as papas por sabores, antes que o bebé comece a chorar.</p>
-    <div class="acoes"><a class="bt p" data-jogo="https://biberoes.gamesonfire.net" href="../biberoes/jogar/">Jogar</a><a class="bt s" data-inst="https://biberoes.gamesonfire.net" data-man="https://biberoes.gamesonfire.net/biberoes/app.webmanifest" href="https://biberoes.gamesonfire.net/biberoes/jogar/?instalar=1">Instalar</a><a class="bt s" href="../biberoes/">Como se joga</a></div></div>
+    <div class="acoes"><a class="mais" href="../biberoes/">Como se joga</a></div></div>
 </article><article class="cartao" style="--c:#f0b93a">
-  <a href="../azulejos/jogar/" aria-label="Jogar Painel de Azulejos"><img class="capa" src="../img/azulejos-capa.jpg" alt="" loading="lazy" width="1200" height="630"></a>
-  <div class="corpo"><div><div class="gen">Peças que caem</div><h3>Painel de Azulejos</h3></div>
+  <img class="capa" src="../img/azulejos-capa.jpg" alt="" loading="lazy" width="1200" height="630">
+  <div class="corpo"><div><div class="gen">Peças que caem</div><h3><a class="abre" data-jogo="https://azulejos.gamesonfire.net" href="../azulejos/jogar/">Painel de Azulejos</a></h3></div>
     <p class="mut" style="margin:0">Encaixa azulejos e destapa os painéis antigos da cidade.</p>
-    <div class="acoes"><a class="bt p" data-jogo="https://azulejos.gamesonfire.net" href="../azulejos/jogar/">Jogar</a><a class="bt s" data-inst="https://azulejos.gamesonfire.net" data-man="https://azulejos.gamesonfire.net/azulejos/app.webmanifest" href="https://azulejos.gamesonfire.net/azulejos/jogar/?instalar=1">Instalar</a><a class="bt s" href="../azulejos/">Como se joga</a></div></div>
+    <div class="acoes"><a class="mais" href="../azulejos/">Como se joga</a></div></div>
 </article><article class="cartao" style="--c:#ff4fa3">
   <span class="etq">Disponível</span>
-  <a href="../jogos/calor-invictus/" aria-label="Calor Invictus: saber mais"><img class="capa" src="../img/calor-capa.jpg" alt="" loading="lazy" width="1200" height="630"></a>
+  <img class="capa" src="../img/calor-capa.jpg" alt="" loading="lazy" width="1200" height="630">
   <div class="corpo">
-    <div class="cab"><img src="../img/calor-icone.png" alt="" width="46" height="46"><div><div class="gen">Ação em mundo aberto</div><h3>Calor Invictus</h3></div></div>
+    <div class="cab"><img src="../img/calor-icone.png" alt="" width="46" height="46"><div><div class="gen">Ação em mundo aberto</div><h3><a class="abre" data-jogo="https://calor.gamesonfire.net" href="https://calor.gamesonfire.net/" rel="noopener">Calor Invictus</a></h3></div></div>
     <p class="mut" style="margin:0">Foge à polícia numa cidade inventada ou na tua cidade real.</p>
     <ul class="pilulas" style="margin:4px 0 0"><li>15 línguas</li><li>Grátis, com compras opcionais</li><li>Maiores de 13 anos</li></ul>
-    <div class="acoes"><a class="bt p" data-jogo="https://calor.gamesonfire.net" href="https://calor.gamesonfire.net" rel="noopener">Jogar agora</a><a class="bt s" data-inst="https://calor.gamesonfire.net" data-man="https://calor.gamesonfire.net/manifest.webmanifest" href="https://calor.gamesonfire.net/">Instalar</a><a class="bt s" href="../jogos/calor-invictus/">Saber mais</a></div>
+    <div class="acoes"><a class="mais" href="../jogos/calor-invictus/">Saber mais</a></div>
   </div>
 </article></div></div></section>
 </main>
@@ -177,22 +176,9 @@ b.onclick=async()=>{if(ev){ev.prompt();await ev.userChoice;ev=null;b.hidden=true
 {const b=document.getElementById('tema'),R=document.documentElement,rot=()=>b.setAttribute('aria-label','Mudar para o tema '+(R.dataset.tema==='claro'?'escuro':'claro'));rot();
 b.onclick=()=>{const t=R.dataset.tema==='claro'?'escuro':'claro';R.dataset.tema=t;document.querySelector('meta[name=theme-color]').content=t==='claro'?'#f6f6fc':'#07091a';try{localStorage.setItem('gof-tema',t)}catch(e){}rot()}}
 // Jogos instalados: no Android sabe-se daqui (o manifesto e os assetlinks de cada jogo ligam-nos a este site).
-// «Instalar» é uma ligação normal para a página do jogo, que instala ou mostra os passos. No site já instalado como app, o telemóvel não
-// deixa instalar outra: explica-se aqui, logo no toque, como passar para o navegador.
-{const L=document.querySelectorAll('[data-jogo]'),B=document.querySelectorAll('[data-inst]');
-if(L.length&&navigator.getInstalledRelatedApps)navigator.getInstalledRelatedApps().then(A=>{for(const a of L)if(A.some(x=>x.url&&x.url.startsWith(a.dataset.jogo+'/'))){a.textContent='Abrir a app';for(const b of B)if(b.dataset.inst===a.dataset.jogo)b.hidden=true}}).catch(()=>{});
-const ua=navigator.userAgent,app=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true,ios=/iphone|ipad|ipod/i.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
-const tel=ios||/android/i.test(ua);
-// No computador, o Chrome e o Edge recentes têm um botão próprio, <install>, que instala daqui com um clique. O navigator.install não serve:
-// depende de uma autorização do site e, se ela estiver bloqueada, não acontece nada nem há aviso. Sem <install>, a ligação leva à página do jogo.
-if(!tel&&window.HTMLInstallElement)for(const b of B){const i=document.createElement('install');i.className=b.className;i.lang=document.documentElement.lang;i.setAttribute('manifest',b.dataset.man);i.setAttribute('manifestid',b.dataset.inst+'/');
-  // se o Chrome o tiver desligado (cores, tamanho, demasiados botões), o clique não fica sem resposta
-  i.addEventListener('click',e=>{if(!i.isValid&&e.target!==b)location.href=b.href});i.addEventListener('installresult',e=>{if(e.result==='invalid-data')location.href=b.href});b.replaceWith(i);b.className='';i.append(b)}
-// No site já instalado num telemóvel Android, abre-se logo a página do jogo, que pede a instalação. No iPhone só o Safari instala: explica-se.
-if(app&&tel&&!ios)for(const b of B){b.href=b.href.replace('instalar=1','instalar=app');b.target='_blank';b.rel='noopener'}
-if(app&&ios)for(const b of B)b.onclick=ev=>{ev.preventDefault();const u=b.href.replace('instalar=1','instalar=app'),h=new URL(u).host,d=document.createElement('dialog');d.className='inst';
-  d.innerHTML='<h2>Instalar o jogo</h2><p>No iPhone, o jogo instala-se a partir do Safari.</p><ol><li>Carrega em <b>Abrir a página do jogo</b>, aqui em baixo</li><li>Na janela que abre, toca no ícone do <b>Safari</b> (a bússola)</li><li>No Safari, toca em <b>Partilhar</b> e em <b>Adicionar ao ecrã principal</b></li></ol><p class="mut">Também podes escrever o endereço no Safari: <b>'+h+'</b></p><a class="bt p" target="_blank" rel="noopener" href="'+u+'">Abrir a página do jogo</a><button class="bt s" type="button">Fechar</button>';
-  d.querySelector('button').onclick=()=>d.close();d.onclose=()=>d.remove();document.body.append(d);d.showModal()}}
+// O cartão inteiro abre o jogo. Instalar e jogar escolhem-se no cartão seguinte, já dentro do jogo e na língua do aparelho.
+{const L=document.querySelectorAll('[data-jogo]');
+if(L.length&&navigator.getInstalledRelatedApps)navigator.getInstalledRelatedApps().then(A=>{for(const a of L)if(A.some(x=>x.url&&x.url.startsWith(a.dataset.jogo+'/'))){const c=a.closest('.cartao');if(c){const t=document.createElement('span');t.className='etq tem';t.textContent='Instalado';c.append(t)}else a.textContent='Abrir a app'}}).catch(()=>{})}
 </script>
 <script>
 // Volta a abrir a mensagem de consentimento da Google (só existe depois de o AdSense a carregar).

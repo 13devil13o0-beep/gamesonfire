@@ -31,8 +31,6 @@
  "igual para todos": "giống nhau cho mọi người",
  "{0} dias seguidos. Amanhã há outro.": "{0} ngày liên tiếp. Ngày mai có thử thách mới.",
  "Amanhã há outro, igual para todos.": "Ngày mai có thử thách mới, giống nhau cho mọi người.",
- "Instalar o jogo": "Cài đặt trò chơi",
- "fica com ícone": "có biểu tượng riêng",
  "cor-de-rosa": "hồng",
  "turquesa": "ngọc lam",
  "amarelo": "vàng",
@@ -291,6 +289,8 @@
  "<ol><li>Toca nos <b>três pontos</b></li><li>Escolhe <b>Instalar</b> ou <b>Adicionar ao ecrã principal</b></li></ol>": "<ol><li>Chạm <b>ba dấu chấm</b></li><li>Chọn <b>Cài đặt</b> hoặc <b>Thêm vào màn hình chính</b></li></ol>",
  "<ol><li>Toca nos <b>três pontos ⋮</b> em cima, à direita</li><li>Escolhe <b>Instalar app</b> (ou <b>Adicionar ao ecrã principal</b> → <b>Instalar</b>)</li></ol>": "<ol><li>Chạm <b>ba dấu chấm ⋮</b> ở góc trên bên phải</li><li>Chọn <b>Cài đặt ứng dụng</b> (hoặc <b>Thêm vào màn hình chính</b> → <b>Cài đặt</b>)</li></ol>",
  "Jogo instalado!": "Đã cài game!",
- "Fechar": "Đóng",
- "<p>Abre-o pelo ícone, no ecrã principal ou na lista de apps. Assim não aparece a barra do navegador.</p>": "<p>Hãy mở bằng biểu tượng trên màn hình chính hoặc trong danh sách ứng dụng. Như vậy thanh trình duyệt sẽ không hiện.</p>"
+ "<p>Abre-o pelo ícone, no ecrã principal ou na lista de apps. Assim não aparece a barra do navegador.</p>": "<p>Hãy mở bằng biểu tượng trên màn hình chính hoặc trong danh sách ứng dụng. Như vậy thanh trình duyệt sẽ không hiện.</p>",
+ "Instalar": "Cài đặt",
+ "ícone de acesso direto e rápido na próxima vez": "biểu tượng mở nhanh cho lần sau",
+ "Jogar": "Chơi"
 }

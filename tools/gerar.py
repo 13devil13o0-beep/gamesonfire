@@ -323,12 +323,11 @@ p{margin:0 0 1em}.mut{color:var(--mut)}
 .cartao .corpo{padding:18px 18px 20px;display:flex;flex-direction:column;gap:8px;flex:1}
 .cartao .cab{display:flex;align-items:center;gap:12px}.cartao .cab img{width:46px;height:46px;border-radius:12px}
 .cartao h3{margin:0}.cartao .gen{font-size:13px;color:var(--ct);font-weight:700;text-transform:uppercase;letter-spacing:.06em}
-.cartao .acoes{display:flex;flex-wrap:wrap;gap:10px;margin-top:auto;padding-top:8px}
+.cartao .acoes{display:flex;flex-wrap:wrap;gap:10px;margin-top:auto;padding-top:8px}.cartao .abre{color:inherit;text-decoration:none}.cartao .abre::after{content:"";position:absolute;inset:0;z-index:1;border-radius:inherit}.cartao .abre:focus-visible{outline:0}.cartao:has(.abre:focus-visible){outline:3px solid var(--ct);outline-offset:3px}.cartao:active{transform:scale(.985)}.cartao .mais{position:relative;z-index:2;color:var(--mut);font-size:15px;padding:10px 12px 10px 0;margin:-6px 0 -8px}.cartao .etq.tem{left:auto;right:14px}
 .etq{position:absolute;top:12px;left:12px;background:var(--etq);border:1px solid var(--c);color:var(--ink);font-size:13px;font-weight:700;padding:4px 10px;border-radius:999px}
-install.bt.s.s{background-color:var(--bg2);color:var(--ink);border:1px solid var(--mut);font:750 16px Inter,system-ui,sans-serif}install.bt>a{color:inherit;text-decoration:none}button.bt{font-family:inherit;cursor:pointer}.bt[hidden]{display:none}.bt{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 20px;border-radius:12px;font-weight:750;text-decoration:none;font-size:16px;border:1px solid transparent}
+button.bt{font-family:inherit;cursor:pointer}.bt[hidden]{display:none}.bt{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 20px;border-radius:12px;font-weight:750;text-decoration:none;font-size:16px;border:1px solid transparent}
 .bt.p{background:var(--c,var(--ac));color:#140d00}.bt.p:hover{filter:brightness(1.08)}
 .bt.s{border-color:var(--line);color:var(--ink);background:var(--leve2)}.bt.s:hover{border-color:var(--c,var(--ac))}
-dialog.inst{font-weight:400;width:min(440px,calc(100% - 28px));box-sizing:border-box;padding:22px;border:1px solid var(--line);border-radius:20px;background:var(--bg2);color:var(--ink)}dialog.inst::backdrop{background:rgba(4,6,18,.7)}dialog.inst h2{margin:0 0 8px;font-size:24px}dialog.inst p{margin:0 0 12px}dialog.inst ol{padding-left:22px;margin:0 0 14px}dialog.inst li{margin:8px 0}dialog.inst .bt{width:100%;box-sizing:border-box;margin:0 0 10px}
 .bt.g{min-height:56px;font-size:18px;padding:0 28px}
 section.b{padding:46px 0;border-top:1px solid var(--line)}
 .tres{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
@@ -431,22 +430,9 @@ b.onclick=async()=>{{if(ev){{ev.prompt();await ev.userChoice;ev=null;b.hidden=tr
 {{const b=document.getElementById('tema'),R=document.documentElement,rot=()=>b.setAttribute('aria-label','Mudar para o tema '+(R.dataset.tema==='claro'?'escuro':'claro'));rot();
 b.onclick=()=>{{const t=R.dataset.tema==='claro'?'escuro':'claro';R.dataset.tema=t;document.querySelector('meta[name=theme-color]').content=t==='claro'?'#f6f6fc':'#07091a';try{{localStorage.setItem('gof-tema',t)}}catch(e){{}}rot()}}}}
 // Jogos instalados: no Android sabe-se daqui (o manifesto e os assetlinks de cada jogo ligam-nos a este site).
-// «Instalar» é uma ligação normal para a página do jogo, que instala ou mostra os passos. No site já instalado como app, o telemóvel não
-// deixa instalar outra: explica-se aqui, logo no toque, como passar para o navegador.
-{{const L=document.querySelectorAll('[data-jogo]'),B=document.querySelectorAll('[data-inst]');
-if(L.length&&navigator.getInstalledRelatedApps)navigator.getInstalledRelatedApps().then(A=>{{for(const a of L)if(A.some(x=>x.url&&x.url.startsWith(a.dataset.jogo+'/'))){{a.textContent='Abrir a app';for(const b of B)if(b.dataset.inst===a.dataset.jogo)b.hidden=true}}}}).catch(()=>{{}});
-const ua=navigator.userAgent,app=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true,ios=/iphone|ipad|ipod/i.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
-const tel=ios||/android/i.test(ua);
-// No computador, o Chrome e o Edge recentes têm um botão próprio, <install>, que instala daqui com um clique. O navigator.install não serve:
-// depende de uma autorização do site e, se ela estiver bloqueada, não acontece nada nem há aviso. Sem <install>, a ligação leva à página do jogo.
-if(!tel&&window.HTMLInstallElement)for(const b of B){{const i=document.createElement('install');i.className=b.className;i.lang=document.documentElement.lang;i.setAttribute('manifest',b.dataset.man);i.setAttribute('manifestid',b.dataset.inst+'/');
-  // se o Chrome o tiver desligado (cores, tamanho, demasiados botões), o clique não fica sem resposta
-  i.addEventListener('click',e=>{{if(!i.isValid&&e.target!==b)location.href=b.href}});i.addEventListener('installresult',e=>{{if(e.result==='invalid-data')location.href=b.href}});b.replaceWith(i);b.className='';i.append(b)}}
-// No site já instalado num telemóvel Android, abre-se logo a página do jogo, que pede a instalação. No iPhone só o Safari instala: explica-se.
-if(app&&tel&&!ios)for(const b of B){{b.href=b.href.replace('instalar=1','instalar=app');b.target='_blank';b.rel='noopener'}}
-if(app&&ios)for(const b of B)b.onclick=ev=>{{ev.preventDefault();const u=b.href.replace('instalar=1','instalar=app'),h=new URL(u).host,d=document.createElement('dialog');d.className='inst';
-  d.innerHTML='<h2>Instalar o jogo</h2><p>No iPhone, o jogo instala-se a partir do Safari.</p><ol><li>Carrega em <b>Abrir a página do jogo</b>, aqui em baixo</li><li>Na janela que abre, toca no ícone do <b>Safari</b> (a bússola)</li><li>No Safari, toca em <b>Partilhar</b> e em <b>Adicionar ao ecrã principal</b></li></ol><p class="mut">Também podes escrever o endereço no Safari: <b>'+h+'</b></p><a class="bt p" target="_blank" rel="noopener" href="'+u+'">Abrir a página do jogo</a><button class="bt s" type="button">Fechar</button>';
-  d.querySelector('button').onclick=()=>d.close();d.onclose=()=>d.remove();document.body.append(d);d.showModal()}}}}
+// O cartão inteiro abre o jogo. Instalar e jogar escolhem-se no cartão seguinte, já dentro do jogo e na língua do aparelho.
+{{const L=document.querySelectorAll('[data-jogo]');
+if(L.length&&navigator.getInstalledRelatedApps)navigator.getInstalledRelatedApps().then(A=>{{for(const a of L)if(A.some(x=>x.url&&x.url.startsWith(a.dataset.jogo+'/'))){{const c=a.closest('.cartao');if(c){{const t=document.createElement('span');t.className='etq tem';t.textContent='Instalado';c.append(t)}}else a.textContent='Abrir a app'}}}}).catch(()=>{{}})}}
 </script>
 <script>
 // Volta a abrir a mensagem de consentimento da Google (só existe depois de o AdSense a carregar).
@@ -479,22 +465,15 @@ def casa(j):
     return f"https://{j['slug']}.gamesonfire.net"
 
 
-def bt_inst(j, cls='bt s'):
-    """Botão «Instalar»: data-inst é a app e a ligação leva à página onde se instala."""
-    if j in RAPIDOS:
-        return f'<a class="{cls}" data-inst="{casa(j)}" data-man="{casa(j)}/{j["slug"]}/app.webmanifest" href="{casa(j)}/{j["slug"]}/jogar/?instalar=1">Instalar</a>' if j['slug'] in SUBDOMINIOS else ''
-    return f'<a class="{cls}" data-inst="{j["url"]}" data-man="{j["url"]}/manifest.webmanifest" href="{j["url"]}/">Instalar</a>'
-
-
 def cartao(j, r):
     return f"""<article class="cartao" style="--c:{j['cor']}">
   <span class="etq">{e(j['estado'])}</span>
-  <a href="{r}jogos/{j['slug']}/" aria-label="{e(j['nome'])}: saber mais"><img class="capa" src="{r}{j['capa']}" alt="" loading="lazy" width="1200" height="630"></a>
+  <img class="capa" src="{r}{j['capa']}" alt="" loading="lazy" width="1200" height="630">
   <div class="corpo">
-    <div class="cab"><img src="{r}{j['icone']}" alt="" width="46" height="46"><div><div class="gen">{e(j['genero'])}</div><h3>{e(j['nome'])}</h3></div></div>
+    <div class="cab"><img src="{r}{j['icone']}" alt="" width="46" height="46"><div><div class="gen">{e(j['genero'])}</div><h3><a class="abre" data-jogo="{j['url']}" href="{j['url']}/" rel="noopener">{e(j['nome'])}</a></h3></div></div>
     <p class="mut" style="margin:0">{e(j['lema'])}</p>
     <ul class="pilulas" style="margin:4px 0 0"><li>{e(linguas(j))}</li><li>{e(j['preco'])}</li><li>{e(j['idade'])}</li></ul>
-    <div class="acoes"><a class="bt p" data-jogo="{j['url']}" href="{j['url']}" rel="noopener">Jogar agora</a>{bt_inst(j)}<a class="bt s" href="{r}jogos/{j['slug']}/">Saber mais</a></div>
+    <div class="acoes"><a class="mais" href="{r}jogos/{j['slug']}/">Saber mais</a></div>
   </div>
 </article>"""
 
@@ -503,10 +482,10 @@ def cartao_rapido(j, r, destaque=False):
     etq = '<span class="etq">Novo</span>' if destaque else ''
     pil = '<ul class="pilulas" style="margin:4px 0 0"><li>' + linguas(j) + '</li><li>Grátis, sem conta</li><li>Para todas as idades</li></ul>' if destaque else ''
     return f"""<article class="cartao" style="--c:{j['cor']}">{etq}
-  <a href="{r}{j['slug']}/jogar/" aria-label="Jogar {e(j['nome'])}"><img class="capa" src="{r}{j['capa']}" alt="" loading="lazy" width="1200" height="630"></a>
-  <div class="corpo"><div><div class="gen">{e(j['genero'])}</div><h3>{e(j['nome'])}</h3></div>
+  <img class="capa" src="{r}{j['capa']}" alt="" loading="lazy" width="1200" height="630">
+  <div class="corpo"><div><div class="gen">{e(j['genero'])}</div><h3><a class="abre" data-jogo="{casa(j)}" href="{r}{j['slug']}/jogar/">{e(j['nome'])}</a></h3></div>
     <p class="mut" style="margin:0">{e(j['lema'])}</p>
-    {pil}<div class="acoes"><a class="bt p" data-jogo="{casa(j)}" href="{r}{j['slug']}/jogar/">Jogar</a>{bt_inst(j)}<a class="bt s" href="{r}{j['slug']}/">Como se joga</a></div></div>
+    {pil}<div class="acoes"><a class="mais" href="{r}{j['slug']}/">Como se joga</a></div></div>
 </article>"""
 
 
@@ -523,7 +502,7 @@ def pagina_rapido(j):
   <div class="gen" style="color:var(--ct);font-weight:800;text-transform:uppercase;letter-spacing:.07em;font-size:14px">{e(j['genero'])} · Jogo rápido</div>
   <h1>{e(j['nome'])}</h1><p class="lead mut" style="font-size:19px">{e(j['resumo'])}</p>
   <dl class="ficha"><dt>Preço</dt><dd>Grátis, sem conta</dd><dt>Idade</dt><dd>Para todas as idades</dd><dt>Partida</dt><dd>{j.get('partida', '2 a 5 minutos')}</dd><dt>Línguas</dt><dd>{len(LINGUAS)}: abre na do teu aparelho ou em inglês</dd></dl>
-  <a class="bt p g" data-jogo="{casa(j)}" href="jogar/">Jogar agora</a> {bt_inst(j, 'bt s g')}</div>
+  <a class="bt p g" data-jogo="{casa(j)}" href="jogar/">Jogar agora</a></div>
   <a href="jogar/" aria-label="Jogar {e(j['nome'])}"><img class="capa" src="{r}{j['capa']}" alt="{e(j['nome'])}" width="1200" height="630"></a></section></div>
 <section class="b" style="--c:{j['cor']}"><div class="w texto" style="margin-left:auto;margin-right:auto;max-width:1120px"><h2>Como se joga</h2><ol class="passos" style="max-width:760px">{regras}</ol></div></section>
 <section class="b" style="--c:{j['cor']}"><div class="w"><h2>Três maneiras de jogar</h2><div class="tres">{modos}</div><p class="mut texto" style="margin-top:22px">{e(j['saber'])}</p></div></section>
@@ -626,7 +605,7 @@ def inicio():
   <h2>Como uma app, sem loja</h2>
   <p class="mut texto">Os nossos jogos são aplicações web: abrem logo no navegador e, se quiseres, ficam com ícone no ecrã do telemóvel e abrem em ecrã inteiro.</p>
   <div class="tres" style="margin-top:18px">
-    <div class="caixa"><h3>Android e computador</h3><p>No Chrome, Edge ou Samsung Internet, carrega em «Instalar» no jogo que quiseres.</p></div>
+    <div class="caixa"><h3>Android e computador</h3><p>No Chrome, Edge ou Samsung Internet, toca no jogo e depois em «Instalar».</p></div>
     <div class="caixa"><h3>iPhone e iPad</h3><p>No Safari, abre o jogo, toca em Partilhar e depois em «Adicionar ao ecrã principal».</p></div>
     <div class="caixa"><h3>Sem conta, se quiseres</h3><p>O Calor Invictus e o Skytravellers jogam-se sem criar conta. O progresso fica no teu aparelho.</p></div>
   </div>
@@ -662,7 +641,7 @@ def pagina_jogo(j):
     <h1>{e(j['nome'])}</h1>
     <p class="lead mut" style="font-size:19px">{e(j['resumo'])}</p>
     <dl class="ficha"><dt>Preço</dt><dd>{e(j['preco'])}</dd><dt>Idade</dt><dd>{e(j['idade'])}</dd><dt>Línguas</dt><dd>{f'{len(LINGUAS)}: abre na do teu aparelho ou em inglês' if j['slug'] in COM_LINGUAS else 'Português'}</dd><dt>Onde</dt><dd>Telemóvel e computador, no navegador</dd><dt>Endereço</dt><dd>{e(j['url'].replace('https://', ''))}</dd></dl>
-    <a class="bt p g" data-jogo="{j['url']}" href="{j['url']}" rel="noopener">Jogar agora</a> {bt_inst(j, 'bt s g')}
+    <a class="bt p g" data-jogo="{j['url']}" href="{j['url']}" rel="noopener">Jogar agora</a> 
   </div>
   <img class="capa" src="{r}{j['capa']}" alt="{e(j['nome'])}" width="1200" height="630">
 </section>

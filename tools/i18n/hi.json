@@ -31,8 +31,6 @@
  "igual para todos": "सबके लिए एक जैसा",
  "{0} dias seguidos. Amanhã há outro.": "लगातार {0} दिन। कल एक और चुनौती है।",
  "Amanhã há outro, igual para todos.": "कल एक और चुनौती है, सबके लिए एक जैसी।",
- "Instalar o jogo": "खेल इंस्टॉल करें",
- "fica com ícone": "अपने आइकन के साथ",
  "cor-de-rosa": "गुलाबी",
  "turquesa": "फ़िरोज़ी",
  "amarelo": "पीला",
@@ -291,6 +289,8 @@
  "<ol><li>Toca nos <b>três pontos</b></li><li>Escolhe <b>Instalar</b> ou <b>Adicionar ao ecrã principal</b></li></ol>": "<ol><li><b>तीन बिंदु</b> पर टैप करो</li><li><b>इंस्टॉल करें</b> या <b>होम स्क्रीन पर जोड़ें</b> चुनो</li></ol>",
  "<ol><li>Toca nos <b>três pontos ⋮</b> em cima, à direita</li><li>Escolhe <b>Instalar app</b> (ou <b>Adicionar ao ecrã principal</b> → <b>Instalar</b>)</li></ol>": "<ol><li>ऊपर दाईं ओर <b>तीन बिंदु ⋮</b> पर टैप करो</li><li><b>ऐप इंस्टॉल करें</b> चुनो (या <b>होम स्क्रीन पर जोड़ें</b> → <b>इंस्टॉल करें</b>)</li></ol>",
  "Jogo instalado!": "गेम इंस्टॉल हो गया!",
- "Fechar": "बंद करो",
- "<p>Abre-o pelo ícone, no ecrã principal ou na lista de apps. Assim não aparece a barra do navegador.</p>": "<p>इसे होम स्क्रीन या ऐप सूची के आइकन से खोलें। तब ब्राउज़र की पट्टी नहीं दिखती।</p>"
+ "<p>Abre-o pelo ícone, no ecrã principal ou na lista de apps. Assim não aparece a barra do navegador.</p>": "<p>इसे होम स्क्रीन या ऐप सूची के आइकन से खोलें। तब ब्राउज़र की पट्टी नहीं दिखती।</p>",
+ "Instalar": "इंस्टॉल करें",
+ "ícone de acesso direto e rápido na próxima vez": "अगली बार सीधे और जल्दी खोलने का आइकन",
+ "Jogar": "खेलें"
 }
