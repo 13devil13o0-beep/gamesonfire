@@ -1,0 +1,65 @@
+[
+ {
+  "relation": [
+   "delegate_permission/common.query_webapk"
+  ],
+  "target": {
+   "namespace": "web",
+   "site": "https://gamesonfire.net/manifest.webmanifest"
+  }
+ },
+ {
+  "relation": [
+   "delegate_permission/common.query_webapk"
+  ],
+  "target": {
+   "namespace": "web",
+   "site": "https://blocos.gamesonfire.net/blocos/app.webmanifest"
+  }
+ },
+ {
+  "relation": [
+   "delegate_permission/common.query_webapk"
+  ],
+  "target": {
+   "namespace": "web",
+   "site": "https://cartas.gamesonfire.net/cartas/app.webmanifest"
+  }
+ },
+ {
+  "relation": [
+   "delegate_permission/common.query_webapk"
+  ],
+  "target": {
+   "namespace": "web",
+   "site": "https://planetas.gamesonfire.net/planetas/app.webmanifest"
+  }
+ },
+ {
+  "relation": [
+   "delegate_permission/common.query_webapk"
+  ],
+  "target": {
+   "namespace": "web",
+   "site": "https://biberoes.gamesonfire.net/biberoes/app.webmanifest"
+  }
+ },
+ {
+  "relation": [
+   "delegate_permission/common.query_webapk"
+  ],
+  "target": {
+   "namespace": "web",
+   "site": "https://azulejos.gamesonfire.net/azulejos/app.webmanifest"
+  }
+ },
+ {
+  "relation": [
+   "delegate_permission/common.query_webapk"
+  ],
+  "target": {
+   "namespace": "web",
+   "site": "https://telhados.gamesonfire.net/telhados/app.webmanifest"
+  }
+ }
+]

@@ -33,9 +33,6 @@
  "Amanhã há outro, igual para todos.": "There's another one tomorrow, the same for everyone.",
  "Instalar o jogo": "Install the game",
  "fica com ícone": "adds an icon",
- "Instalar no ecrã principal": "Install on your home screen",
- "1. Toca em <b>Partilhar</b>, o quadrado com a seta.<br>2. Escolhe <b>Adicionar ao ecrã principal</b>.<br>3. Toca em <b>Adicionar</b>.": "1. Tap <b>Share</b>, the square with the arrow.<br>2. Choose <b>Add to Home Screen</b>.<br>3. Tap <b>Add</b>.",
- "Percebi": "Got it",
  "cor-de-rosa": "pink",
  "turquesa": "turquoise",
  "amarelo": "yellow",
@@ -312,5 +309,14 @@
  "Música": "Music",
  "Baixar a música": "Music down",
  "Subir a música": "Music up",
- "Volume da música": "Music volume"
+ "Volume da música": "Music volume",
+ "<p>Estás a ver o jogo dentro de outra app (WhatsApp, Instagram, Gmail…), e aí não se pode instalar.</p><ol><li>Toca nos <b>três pontos</b> ou no ícone de partilha</li><li>Escolhe <b>Abrir no Chrome</b> (ou no Safari, no iPhone)</li><li>Lá, volta a carregar em Jogar</li></ol>": "<p>You're viewing the game inside another app (WhatsApp, Instagram, Gmail…), where it can't be installed.</p><ol><li>Tap the <b>three dots</b> or the share icon</li><li>Choose <b>Open in Chrome</b> (or in Safari, on iPhone)</li><li>There, press Play again</li></ol>",
+ "<ol><li>Toca em <b>Partilhar</b> (o quadrado com a seta, em baixo)</li><li>Desce e escolhe <b>Adicionar ao ecrã principal</b></li><li>Toca em <b>Adicionar</b></li></ol>": "<ol><li>Tap <b>Share</b> (the square with the arrow, at the bottom)</li><li>Scroll down and choose <b>Add to Home Screen</b></li><li>Tap <b>Add</b></li></ol>",
+ "<ol><li>Toca no menu <b>☰</b> em baixo</li><li>Escolhe <b>Adicionar página a</b> → <b>Ecrã principal</b></li></ol>": "<ol><li>Tap the <b>☰</b> menu at the bottom</li><li>Choose <b>Add page to</b> → <b>Home screen</b></li></ol>",
+ "<ol><li>Toca nos <b>três pontos</b></li><li>Escolhe <b>Instalar</b> ou <b>Adicionar ao ecrã principal</b></li></ol>": "<ol><li>Tap the <b>three dots</b></li><li>Choose <b>Install</b> or <b>Add to Home screen</b></li></ol>",
+ "<ol><li>Toca nos <b>três pontos ⋮</b> em cima, à direita</li><li>Escolhe <b>Instalar app</b> (ou <b>Adicionar ao ecrã principal</b> → <b>Instalar</b>)</li></ol>": "<ol><li>Tap the <b>three dots ⋮</b> at the top right</li><li>Choose <b>Install app</b> (or <b>Add to Home screen</b> → <b>Install</b>)</li></ol>",
+ "Jogo instalado!": "Game installed!",
+ "Fechar": "Close",
+ "<p>Abre-o pelo ícone, no ecrã principal ou na lista de apps. Assim não aparece a barra do navegador.</p>": "<p>Open it from its icon, on the home screen or in the app list. That way the browser bar doesn't show.</p>",
+ "<p>Toca nos <b>três pontos ⋮</b> em cima e escolhe <b>Abrir no Chrome</b>. Lá já se pode instalar.</p>": "<p>Tap the <b>three dots ⋮</b> at the top and choose <b>Open in Chrome</b>. You can install it there.</p>"
 }

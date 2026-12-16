@@ -33,9 +33,6 @@
  "Amanhã há outro, igual para todos.": "Domani ce n'è un'altra, uguale per tutti.",
  "Instalar o jogo": "Installa il gioco",
  "fica com ícone": "con la sua icona",
- "Instalar no ecrã principal": "Installa nella schermata Home",
- "1. Toca em <b>Partilhar</b>, o quadrado com a seta.<br>2. Escolhe <b>Adicionar ao ecrã principal</b>.<br>3. Toca em <b>Adicionar</b>.": "1. Tocca <b>Condividi</b>, il quadrato con la freccia.<br>2. Scegli <b>Aggiungi alla schermata Home</b>.<br>3. Tocca <b>Aggiungi</b>.",
- "Percebi": "Ho capito",
  "cor-de-rosa": "rosa",
  "turquesa": "turchese",
  "amarelo": "giallo",
@@ -287,5 +284,14 @@
  "Música": "Musica",
  "Baixar a música": "Abbassa la musica",
  "Subir a música": "Alza la musica",
- "Volume da música": "Volume della musica"
+ "Volume da música": "Volume della musica",
+ "<p>Estás a ver o jogo dentro de outra app (WhatsApp, Instagram, Gmail…), e aí não se pode instalar.</p><ol><li>Toca nos <b>três pontos</b> ou no ícone de partilha</li><li>Escolhe <b>Abrir no Chrome</b> (ou no Safari, no iPhone)</li><li>Lá, volta a carregar em Jogar</li></ol>": "<p>Stai guardando il gioco dentro un'altra app (WhatsApp, Instagram, Gmail…), e lì non si può installare.</p><ol><li>Tocca i <b>tre puntini</b> o l'icona di condivisione</li><li>Scegli <b>Apri in Chrome</b> (o in Safari, su iPhone)</li><li>Lì, premi di nuovo Gioca</li></ol>",
+ "<ol><li>Toca em <b>Partilhar</b> (o quadrado com a seta, em baixo)</li><li>Desce e escolhe <b>Adicionar ao ecrã principal</b></li><li>Toca em <b>Adicionar</b></li></ol>": "<ol><li>Tocca <b>Condividi</b> (il quadrato con la freccia, in basso)</li><li>Scorri e scegli <b>Aggiungi alla schermata Home</b></li><li>Tocca <b>Aggiungi</b></li></ol>",
+ "<ol><li>Toca no menu <b>☰</b> em baixo</li><li>Escolhe <b>Adicionar página a</b> → <b>Ecrã principal</b></li></ol>": "<ol><li>Tocca il menu <b>☰</b> in basso</li><li>Scegli <b>Aggiungi pagina a</b> → <b>Schermata Home</b></li></ol>",
+ "<ol><li>Toca nos <b>três pontos</b></li><li>Escolhe <b>Instalar</b> ou <b>Adicionar ao ecrã principal</b></li></ol>": "<ol><li>Tocca i <b>tre puntini</b></li><li>Scegli <b>Installa</b> o <b>Aggiungi alla schermata Home</b></li></ol>",
+ "<ol><li>Toca nos <b>três pontos ⋮</b> em cima, à direita</li><li>Escolhe <b>Instalar app</b> (ou <b>Adicionar ao ecrã principal</b> → <b>Instalar</b>)</li></ol>": "<ol><li>Tocca i <b>tre puntini ⋮</b> in alto a destra</li><li>Scegli <b>Installa app</b> (o <b>Aggiungi a schermata Home</b> → <b>Installa</b>)</li></ol>",
+ "Jogo instalado!": "Gioco installato!",
+ "Fechar": "Chiudi",
+ "<p>Abre-o pelo ícone, no ecrã principal ou na lista de apps. Assim não aparece a barra do navegador.</p>": "<p>Aprilo dalla sua icona, nella schermata Home o nell'elenco delle app. Così la barra del browser non compare.</p>",
+ "<p>Toca nos <b>três pontos ⋮</b> em cima e escolhe <b>Abrir no Chrome</b>. Lá já se pode instalar.</p>": "<p>Tocca i <b>tre puntini ⋮</b> in alto e scegli <b>Apri in Chrome</b>. Lì si può installare.</p>"
 }

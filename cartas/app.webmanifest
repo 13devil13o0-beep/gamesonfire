@@ -19,6 +19,14 @@
   "games",
   "entertainment"
  ],
+ "prefer_related_applications": false,
+ "related_applications": [
+  {
+   "platform": "webapp",
+   "url": "https://cartas.gamesonfire.net/cartas/app.webmanifest",
+   "id": "https://cartas.gamesonfire.net/"
+  }
+ ],
  "icons": [
   {
    "src": "/cartas/icone-192.png",

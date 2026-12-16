@@ -19,6 +19,14 @@
   "games",
   "entertainment"
  ],
+ "prefer_related_applications": false,
+ "related_applications": [
+  {
+   "platform": "webapp",
+   "url": "https://azulejos.gamesonfire.net/azulejos/app.webmanifest",
+   "id": "https://azulejos.gamesonfire.net/"
+  }
+ ],
  "icons": [
   {
    "src": "/azulejos/icone-192.png",

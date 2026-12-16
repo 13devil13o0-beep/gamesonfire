@@ -19,6 +19,14 @@
   "games",
   "entertainment"
  ],
+ "prefer_related_applications": false,
+ "related_applications": [
+  {
+   "platform": "webapp",
+   "url": "https://telhados.gamesonfire.net/telhados/app.webmanifest",
+   "id": "https://telhados.gamesonfire.net/"
+  }
+ ],
  "icons": [
   {
    "src": "/telhados/icone-192.png",

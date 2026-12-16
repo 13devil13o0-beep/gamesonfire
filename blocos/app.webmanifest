@@ -19,6 +19,14 @@
   "games",
   "entertainment"
  ],
+ "prefer_related_applications": false,
+ "related_applications": [
+  {
+   "platform": "webapp",
+   "url": "https://blocos.gamesonfire.net/blocos/app.webmanifest",
+   "id": "https://blocos.gamesonfire.net/"
+  }
+ ],
  "icons": [
   {
    "src": "/blocos/icone-192.png",

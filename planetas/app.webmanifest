@@ -19,6 +19,14 @@
   "games",
   "entertainment"
  ],
+ "prefer_related_applications": false,
+ "related_applications": [
+  {
+   "platform": "webapp",
+   "url": "https://planetas.gamesonfire.net/planetas/app.webmanifest",
+   "id": "https://planetas.gamesonfire.net/"
+  }
+ ],
  "icons": [
   {
    "src": "/planetas/icone-192.png",

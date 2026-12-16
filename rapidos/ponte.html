@@ -1,0 +1,8 @@
+<!doctype html><html lang="pt-PT"><head><meta charset="utf-8"><meta name="robots" content="noindex"><title>Ponte</title></head><body><script>
+// Ponte do progresso. Vive no endereço de cada jogo (telhados.gamesonfire.net) e só fala com gamesonfire.net: quando se joga dentro do site
+// instalado, o progresso dos dois endereços acompanha-se. Vale o mais recente («…-quando»). Só mexe nas chaves deste jogo.
+{ const SITE = 'https://gamesonfire.net', slug = location.hostname.split('.')[0], CH = { cartas: ['cartas', 'freecell', 'paciencia'] }[slug] || [slug], Q = 'gof-r-' + slug + '-quando';
+  const minha = k => k !== Q && CH.some(c => k.startsWith('gof-r-' + c + '-')), junta = () => { const o = {}; for (const k of Object.keys(localStorage)) if (minha(k)) o[k] = localStorage.getItem(k); return o }, quando = () => parseFloat(localStorage.getItem(Q)) || (Object.keys(junta()).length ? 1 : 0);
+  try { addEventListener('message', e => { const d = e.data; if (e.origin !== SITE || e.source !== parent || !d || d.gof !== 'poe' || !(d.quando > quando()) || !d.chaves) return; try { for (const k of Object.keys(d.chaves)) if (minha(k) && typeof d.chaves[k] === 'string' && d.chaves[k].length < 400000) { JSON.parse(d.chaves[k]); localStorage.setItem(k, d.chaves[k]) } localStorage.setItem(Q, String(d.quando)) } catch (x) {} });
+    if (parent !== window) parent.postMessage({ gof: 'tem', quando: quando(), chaves: junta() }, SITE) } catch (x) {} }
+</script></body></html>

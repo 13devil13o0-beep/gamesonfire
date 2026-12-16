@@ -110,7 +110,7 @@ footer button.lnk{background:none;border:0;color:inherit;font:inherit;padding:0;
 <p class="lead">Games on Fire junta os jogos que fazemos em Portugal: jogos para o telemóvel e o computador, que abrem no navegador e se instalam como uma app.</p>
 </section>
 <p>Cada jogo tem um mundo e um público diferentes. O <a href="../jogos/calor-invictus/">Calor Invictus</a> é ação em mundo aberto, na cidade que escolheres. O <a href="../jogos/skytravellers/">Skytravellers</a> é uma aventura espacial que ensina o céu verdadeiro. O <a href="../jogos/human-kagoshico/">Human Kagoshico</a> é uma simulação de vida, em que se cuida de um humano virtual até aos 21 anos.</p>
-<p>O que os une é a forma de os fazer: tudo em português de Portugal, sem obrigar a descarregar nada, com voz e som pensados para o telemóvel, e com a privacidade levada a sério. Nenhum dos jogos pede mais dados do que precisa, e os que se jogam sem conta guardam o progresso só no teu aparelho.</p>
+<p>O que os une é a forma de os fazer: escritos em português de Portugal, quase todos traduzidos em 15 línguas, sem obrigar a descarregar nada, com voz e som pensados para o telemóvel, e com a privacidade levada a sério. Nenhum dos jogos pede mais dados do que precisa, e os que se jogam sem conta guardam o progresso só no teu aparelho.</p>
 <p>Gostamos de jogos que deixam alguma coisa quando se fecham. No Skytravellers isso é literal: cada estrela visitada traz um facto real, sempre separado da ficção. Os factos estão também na página <a href="../aprender/">Aprender</a>.</p>
 <h2 style="margin-top:34px">Quem somos</h2>
 <p>Os jogos são criados e mantidos por Francisco Guedes, em Portugal. Sugestões, erros encontrados e ideias para jogos novos são bem-vindos: escreve-nos pela página de <a href="../contacto/">contacto</a>.</p>
@@ -138,11 +138,15 @@ b.onclick=async()=>{if(ev){ev.prompt();await ev.userChoice;ev=null;b.hidden=true
 {const b=document.getElementById('tema'),R=document.documentElement,rot=()=>b.setAttribute('aria-label','Mudar para o tema '+(R.dataset.tema==='claro'?'escuro':'claro'));rot();
 b.onclick=()=>{const t=R.dataset.tema==='claro'?'escuro':'claro';R.dataset.tema=t;document.querySelector('meta[name=theme-color]').content=t==='claro'?'#f6f6fc':'#07091a';try{localStorage.setItem('gof-tema',t)}catch(e){}rot()}}
 // Jogos instalados: no Android sabe-se daqui (o manifesto e os assetlinks de cada jogo ligam-nos a este site).
-// No computador, o Chrome e o Edge recentes instalam o jogo a partir daqui. Nos outros casos, instala-se à entrada do jogo.
+// No computador, o Chrome e o Edge recentes instalam o jogo a partir daqui. Nos outros casos, o botão leva à página do jogo, que instala ou
+// mostra os passos. No site já instalado, o Android só instala no navegador a sério: abre-se lá.
 {const L=document.querySelectorAll('[data-jogo]'),B=document.querySelectorAll('[data-inst]');
-if(L.length&&navigator.getInstalledRelatedApps)navigator.getInstalledRelatedApps().then(A=>{for(const a of L)if(A.some(x=>x.url&&x.url.startsWith(a.dataset.jogo+'/')))a.textContent='Abrir a app'}).catch(()=>{});
-if(typeof navigator.install==='function'&&!/android|iphone|ipad|ipod/i.test(navigator.userAgent))for(const b of B){b.hidden=false;b.onclick=()=>{const u=b.dataset.inst;
-  navigator.install({manifest:u+'/manifest.webmanifest',manifestId:u+'/'}).then(()=>{b.textContent='Instalado';b.disabled=true}).catch(e=>{if(e&&(e.name==='AbortError'||e.name==='NotAllowedError'))return;location.href=u})}}}
+if(L.length&&navigator.getInstalledRelatedApps)navigator.getInstalledRelatedApps().then(A=>{for(const a of L)if(A.some(x=>x.url&&x.url.startsWith(a.dataset.jogo+'/'))){a.textContent='Abrir a app';for(const b of B)if(b.dataset.inst===a.dataset.jogo)b.hidden=true}}).catch(()=>{});
+const ua=navigator.userAgent,app=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true,tel=/android|iphone|ipad|ipod/i.test(ua);
+for(const b of B)b.onclick=()=>{const u=b.dataset.inst,ir=b.dataset.ir,vai=()=>{if(!app||!/android/i.test(ua)){location.href=ir;return}
+    const a=ir.replace('instalar=1','instalar=app'),p=/SamsungBrowser/i.test(ua)?'com.sec.android.app.sbrowser':'com.android.chrome';location.href='intent://'+a.slice(8)+'#Intent;scheme=https;package='+p+';S.browser_fallback_url='+encodeURIComponent(a)+';end'};
+  if(typeof navigator.install!=='function'||tel)return vai();
+  navigator.install({manifest:u+b.dataset.man,manifestId:u+'/'}).then(()=>{b.textContent='Instalado';b.disabled=true}).catch(e=>{if(e&&(e.name==='AbortError'||e.name==='NotAllowedError'))return;vai()})}}
 </script>
 <script>
 // Volta a abrir a mensagem de consentimento da Google (só existe depois de o AdSense a carregar).
