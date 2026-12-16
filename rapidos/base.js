@@ -6,7 +6,7 @@ const GOF = (() => {
   const guardar = (k, v) => { try { localStorage.setItem('gof-r-' + k, JSON.stringify(v)) } catch (e) {} };
 
   // ---- opções, iguais em todos os jogos rápidos
-  const op = Object.assign({ som: true, voz: true, vib: true }, ler('opcoes', {}));
+  const op = Object.assign({ som: true, voz: true, vib: true }, ler('opcoes', {})); if (op.mus == null) op.mus = op.som;
   const opcao = k => { op[k] = !op[k]; guardar('opcoes', op); if (k === 'voz' && !op.voz) try { speechSynthesis.cancel() } catch (e) {} return op[k] };
 
   // ---- som
@@ -16,6 +16,7 @@ const GOF = (() => {
   const tom = (f, d, tp, v, f2, esp) => { if (!ac || !op.som) return; const t = ac.currentTime + (esp || 0), o = ac.createOscillator(), g = ac.createGain(); o.type = tp || 'sine'; o.frequency.setValueAtTime(f, t); if (f2) o.frequency.exponentialRampToValueAtTime(Math.max(20, f2), t + d);
     g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(v || .2, t + .008); g.gain.exponentialRampToValueAtTime(.0008, t + d); o.connect(g); g.connect(m); o.start(t); o.stop(t + d + .03) };
   const ruido = (d, v, f) => { if (!ac || !op.som) return; const n = Math.floor(ac.sampleRate * d), b = ac.createBuffer(1, n, ac.sampleRate), x = b.getChannelData(0); for (let i = 0; i < n; i++) x[i] = (Math.random() * 2 - 1) * (1 - i / n); const s = ac.createBufferSource(), q = ac.createBiquadFilter(), g = ac.createGain(); s.buffer = b; q.type = 'lowpass'; q.frequency.value = f || 1200; g.gain.value = v || .2; s.connect(q); q.connect(g); g.connect(m); s.start() };
+  const audio = () => ({ ac, m });
   const cala = c => { if (m) m.gain.value = c ? 0 : .55; if (c) try { speechSynthesis.cancel() } catch (e) {} };
   const vib = p => { if (op.vib && navigator.vibrate) try { navigator.vibrate(p) } catch (e) {} };
   const ditas = new Set(); // cada frase só se ouve uma vez por sessão
@@ -52,6 +53,6 @@ const GOF = (() => {
   const linhas = (cx, t, w) => { const L = ['']; for (const p of t.split(' ')) { const u = L[L.length - 1]; if (u && cx.measureText(u + ' ' + p).width > w) L.push(p); else L[L.length - 1] = u ? u + ' ' + p : p } return L };
   const dica = (cx, t, x, y, max, sobe) => { cx.textAlign = 'center'; cx.textBaseline = 'alphabetic'; const L = linhas(cx, t, max - 24), w = Math.min(max, Math.max(...L.map(l => cx.measureText(l).width)) + 24), h = L.length * 19 + 17; if (sobe) y -= h - 36; cx.beginPath(); cx.roundRect(x - w / 2, y, w, h, 11); cx.fillStyle = 'rgba(7,9,26,.9)'; cx.fill(); cx.fillStyle = '#fff'; L.forEach((l, i) => cx.fillText(l, x, y + 23 + i * 19, w - 10)) };
   const calmo = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
-  return { $, cl, ler, guardar, op, opcao, cala, tom, ruido, vib, falar, NIVEIS, nivel, semente, acaso, hoje, dia, inteiro, toast, linhas, dica, num, partilhar, calmo, toque };
+  return { $, cl, ler, guardar, op, opcao, audio, cala, tom, ruido, vib, falar, NIVEIS, nivel, semente, acaso, hoje, dia, inteiro, toast, linhas, dica, num, partilhar, calmo, toque };
 })();
 if (typeof module !== 'undefined') module.exports = GOF;
