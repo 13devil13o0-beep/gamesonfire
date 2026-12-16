@@ -31,8 +31,6 @@
  "igual para todos": "全員同じ内容",
  "{0} dias seguidos. Amanhã há outro.": "{0}日連続。明日も新しい挑戦があります。",
  "Amanhã há outro, igual para todos.": "明日も新しい挑戦があります。内容は全員同じです。",
- "Instalar o jogo": "ゲームをインストール",
- "fica com ícone": "アイコンつき",
  "cor-de-rosa": "ピンク",
  "turquesa": "ターコイズ",
  "amarelo": "黄色",
@@ -291,6 +289,8 @@
  "<ol><li>Toca nos <b>três pontos</b></li><li>Escolhe <b>Instalar</b> ou <b>Adicionar ao ecrã principal</b></li></ol>": "<ol><li><b>3つの点</b>をタップ</li><li><b>インストール</b>か<b>ホーム画面に追加</b>を選ぶ</li></ol>",
  "<ol><li>Toca nos <b>três pontos ⋮</b> em cima, à direita</li><li>Escolhe <b>Instalar app</b> (ou <b>Adicionar ao ecrã principal</b> → <b>Instalar</b>)</li></ol>": "<ol><li>右上の<b>3つの点 ⋮</b>をタップ</li><li><b>アプリをインストール</b>を選ぶ（または<b>ホーム画面に追加</b> → <b>インストール</b>）</li></ol>",
  "Jogo instalado!": "インストール完了！",
- "Fechar": "閉じる",
- "<p>Abre-o pelo ícone, no ecrã principal ou na lista de apps. Assim não aparece a barra do navegador.</p>": "<p>ホーム画面またはアプリ一覧のアイコンから開いてください。ブラウザのバーが表示されません。</p>"
+ "<p>Abre-o pelo ícone, no ecrã principal ou na lista de apps. Assim não aparece a barra do navegador.</p>": "<p>ホーム画面またはアプリ一覧のアイコンから開いてください。ブラウザのバーが表示されません。</p>",
+ "Instalar": "インストール",
+ "ícone de acesso direto e rápido na próxima vez": "次回すぐに開けるアイコン",
+ "Jogar": "プレイ"
 }

@@ -31,8 +31,6 @@
  "igual para todos": "für alle gleich",
  "{0} dias seguidos. Amanhã há outro.": "{0} Tage in Folge. Morgen gibt es eine neue.",
  "Amanhã há outro, igual para todos.": "Morgen gibt es eine neue, für alle gleich.",
- "Instalar o jogo": "Spiel installieren",
- "fica com ícone": "mit eigenem Symbol",
  "cor-de-rosa": "Rosa",
  "turquesa": "Türkis",
  "amarelo": "Gelb",
@@ -291,6 +289,8 @@
  "<ol><li>Toca nos <b>três pontos</b></li><li>Escolhe <b>Instalar</b> ou <b>Adicionar ao ecrã principal</b></li></ol>": "<ol><li>Tippe auf die <b>drei Punkte</b></li><li>Wähle <b>Installieren</b> oder <b>Zum Startbildschirm hinzufügen</b></li></ol>",
  "<ol><li>Toca nos <b>três pontos ⋮</b> em cima, à direita</li><li>Escolhe <b>Instalar app</b> (ou <b>Adicionar ao ecrã principal</b> → <b>Instalar</b>)</li></ol>": "<ol><li>Tippe oben rechts auf die <b>drei Punkte ⋮</b></li><li>Wähle <b>App installieren</b> (oder <b>Zum Startbildschirm hinzufügen</b> → <b>Installieren</b>)</li></ol>",
  "Jogo instalado!": "Spiel installiert!",
- "Fechar": "Schließen",
- "<p>Abre-o pelo ícone, no ecrã principal ou na lista de apps. Assim não aparece a barra do navegador.</p>": "<p>Öffne es über das Symbol auf dem Startbildschirm oder in der App-Liste. Dann erscheint keine Browserleiste.</p>"
+ "<p>Abre-o pelo ícone, no ecrã principal ou na lista de apps. Assim não aparece a barra do navegador.</p>": "<p>Öffne es über das Symbol auf dem Startbildschirm oder in der App-Liste. Dann erscheint keine Browserleiste.</p>",
+ "Instalar": "Installieren",
+ "ícone de acesso direto e rápido na próxima vez": "Symbol für den schnellen Start beim nächsten Mal",
+ "Jogar": "Spielen"
 }

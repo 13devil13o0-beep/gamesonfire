@@ -31,8 +31,6 @@
  "igual para todos": "takie samo dla wszystkich",
  "{0} dias seguidos. Amanhã há outro.": "Dni z rzędu: {0}. Jutro będzie kolejne.",
  "Amanhã há outro, igual para todos.": "Jutro będzie kolejne, takie samo dla wszystkich.",
- "Instalar o jogo": "Zainstaluj grę",
- "fica com ícone": "z własną ikoną",
  "cor-de-rosa": "różowa",
  "turquesa": "turkusowa",
  "amarelo": "żółta",
@@ -291,6 +289,8 @@
  "<ol><li>Toca nos <b>três pontos</b></li><li>Escolhe <b>Instalar</b> ou <b>Adicionar ao ecrã principal</b></li></ol>": "<ol><li>Dotknij <b>trzech kropek</b></li><li>Wybierz <b>Zainstaluj</b> lub <b>Dodaj do ekranu głównego</b></li></ol>",
  "<ol><li>Toca nos <b>três pontos ⋮</b> em cima, à direita</li><li>Escolhe <b>Instalar app</b> (ou <b>Adicionar ao ecrã principal</b> → <b>Instalar</b>)</li></ol>": "<ol><li>Dotknij <b>trzech kropek ⋮</b> w prawym górnym rogu</li><li>Wybierz <b>Zainstaluj aplikację</b> (lub <b>Dodaj do ekranu głównego</b> → <b>Zainstaluj</b>)</li></ol>",
  "Jogo instalado!": "Gra zainstalowana!",
- "Fechar": "Zamknij",
- "<p>Abre-o pelo ícone, no ecrã principal ou na lista de apps. Assim não aparece a barra do navegador.</p>": "<p>Otwórz ją ikoną na ekranie głównym lub na liście aplikacji. Wtedy nie widać paska przeglądarki.</p>"
+ "<p>Abre-o pelo ícone, no ecrã principal ou na lista de apps. Assim não aparece a barra do navegador.</p>": "<p>Otwórz ją ikoną na ekranie głównym lub na liście aplikacji. Wtedy nie widać paska przeglądarki.</p>",
+ "Instalar": "Zainstaluj",
+ "ícone de acesso direto e rápido na próxima vez": "ikona do szybkiego startu następnym razem",
+ "Jogar": "Graj"
 }

@@ -47,6 +47,8 @@ const GOF = (() => {
 
   // ---- ecrã
   const toque = () => matchMedia('(pointer: coarse)').matches;
+  // cartão de início: os jogos a meio ficam em destaque, para continuar; sem nenhum, destaca-se o primeiro modo, com «Jogar»
+  const realca = L => { const V = L.filter(x => !x[0].hidden), algum = V.some(x => x[1]); V.forEach(([b, m], i) => { const d = algum ? m : !i; b.classList.toggle('p', d); b.classList.toggle('dest', d); if (d && !algum) { const n = b.children[0].textContent; b.children[0].textContent = $t`Jogar`; b.children[1].textContent = n } }) };
   const inteiro = () => { const e = document.documentElement; if (toque() && !document.fullscreenElement && e.requestFullscreen) e.requestFullscreen({ navigationUI: 'hide' }).catch(() => {}) };
   let tt = 0; const toast = t => { const e = $('toast'); e.textContent = t; e.classList.add('v'); clearTimeout(tt); tt = setTimeout(() => e.classList.remove('v'), 2600) };
   const num = n => Math.round(n).toLocaleString(LOCAIS[LANG]);
@@ -55,6 +57,6 @@ const GOF = (() => {
   const linhas = (cx, t, w) => { const L = ['']; for (const p of t.split(' ')) { const u = L[L.length - 1]; if (u && cx.measureText(u + ' ' + p).width > w) L.push(p); else L[L.length - 1] = u ? u + ' ' + p : p } return L };
   const dica = (cx, t, x, y, max, sobe) => { cx.textAlign = 'center'; cx.textBaseline = 'alphabetic'; const L = linhas(cx, t, max - 24), w = Math.min(max, Math.max(...L.map(l => cx.measureText(l).width)) + 24), h = L.length * 19 + 17; if (sobe) y -= h - 36; cx.beginPath(); cx.roundRect(x - w / 2, y, w, h, 11); cx.fillStyle = 'rgba(7,9,26,.9)'; cx.fill(); cx.fillStyle = '#fff'; L.forEach((l, i) => cx.fillText(l, x, y + 23 + i * 19, w - 10)) };
   const calmo = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
-  return { $, cl, ler, guardar, op, opcao, audio, aoSoar, cala, tom, ruido, vib, falar, NIVEIS, nivel, semente, acaso, hoje, dia, inteiro, toast, linhas, dica, num, partilhar, calmo, toque };
+  return { $, cl, ler, guardar, op, opcao, audio, aoSoar, cala, tom, ruido, vib, falar, NIVEIS, nivel, semente, acaso, hoje, dia, inteiro, realca, toast, linhas, dica, num, partilhar, calmo, toque };
 })();
 if (typeof module !== 'undefined') module.exports = GOF;

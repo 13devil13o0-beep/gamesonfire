@@ -31,8 +31,6 @@
  "igual para todos": "igual para todos",
  "{0} dias seguidos. Amanhã há outro.": "{0} días seguidos. Mañana hay otro.",
  "Amanhã há outro, igual para todos.": "Mañana hay otro, igual para todos.",
- "Instalar o jogo": "Instalar el juego",
- "fica com ícone": "con su icono",
  "cor-de-rosa": "rosa",
  "turquesa": "turquesa",
  "amarelo": "amarillo",
@@ -291,6 +289,8 @@
  "<ol><li>Toca nos <b>três pontos</b></li><li>Escolhe <b>Instalar</b> ou <b>Adicionar ao ecrã principal</b></li></ol>": "<ol><li>Toca los <b>tres puntos</b></li><li>Elige <b>Instalar</b> o <b>Añadir a pantalla de inicio</b></li></ol>",
  "<ol><li>Toca nos <b>três pontos ⋮</b> em cima, à direita</li><li>Escolhe <b>Instalar app</b> (ou <b>Adicionar ao ecrã principal</b> → <b>Instalar</b>)</li></ol>": "<ol><li>Toca los <b>tres puntos ⋮</b> arriba a la derecha</li><li>Elige <b>Instalar aplicación</b> (o <b>Añadir a pantalla de inicio</b> → <b>Instalar</b>)</li></ol>",
  "Jogo instalado!": "¡Juego instalado!",
- "Fechar": "Cerrar",
- "<p>Abre-o pelo ícone, no ecrã principal ou na lista de apps. Assim não aparece a barra do navegador.</p>": "<p>Ábrelo desde su icono, en la pantalla de inicio o en la lista de apps. Así no aparece la barra del navegador.</p>"
+ "<p>Abre-o pelo ícone, no ecrã principal ou na lista de apps. Assim não aparece a barra do navegador.</p>": "<p>Ábrelo desde su icono, en la pantalla de inicio o en la lista de apps. Así no aparece la barra del navegador.</p>",
+ "Instalar": "Instalar",
+ "ícone de acesso direto e rápido na próxima vez": "icono de acceso directo y rápido para la próxima vez",
+ "Jogar": "Jugar"
 }
