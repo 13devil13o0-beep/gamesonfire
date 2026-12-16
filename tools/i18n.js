@@ -2,7 +2,7 @@
 //                                node tools/i18n.js falta    mostra o que falta traduzir, por língua
 // As chaves são os textos em português dentro de $t`…`, mais os textos do HTML de blocos/jogar e os nomes das estrelas.
 const fs = require('fs'), path = require('path'); process.chdir(path.join(__dirname, '..'));
-const LS = ['en', 'es', 'fr', 'it', 'de', 'nl', 'pl', 'ru', 'tr', 'hi', 'id', 'ja', 'zh', 'vi'], FS = ['rapidos/base.js', 'rapidos/ecra.js', 'rapidos/casa.js', ...['telhados', 'blocos', 'cartas', 'planetas', 'biberoes', 'azulejos'].flatMap(s => fs.readdirSync(s + '/jogar').filter(f => /\.(js|html)$/.test(f)).map(f => `${s}/jogar/${f}`))];
+const LS = ['en', 'es', 'fr', 'it', 'de', 'nl', 'pl', 'ru', 'tr', 'hi', 'id', 'ja', 'zh', 'vi'], FS = ['rapidos/base.js', 'rapidos/ecra.js', 'rapidos/casa.js', 'rapidos/musica.js', ...['telhados', 'blocos', 'cartas', 'planetas', 'biberoes', 'azulejos'].flatMap(s => fs.readdirSync(s + '/jogar').filter(f => /\.(js|html)$/.test(f)).map(f => `${s}/jogar/${f}`))];
 const K = new Map(), poe = (k, f) => { if (!K.has(k)) K.set(k, f) }, NOMES = new Set(['Porão da Arca', 'Telhados', 'Games on Fire']);
 // lê um modelo `…${…}…` a partir do acento inicial; devolve a chave com {0}, {1}… e trata também os que estiverem lá dentro
 function modelo(s, i) { let k = '', n = 0; for (;;) { if (s[i] === '\\') { k += s[i + 1]; i += 2 } else if (s[i] === '`') return [k, i + 1]; else if (s[i] === '$' && s[i + 1] === '{') { k += '{' + n++ + '}'; let p = 1; i += 2; while (p) { if (s[i] === '`') i = modelo(s, i + 1)[1]; else { if (s[i] === "'" ) { i++; while (s[i] !== "'") i += s[i] === '\\' ? 2 : 1 } if (s[i] === '{') p++; if (s[i] === '}') p--; i++ } } } else k += s[i++] } }

@@ -232,7 +232,7 @@ RAPIDOS = [
     },
     {
         'slug': 'azulejos', 'nome': 'Painel de Azulejos', 'cor': '#f0b93a', 'cor2': '#5f9bea', 'capa': 'img/azulejos-capa.jpg',
-        'genero': 'Peças que caem', 'do': 'calor-invictus', 'scripts': ['../../rapidos/musica.js', 'regras.js', 'paineis.js', 'jogo.js'],
+        'genero': 'Peças que caem', 'do': 'calor-invictus', 'scripts': ['regras.js', 'paineis.js', 'jogo.js'],
         'lema': 'Encaixa azulejos e destapa os painéis antigos da cidade.',
         'resumo': 'Nas paredes das Sete Colinas, a cidade do Calor Invictus, há painéis escondidos. Encaixa os azulejos que caem: cada linha cheia destapa mais um bocado do desenho.',
         'regras': [
@@ -508,7 +508,7 @@ def pagina_rapido(j):
 
 def casca(j):
     """A página do jogo em si: só a base comum e os ficheiros dele. O resto monta-se em rapidos/ecra.js."""
-    s = ''.join(f'<script src="{x}"></script>\n' for x in ['../../rapidos/base.js', '../../rapidos/pub.js', '../../rapidos/ecra.js'] + j['scripts'])
+    s = ''.join(f'<script src="{x}"></script>\n' for x in ['../../rapidos/base.js', '../../rapidos/pub.js', '../../rapidos/ecra.js', '../../rapidos/musica.js'] + j['scripts'])
     return f"""<!doctype html>
 <html lang="pt-PT">
 <head>

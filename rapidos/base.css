@@ -38,3 +38,6 @@ body{background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,-apple-syste
 .ling{display:flex;align-items:center;gap:8px;margin:16px 0 0;padding:0 12px;border:1px solid var(--line);border-radius:12px;color:var(--mut)}.ling svg{flex:none;width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.8}.ling select{flex:1;min-width:0;min-height:44px;font:inherit;font-size:15px;color:var(--ink);background:var(--bg2);border:0;cursor:pointer}
 @media(max-width:400px){.seg button{flex:1 1 auto;min-width:0;font-size:13.5px;padding:0 4px}}
 .bt.e span{text-align:left}.bt.e small{text-align:right}
+.mus .nao{display:none}.mus[aria-pressed=false]{color:var(--mut)}.mus[aria-pressed=false] .nao{display:inline}.mus circle{fill:none}
+.vol{display:flex;gap:6px;align-items:center;margin:0 0 12px}.vol button{flex:none;min-width:44px;min-height:44px;font:inherit;font-size:20px;border-radius:10px;border:1px solid var(--line);background:none;color:var(--ink);cursor:pointer;padding:0 10px}.vol button:first-child{font-size:14px}.vol button[aria-pressed=true]{border-color:var(--ct);background:color-mix(in srgb,var(--c) 18%,transparent);font-weight:700}.vol input{flex:1;min-width:0;height:44px;margin:0;accent-color:var(--ct);cursor:pointer}
+@media(max-width:360px){.barra b{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}
