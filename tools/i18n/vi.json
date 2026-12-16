@@ -293,5 +293,6 @@
  "Jogo instalado!": "Đã cài game!",
  "Fechar": "Đóng",
  "<p>Abre-o pelo ícone, no ecrã principal ou na lista de apps. Assim não aparece a barra do navegador.</p>": "<p>Hãy mở bằng biểu tượng trên màn hình chính hoặc trong danh sách ứng dụng. Như vậy thanh trình duyệt sẽ không hiện.</p>",
- "<p>Toca nos <b>três pontos ⋮</b> em cima e escolhe <b>Abrir no Chrome</b>. Lá já se pode instalar.</p>": "<p>Chạm <b>ba chấm ⋮</b> ở trên rồi chọn <b>Mở trong Chrome</b>. Ở đó có thể cài đặt.</p>"
+ "<p>Toca nos <b>três pontos ⋮</b> em cima e escolhe <b>Abrir no Chrome</b>. Lá já se pode instalar.</p>": "<p>Chạm <b>ba chấm ⋮</b> ở trên rồi chọn <b>Mở trong Chrome</b>. Ở đó có thể cài đặt.</p>",
+ "Já estou no Chrome": "Tôi đang ở Chrome"
 }

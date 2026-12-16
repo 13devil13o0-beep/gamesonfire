@@ -293,5 +293,6 @@
  "Jogo instalado!": "गेम इंस्टॉल हो गया!",
  "Fechar": "बंद करो",
  "<p>Abre-o pelo ícone, no ecrã principal ou na lista de apps. Assim não aparece a barra do navegador.</p>": "<p>इसे होम स्क्रीन या ऐप सूची के आइकन से खोलें। तब ब्राउज़र की पट्टी नहीं दिखती।</p>",
- "<p>Toca nos <b>três pontos ⋮</b> em cima e escolhe <b>Abrir no Chrome</b>. Lá já se pode instalar.</p>": "<p>ऊपर <b>तीन बिंदु ⋮</b> पर टैप करें और <b>Chrome में खोलें</b> चुनें। वहाँ इंस्टॉल कर सकते हैं।</p>"
+ "<p>Toca nos <b>três pontos ⋮</b> em cima e escolhe <b>Abrir no Chrome</b>. Lá já se pode instalar.</p>": "<p>ऊपर <b>तीन बिंदु ⋮</b> पर टैप करें और <b>Chrome में खोलें</b> चुनें। वहाँ इंस्टॉल कर सकते हैं।</p>",
+ "Já estou no Chrome": "मैं अब Chrome में हूँ"
 }

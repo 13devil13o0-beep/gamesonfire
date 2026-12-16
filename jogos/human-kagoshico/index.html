@@ -62,6 +62,7 @@ p{margin:0 0 1em}.mut{color:var(--mut)}
 button.bt{font-family:inherit;cursor:pointer}.bt[hidden]{display:none}.bt{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 20px;border-radius:12px;font-weight:750;text-decoration:none;font-size:16px;border:1px solid transparent}
 .bt.p{background:var(--c,var(--ac));color:#140d00}.bt.p:hover{filter:brightness(1.08)}
 .bt.s{border-color:var(--line);color:var(--ink);background:var(--leve2)}.bt.s:hover{border-color:var(--c,var(--ac))}
+dialog.inst{font-weight:400;width:min(440px,calc(100% - 28px));box-sizing:border-box;padding:22px;border:1px solid var(--line);border-radius:20px;background:var(--bg2);color:var(--ink)}dialog.inst::backdrop{background:rgba(4,6,18,.7)}dialog.inst h2{margin:0 0 8px;font-size:24px}dialog.inst p{margin:0 0 12px}dialog.inst ol{padding-left:22px;margin:0 0 14px}dialog.inst li{margin:8px 0}dialog.inst .bt{width:100%;box-sizing:border-box;margin:0 0 10px}
 .bt.g{min-height:56px;font-size:18px;padding:0 28px}
 section.b{padding:46px 0;border-top:1px solid var(--line)}
 .tres{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
@@ -114,7 +115,7 @@ footer button.lnk{background:none;border:0;color:inherit;font:inherit;padding:0;
     <h1>Human Kagoshico</h1>
     <p class="lead mut" style="font-size:19px">Um humano virtual cresce em tempo real, cuidado por jogadores de verdade: do biberão à escola, da adolescência à vida adulta, com conversas que mudam com a idade.</p>
     <dl class="ficha"><dt>Preço</dt><dd>Grátis, com Premium opcional</dd><dt>Idade</dt><dd>Maiores de 13 anos</dd><dt>Línguas</dt><dd>Português</dd><dt>Onde</dt><dd>Telemóvel e computador, no navegador</dd><dt>Endereço</dt><dd>kagoshico.gamesonfire.net</dd></dl>
-    <a class="bt p g" data-jogo="https://kagoshico.gamesonfire.net" href="https://kagoshico.gamesonfire.net" rel="noopener">Jogar agora</a> <button class="bt s g" data-inst="https://kagoshico.gamesonfire.net" data-man="/manifest.webmanifest" data-ir="https://kagoshico.gamesonfire.net/" type="button">Instalar</button>
+    <a class="bt p g" data-jogo="https://kagoshico.gamesonfire.net" href="https://kagoshico.gamesonfire.net" rel="noopener">Jogar agora</a> <a class="bt s g" data-inst="https://kagoshico.gamesonfire.net" href="https://kagoshico.gamesonfire.net/">Instalar</a>
   </div>
   <img class="capa" src="../../img/kagoshico-capa.jpg" alt="Human Kagoshico" width="1200" height="630">
 </section>
@@ -137,7 +138,7 @@ footer button.lnk{background:none;border:0;color:inherit;font:inherit;padding:0;
     <div class="cab"><img src="../../img/calor-icone.png" alt="" width="46" height="46"><div><div class="gen">Ação em mundo aberto</div><h3>Calor Invictus</h3></div></div>
     <p class="mut" style="margin:0">Foge à polícia numa cidade inventada ou na tua cidade real.</p>
     <ul class="pilulas" style="margin:4px 0 0"><li>15 línguas</li><li>Grátis, com compras opcionais</li><li>Maiores de 13 anos</li></ul>
-    <div class="acoes"><a class="bt p" data-jogo="https://calor.gamesonfire.net" href="https://calor.gamesonfire.net" rel="noopener">Jogar agora</a><button class="bt s" data-inst="https://calor.gamesonfire.net" data-man="/manifest.webmanifest" data-ir="https://calor.gamesonfire.net/" type="button">Instalar</button><a class="bt s" href="../../jogos/calor-invictus/">Saber mais</a></div>
+    <div class="acoes"><a class="bt p" data-jogo="https://calor.gamesonfire.net" href="https://calor.gamesonfire.net" rel="noopener">Jogar agora</a><a class="bt s" data-inst="https://calor.gamesonfire.net" href="https://calor.gamesonfire.net/">Instalar</a><a class="bt s" href="../../jogos/calor-invictus/">Saber mais</a></div>
   </div>
 </article><article class="cartao" style="--c:#ffb02e">
   <span class="etq">Novo</span>
@@ -146,7 +147,7 @@ footer button.lnk{background:none;border:0;color:inherit;font:inherit;padding:0;
     <div class="cab"><img src="../../img/skytravellers-icone.png" alt="" width="46" height="46"><div><div class="gen">Aventura espacial</div><h3>Skytravellers</h3></div></div>
     <p class="mut" style="margin:0">Viaja pelas estrelas verdadeiras e aprende o que lá existe.</p>
     <ul class="pilulas" style="margin:4px 0 0"><li>Em português</li><li>Grátis, sem conta</li><li>Para todas as idades</li></ul>
-    <div class="acoes"><a class="bt p" data-jogo="https://skytravellers.gamesonfire.net" href="https://skytravellers.gamesonfire.net" rel="noopener">Jogar agora</a><button class="bt s" data-inst="https://skytravellers.gamesonfire.net" data-man="/manifest.webmanifest" data-ir="https://skytravellers.gamesonfire.net/" type="button">Instalar</button><a class="bt s" href="../../jogos/skytravellers/">Saber mais</a></div>
+    <div class="acoes"><a class="bt p" data-jogo="https://skytravellers.gamesonfire.net" href="https://skytravellers.gamesonfire.net" rel="noopener">Jogar agora</a><a class="bt s" data-inst="https://skytravellers.gamesonfire.net" href="https://skytravellers.gamesonfire.net/">Instalar</a><a class="bt s" href="../../jogos/skytravellers/">Saber mais</a></div>
   </div>
 </article></div></div></section>
 </main>
@@ -172,15 +173,14 @@ b.onclick=async()=>{if(ev){ev.prompt();await ev.userChoice;ev=null;b.hidden=true
 {const b=document.getElementById('tema'),R=document.documentElement,rot=()=>b.setAttribute('aria-label','Mudar para o tema '+(R.dataset.tema==='claro'?'escuro':'claro'));rot();
 b.onclick=()=>{const t=R.dataset.tema==='claro'?'escuro':'claro';R.dataset.tema=t;document.querySelector('meta[name=theme-color]').content=t==='claro'?'#f6f6fc':'#07091a';try{localStorage.setItem('gof-tema',t)}catch(e){}rot()}}
 // Jogos instalados: no Android sabe-se daqui (o manifesto e os assetlinks de cada jogo ligam-nos a este site).
-// No computador, o Chrome e o Edge recentes instalam o jogo a partir daqui. Nos outros casos, o botão leva à página do jogo, que instala ou
-// mostra os passos. No site já instalado, o Android só instala no navegador a sério: abre-se lá.
+// «Instalar» é uma ligação normal para a página do jogo, que instala ou mostra os passos. No site já instalado como app, o telemóvel não
+// deixa instalar outra: explica-se aqui, logo no toque, como passar para o navegador.
 {const L=document.querySelectorAll('[data-jogo]'),B=document.querySelectorAll('[data-inst]');
 if(L.length&&navigator.getInstalledRelatedApps)navigator.getInstalledRelatedApps().then(A=>{for(const a of L)if(A.some(x=>x.url&&x.url.startsWith(a.dataset.jogo+'/'))){a.textContent='Abrir a app';for(const b of B)if(b.dataset.inst===a.dataset.jogo)b.hidden=true}}).catch(()=>{});
-const ua=navigator.userAgent,app=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true,tel=/android|iphone|ipad|ipod/i.test(ua);
-for(const b of B)b.onclick=()=>{const u=b.dataset.inst,ir=b.dataset.ir,vai=()=>{if(!app||!/android/i.test(ua)){location.href=ir;return}
-    const a=ir.replace('instalar=1','instalar=app'),p=/SamsungBrowser/i.test(ua)?'com.sec.android.app.sbrowser':'com.android.chrome';location.href='intent://'+a.slice(8)+'#Intent;scheme=https;package='+p+';S.browser_fallback_url='+encodeURIComponent(a)+';end'};
-  if(typeof navigator.install!=='function'||tel)return vai();
-  navigator.install({manifest:u+b.dataset.man,manifestId:u+'/'}).then(()=>{b.textContent='Instalado';b.disabled=true}).catch(e=>{if(e&&(e.name==='AbortError'||e.name==='NotAllowedError'))return;vai()})}}
+const ua=navigator.userAgent,app=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true,ios=/iphone|ipad|ipod/i.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+if(app&&(ios||/android/i.test(ua)))for(const b of B)b.onclick=ev=>{ev.preventDefault();const u=b.href.replace('instalar=1','instalar=app'),h=new URL(u).host,d=document.createElement('dialog');d.className='inst';
+  d.innerHTML='<h2>Instalar o jogo</h2><p>O jogo instala-se a partir do '+(ios?'Safari':'Chrome')+', não de dentro desta app.</p><ol><li>Carrega em <b>Abrir a página do jogo</b>, aqui em baixo</li><li>'+(ios?'Na janela que abre, toca no ícone do <b>Safari</b> (a bússola)':'Na janela que abre, toca nos <b>três pontos ⋮</b> e escolhe <b>Abrir no Chrome</b>')+'</li><li>'+(ios?'No Safari, toca em <b>Partilhar</b> e em <b>Adicionar ao ecrã principal</b>':'No Chrome, carrega em <b>Instalar</b>')+'</li></ol><p class="mut">Também podes escrever o endereço no navegador: <b>'+h+'</b></p><a class="bt p" target="_blank" rel="noopener" href="'+u+'">Abrir a página do jogo</a><button class="bt s" type="button">Fechar</button>';
+  d.querySelector('button').onclick=()=>d.close();d.onclose=()=>d.remove();document.body.append(d);d.showModal()}}
 </script>
 <script>
 // Volta a abrir a mensagem de consentimento da Google (só existe depois de o AdSense a carregar).

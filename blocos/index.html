@@ -62,6 +62,7 @@ p{margin:0 0 1em}.mut{color:var(--mut)}
 button.bt{font-family:inherit;cursor:pointer}.bt[hidden]{display:none}.bt{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 20px;border-radius:12px;font-weight:750;text-decoration:none;font-size:16px;border:1px solid transparent}
 .bt.p{background:var(--c,var(--ac));color:#140d00}.bt.p:hover{filter:brightness(1.08)}
 .bt.s{border-color:var(--line);color:var(--ink);background:var(--leve2)}.bt.s:hover{border-color:var(--c,var(--ac))}
+dialog.inst{font-weight:400;width:min(440px,calc(100% - 28px));box-sizing:border-box;padding:22px;border:1px solid var(--line);border-radius:20px;background:var(--bg2);color:var(--ink)}dialog.inst::backdrop{background:rgba(4,6,18,.7)}dialog.inst h2{margin:0 0 8px;font-size:24px}dialog.inst p{margin:0 0 12px}dialog.inst ol{padding-left:22px;margin:0 0 14px}dialog.inst li{margin:8px 0}dialog.inst .bt{width:100%;box-sizing:border-box;margin:0 0 10px}
 .bt.g{min-height:56px;font-size:18px;padding:0 28px}
 section.b{padding:46px 0;border-top:1px solid var(--line)}
 .tres{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
@@ -112,7 +113,7 @@ footer button.lnk{background:none;border:0;color:inherit;font:inherit;padding:0;
   <div class="gen" style="color:var(--ct);font-weight:800;text-transform:uppercase;letter-spacing:.07em;font-size:14px">Encaixar blocos · Jogo rápido</div>
   <h1>Porão da Arca</h1><p class="lead mut" style="font-size:19px">Encaixa caixas no porão da nave do Skytravellers. Cada linha cheia carrega o núcleo de salto, e cada salto leva-te a uma estrela que existe mesmo.</p>
   <dl class="ficha"><dt>Preço</dt><dd>Grátis, sem conta</dd><dt>Idade</dt><dd>Para todas as idades</dd><dt>Partida</dt><dd>2 a 5 minutos</dd><dt>Línguas</dt><dd>15: abre na do teu aparelho ou em inglês</dd></dl>
-  <a class="bt p g" data-jogo="https://blocos.gamesonfire.net" href="jogar/">Jogar agora</a> <button class="bt s g" data-inst="https://blocos.gamesonfire.net" data-man="/blocos/app.webmanifest" data-ir="https://blocos.gamesonfire.net/blocos/jogar/?instalar=1" type="button">Instalar</button></div>
+  <a class="bt p g" data-jogo="https://blocos.gamesonfire.net" href="jogar/">Jogar agora</a> <a class="bt s g" data-inst="https://blocos.gamesonfire.net" href="https://blocos.gamesonfire.net/blocos/jogar/?instalar=1">Instalar</a></div>
   <a href="jogar/" aria-label="Jogar Porão da Arca"><img class="capa" src="../img/blocos-capa.jpg" alt="Porão da Arca" width="1200" height="630"></a></section></div>
 <section class="b" style="--c:#ffb02e"><div class="w texto" style="margin-left:auto;margin-right:auto;max-width:1120px"><h2>Como se joga</h2><ol class="passos" style="max-width:760px"><li>Arrasta as três caixas que esperam em baixo para o porão de 8 por 8. Não se rodam, por isso guarda lugar para as grandes.</li><li>Enche uma linha ou uma coluna inteira e ela sai do porão. Várias de uma vez, ou em jogadas seguidas, valem mais pontos.</li><li>Cada linha carrega o núcleo. Com ele cheio, a Arca salta e larga pelo caminho as duas linhas mais cheias.</li><li>Se nada couber, o guincho troca a carga. Ganhas mais um em cada salto.</li><li>Com quatro saltos, a viagem está cumprida. Nos níveis mais altos há caixas presas com cintas: a primeira linha solta-as, a segunda tira-as.</li></ol></div></section>
 <section class="b" style="--c:#ffb02e"><div class="w"><h2>Três maneiras de jogar</h2><div class="tres"><div class="caixa"><h3>Viagem</h3><p>Quatro saltos até uma estrela nova. A dificuldade ajusta-se a ti: aperta quando ganhas e alivia quando perdes, e o teu nível sobe de Cadete até Lenda.</p></div><div class="caixa"><h3>Desafio do dia</h3><p>Vinte cargas, as mesmas para toda a gente: ganha quem fizer mais pontos com elas. Conta os dias seguidos e podes partilhar o resultado.</p></div><div class="caixa"><h3>Sem fim</h3><p>Sem meta, só o teu recorde. Fica mais apertado a cada salto.</p></div></div><p class="mut texto" style="margin-top:22px">As estrelas da rota são verdadeiras e vêm por ordem de distância ao Sol, com um facto sobre cada uma no fim da viagem. São as mesmas que visitas no Skytravellers.</p></div></section>
@@ -122,27 +123,27 @@ footer button.lnk{background:none;border:0;color:inherit;font:inherit;padding:0;
   <a href="../cartas/jogar/" aria-label="Jogar Cartas na Tasca"><img class="capa" src="../img/cartas-capa.jpg" alt="" loading="lazy" width="1200" height="630"></a>
   <div class="corpo"><div><div class="gen">FreeCell e Paciência</div><h3>Cartas na Tasca</h3></div>
     <p class="mut" style="margin:0">FreeCell e Paciência numa tasca das Sete Colinas.</p>
-    <div class="acoes"><a class="bt p" data-jogo="https://cartas.gamesonfire.net" href="../cartas/jogar/">Jogar</a><button class="bt s" data-inst="https://cartas.gamesonfire.net" data-man="/cartas/app.webmanifest" data-ir="https://cartas.gamesonfire.net/cartas/jogar/?instalar=1" type="button">Instalar</button><a class="bt s" href="../cartas/">Como se joga</a></div></div>
+    <div class="acoes"><a class="bt p" data-jogo="https://cartas.gamesonfire.net" href="../cartas/jogar/">Jogar</a><a class="bt s" data-inst="https://cartas.gamesonfire.net" href="https://cartas.gamesonfire.net/cartas/jogar/?instalar=1">Instalar</a><a class="bt s" href="../cartas/">Como se joga</a></div></div>
 </article><article class="cartao" style="--c:#49b8ff">
   <a href="../planetas/jogar/" aria-label="Jogar Chuva de Planetas"><img class="capa" src="../img/planetas-capa.jpg" alt="" loading="lazy" width="1200" height="630"></a>
   <div class="corpo"><div><div class="gen">Bolas da mesma cor</div><h3>Chuva de Planetas</h3></div>
     <p class="mut" style="margin:0">Junta três planetas da mesma cor e abre caminho à Arca.</p>
-    <div class="acoes"><a class="bt p" data-jogo="https://planetas.gamesonfire.net" href="../planetas/jogar/">Jogar</a><button class="bt s" data-inst="https://planetas.gamesonfire.net" data-man="/planetas/app.webmanifest" data-ir="https://planetas.gamesonfire.net/planetas/jogar/?instalar=1" type="button">Instalar</button><a class="bt s" href="../planetas/">Como se joga</a></div></div>
+    <div class="acoes"><a class="bt p" data-jogo="https://planetas.gamesonfire.net" href="../planetas/jogar/">Jogar</a><a class="bt s" data-inst="https://planetas.gamesonfire.net" href="https://planetas.gamesonfire.net/planetas/jogar/?instalar=1">Instalar</a><a class="bt s" href="../planetas/">Como se joga</a></div></div>
 </article><article class="cartao" style="--c:#a884ff">
   <a href="../biberoes/jogar/" aria-label="Jogar Hora do Biberão"><img class="capa" src="../img/biberoes-capa.jpg" alt="" loading="lazy" width="1200" height="630"></a>
   <div class="corpo"><div><div class="gen">Separar cores</div><h3>Hora do Biberão</h3></div>
     <p class="mut" style="margin:0">Separa as papas por sabores, antes que o bebé comece a chorar.</p>
-    <div class="acoes"><a class="bt p" data-jogo="https://biberoes.gamesonfire.net" href="../biberoes/jogar/">Jogar</a><button class="bt s" data-inst="https://biberoes.gamesonfire.net" data-man="/biberoes/app.webmanifest" data-ir="https://biberoes.gamesonfire.net/biberoes/jogar/?instalar=1" type="button">Instalar</button><a class="bt s" href="../biberoes/">Como se joga</a></div></div>
+    <div class="acoes"><a class="bt p" data-jogo="https://biberoes.gamesonfire.net" href="../biberoes/jogar/">Jogar</a><a class="bt s" data-inst="https://biberoes.gamesonfire.net" href="https://biberoes.gamesonfire.net/biberoes/jogar/?instalar=1">Instalar</a><a class="bt s" href="../biberoes/">Como se joga</a></div></div>
 </article><article class="cartao" style="--c:#f0b93a">
   <a href="../azulejos/jogar/" aria-label="Jogar Painel de Azulejos"><img class="capa" src="../img/azulejos-capa.jpg" alt="" loading="lazy" width="1200" height="630"></a>
   <div class="corpo"><div><div class="gen">Peças que caem</div><h3>Painel de Azulejos</h3></div>
     <p class="mut" style="margin:0">Encaixa azulejos e destapa os painéis antigos da cidade.</p>
-    <div class="acoes"><a class="bt p" data-jogo="https://azulejos.gamesonfire.net" href="../azulejos/jogar/">Jogar</a><button class="bt s" data-inst="https://azulejos.gamesonfire.net" data-man="/azulejos/app.webmanifest" data-ir="https://azulejos.gamesonfire.net/azulejos/jogar/?instalar=1" type="button">Instalar</button><a class="bt s" href="../azulejos/">Como se joga</a></div></div>
+    <div class="acoes"><a class="bt p" data-jogo="https://azulejos.gamesonfire.net" href="../azulejos/jogar/">Jogar</a><a class="bt s" data-inst="https://azulejos.gamesonfire.net" href="https://azulejos.gamesonfire.net/azulejos/jogar/?instalar=1">Instalar</a><a class="bt s" href="../azulejos/">Como se joga</a></div></div>
 </article><article class="cartao" style="--c:#ff5f7e">
   <a href="../telhados/jogar/" aria-label="Jogar Telhados"><img class="capa" src="../img/telhados-capa.jpg" alt="" loading="lazy" width="1200" height="630"></a>
   <div class="corpo"><div><div class="gen">Corrida com um dedo</div><h3>Telhados</h3></div>
     <p class="mut" style="margin:0">Foge pelos telhados de Lisboa, de corda em corda, com um dedo só.</p>
-    <div class="acoes"><a class="bt p" data-jogo="https://telhados.gamesonfire.net" href="../telhados/jogar/">Jogar</a><button class="bt s" data-inst="https://telhados.gamesonfire.net" data-man="/telhados/app.webmanifest" data-ir="https://telhados.gamesonfire.net/telhados/jogar/?instalar=1" type="button">Instalar</button><a class="bt s" href="../telhados/">Como se joga</a></div></div>
+    <div class="acoes"><a class="bt p" data-jogo="https://telhados.gamesonfire.net" href="../telhados/jogar/">Jogar</a><a class="bt s" data-inst="https://telhados.gamesonfire.net" href="https://telhados.gamesonfire.net/telhados/jogar/?instalar=1">Instalar</a><a class="bt s" href="../telhados/">Como se joga</a></div></div>
 </article><article class="cartao" style="--c:#ffb02e">
   <span class="etq">Novo</span>
   <a href="../jogos/skytravellers/" aria-label="Skytravellers: saber mais"><img class="capa" src="../img/skytravellers-combate.jpg" alt="" loading="lazy" width="1200" height="630"></a>
@@ -150,7 +151,7 @@ footer button.lnk{background:none;border:0;color:inherit;font:inherit;padding:0;
     <div class="cab"><img src="../img/skytravellers-icone.png" alt="" width="46" height="46"><div><div class="gen">Aventura espacial</div><h3>Skytravellers</h3></div></div>
     <p class="mut" style="margin:0">Viaja pelas estrelas verdadeiras e aprende o que lá existe.</p>
     <ul class="pilulas" style="margin:4px 0 0"><li>Em português</li><li>Grátis, sem conta</li><li>Para todas as idades</li></ul>
-    <div class="acoes"><a class="bt p" data-jogo="https://skytravellers.gamesonfire.net" href="https://skytravellers.gamesonfire.net" rel="noopener">Jogar agora</a><button class="bt s" data-inst="https://skytravellers.gamesonfire.net" data-man="/manifest.webmanifest" data-ir="https://skytravellers.gamesonfire.net/" type="button">Instalar</button><a class="bt s" href="../jogos/skytravellers/">Saber mais</a></div>
+    <div class="acoes"><a class="bt p" data-jogo="https://skytravellers.gamesonfire.net" href="https://skytravellers.gamesonfire.net" rel="noopener">Jogar agora</a><a class="bt s" data-inst="https://skytravellers.gamesonfire.net" href="https://skytravellers.gamesonfire.net/">Instalar</a><a class="bt s" href="../jogos/skytravellers/">Saber mais</a></div>
   </div>
 </article></div></div></section>
 </main>
@@ -176,15 +177,14 @@ b.onclick=async()=>{if(ev){ev.prompt();await ev.userChoice;ev=null;b.hidden=true
 {const b=document.getElementById('tema'),R=document.documentElement,rot=()=>b.setAttribute('aria-label','Mudar para o tema '+(R.dataset.tema==='claro'?'escuro':'claro'));rot();
 b.onclick=()=>{const t=R.dataset.tema==='claro'?'escuro':'claro';R.dataset.tema=t;document.querySelector('meta[name=theme-color]').content=t==='claro'?'#f6f6fc':'#07091a';try{localStorage.setItem('gof-tema',t)}catch(e){}rot()}}
 // Jogos instalados: no Android sabe-se daqui (o manifesto e os assetlinks de cada jogo ligam-nos a este site).
-// No computador, o Chrome e o Edge recentes instalam o jogo a partir daqui. Nos outros casos, o botão leva à página do jogo, que instala ou
-// mostra os passos. No site já instalado, o Android só instala no navegador a sério: abre-se lá.
+// «Instalar» é uma ligação normal para a página do jogo, que instala ou mostra os passos. No site já instalado como app, o telemóvel não
+// deixa instalar outra: explica-se aqui, logo no toque, como passar para o navegador.
 {const L=document.querySelectorAll('[data-jogo]'),B=document.querySelectorAll('[data-inst]');
 if(L.length&&navigator.getInstalledRelatedApps)navigator.getInstalledRelatedApps().then(A=>{for(const a of L)if(A.some(x=>x.url&&x.url.startsWith(a.dataset.jogo+'/'))){a.textContent='Abrir a app';for(const b of B)if(b.dataset.inst===a.dataset.jogo)b.hidden=true}}).catch(()=>{});
-const ua=navigator.userAgent,app=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true,tel=/android|iphone|ipad|ipod/i.test(ua);
-for(const b of B)b.onclick=()=>{const u=b.dataset.inst,ir=b.dataset.ir,vai=()=>{if(!app||!/android/i.test(ua)){location.href=ir;return}
-    const a=ir.replace('instalar=1','instalar=app'),p=/SamsungBrowser/i.test(ua)?'com.sec.android.app.sbrowser':'com.android.chrome';location.href='intent://'+a.slice(8)+'#Intent;scheme=https;package='+p+';S.browser_fallback_url='+encodeURIComponent(a)+';end'};
-  if(typeof navigator.install!=='function'||tel)return vai();
-  navigator.install({manifest:u+b.dataset.man,manifestId:u+'/'}).then(()=>{b.textContent='Instalado';b.disabled=true}).catch(e=>{if(e&&(e.name==='AbortError'||e.name==='NotAllowedError'))return;vai()})}}
+const ua=navigator.userAgent,app=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true,ios=/iphone|ipad|ipod/i.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+if(app&&(ios||/android/i.test(ua)))for(const b of B)b.onclick=ev=>{ev.preventDefault();const u=b.href.replace('instalar=1','instalar=app'),h=new URL(u).host,d=document.createElement('dialog');d.className='inst';
+  d.innerHTML='<h2>Instalar o jogo</h2><p>O jogo instala-se a partir do '+(ios?'Safari':'Chrome')+', não de dentro desta app.</p><ol><li>Carrega em <b>Abrir a página do jogo</b>, aqui em baixo</li><li>'+(ios?'Na janela que abre, toca no ícone do <b>Safari</b> (a bússola)':'Na janela que abre, toca nos <b>três pontos ⋮</b> e escolhe <b>Abrir no Chrome</b>')+'</li><li>'+(ios?'No Safari, toca em <b>Partilhar</b> e em <b>Adicionar ao ecrã principal</b>':'No Chrome, carrega em <b>Instalar</b>')+'</li></ol><p class="mut">Também podes escrever o endereço no navegador: <b>'+h+'</b></p><a class="bt p" target="_blank" rel="noopener" href="'+u+'">Abrir a página do jogo</a><button class="bt s" type="button">Fechar</button>';
+  d.querySelector('button').onclick=()=>d.close();d.onclose=()=>d.remove();document.body.append(d);d.showModal()}}
 </script>
 <script>
 // Volta a abrir a mensagem de consentimento da Google (só existe depois de o AdSense a carregar).

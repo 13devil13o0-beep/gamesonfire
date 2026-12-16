@@ -328,6 +328,7 @@ p{margin:0 0 1em}.mut{color:var(--mut)}
 button.bt{font-family:inherit;cursor:pointer}.bt[hidden]{display:none}.bt{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 20px;border-radius:12px;font-weight:750;text-decoration:none;font-size:16px;border:1px solid transparent}
 .bt.p{background:var(--c,var(--ac));color:#140d00}.bt.p:hover{filter:brightness(1.08)}
 .bt.s{border-color:var(--line);color:var(--ink);background:var(--leve2)}.bt.s:hover{border-color:var(--c,var(--ac))}
+dialog.inst{font-weight:400;width:min(440px,calc(100% - 28px));box-sizing:border-box;padding:22px;border:1px solid var(--line);border-radius:20px;background:var(--bg2);color:var(--ink)}dialog.inst::backdrop{background:rgba(4,6,18,.7)}dialog.inst h2{margin:0 0 8px;font-size:24px}dialog.inst p{margin:0 0 12px}dialog.inst ol{padding-left:22px;margin:0 0 14px}dialog.inst li{margin:8px 0}dialog.inst .bt{width:100%;box-sizing:border-box;margin:0 0 10px}
 .bt.g{min-height:56px;font-size:18px;padding:0 28px}
 section.b{padding:46px 0;border-top:1px solid var(--line)}
 .tres{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
@@ -430,15 +431,14 @@ b.onclick=async()=>{{if(ev){{ev.prompt();await ev.userChoice;ev=null;b.hidden=tr
 {{const b=document.getElementById('tema'),R=document.documentElement,rot=()=>b.setAttribute('aria-label','Mudar para o tema '+(R.dataset.tema==='claro'?'escuro':'claro'));rot();
 b.onclick=()=>{{const t=R.dataset.tema==='claro'?'escuro':'claro';R.dataset.tema=t;document.querySelector('meta[name=theme-color]').content=t==='claro'?'#f6f6fc':'#07091a';try{{localStorage.setItem('gof-tema',t)}}catch(e){{}}rot()}}}}
 // Jogos instalados: no Android sabe-se daqui (o manifesto e os assetlinks de cada jogo ligam-nos a este site).
-// No computador, o Chrome e o Edge recentes instalam o jogo a partir daqui. Nos outros casos, o botão leva à página do jogo, que instala ou
-// mostra os passos. No site já instalado, o Android só instala no navegador a sério: abre-se lá.
+// «Instalar» é uma ligação normal para a página do jogo, que instala ou mostra os passos. No site já instalado como app, o telemóvel não
+// deixa instalar outra: explica-se aqui, logo no toque, como passar para o navegador.
 {{const L=document.querySelectorAll('[data-jogo]'),B=document.querySelectorAll('[data-inst]');
 if(L.length&&navigator.getInstalledRelatedApps)navigator.getInstalledRelatedApps().then(A=>{{for(const a of L)if(A.some(x=>x.url&&x.url.startsWith(a.dataset.jogo+'/'))){{a.textContent='Abrir a app';for(const b of B)if(b.dataset.inst===a.dataset.jogo)b.hidden=true}}}}).catch(()=>{{}});
-const ua=navigator.userAgent,app=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true,tel=/android|iphone|ipad|ipod/i.test(ua);
-for(const b of B)b.onclick=()=>{{const u=b.dataset.inst,ir=b.dataset.ir,vai=()=>{{if(!app||!/android/i.test(ua)){{location.href=ir;return}}
-    const a=ir.replace('instalar=1','instalar=app'),p=/SamsungBrowser/i.test(ua)?'com.sec.android.app.sbrowser':'com.android.chrome';location.href='intent://'+a.slice(8)+'#Intent;scheme=https;package='+p+';S.browser_fallback_url='+encodeURIComponent(a)+';end'}};
-  if(typeof navigator.install!=='function'||tel)return vai();
-  navigator.install({{manifest:u+b.dataset.man,manifestId:u+'/'}}).then(()=>{{b.textContent='Instalado';b.disabled=true}}).catch(e=>{{if(e&&(e.name==='AbortError'||e.name==='NotAllowedError'))return;vai()}})}}}}
+const ua=navigator.userAgent,app=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true,ios=/iphone|ipad|ipod/i.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+if(app&&(ios||/android/i.test(ua)))for(const b of B)b.onclick=ev=>{{ev.preventDefault();const u=b.href.replace('instalar=1','instalar=app'),h=new URL(u).host,d=document.createElement('dialog');d.className='inst';
+  d.innerHTML='<h2>Instalar o jogo</h2><p>O jogo instala-se a partir do '+(ios?'Safari':'Chrome')+', não de dentro desta app.</p><ol><li>Carrega em <b>Abrir a página do jogo</b>, aqui em baixo</li><li>'+(ios?'Na janela que abre, toca no ícone do <b>Safari</b> (a bússola)':'Na janela que abre, toca nos <b>três pontos ⋮</b> e escolhe <b>Abrir no Chrome</b>')+'</li><li>'+(ios?'No Safari, toca em <b>Partilhar</b> e em <b>Adicionar ao ecrã principal</b>':'No Chrome, carrega em <b>Instalar</b>')+'</li></ol><p class="mut">Também podes escrever o endereço no navegador: <b>'+h+'</b></p><a class="bt p" target="_blank" rel="noopener" href="'+u+'">Abrir a página do jogo</a><button class="bt s" type="button">Fechar</button>';
+  d.querySelector('button').onclick=()=>d.close();d.onclose=()=>d.remove();document.body.append(d);d.showModal()}}}}
 </script>
 <script>
 // Volta a abrir a mensagem de consentimento da Google (só existe depois de o AdSense a carregar).
@@ -472,10 +472,10 @@ def casa(j):
 
 
 def bt_inst(j, cls='bt s'):
-    """Botão «Instalar»: data-inst é a app, data-man o manifesto dela e data-ir a página onde se instala."""
+    """Botão «Instalar»: data-inst é a app e a ligação leva à página onde se instala."""
     if j in RAPIDOS:
-        return f'<button class="{cls}" data-inst="{casa(j)}" data-man="/{j["slug"]}/app.webmanifest" data-ir="{casa(j)}/{j["slug"]}/jogar/?instalar=1" type="button">Instalar</button>' if j['slug'] in SUBDOMINIOS else ''
-    return f'<button class="{cls}" data-inst="{j["url"]}" data-man="/manifest.webmanifest" data-ir="{j["url"]}/" type="button">Instalar</button>'
+        return f'<a class="{cls}" data-inst="{casa(j)}" href="{casa(j)}/{j["slug"]}/jogar/?instalar=1">Instalar</a>' if j['slug'] in SUBDOMINIOS else ''
+    return f'<a class="{cls}" data-inst="{j["url"]}" href="{j["url"]}/">Instalar</a>'
 
 
 def cartao(j, r):
