@@ -436,7 +436,11 @@ b.onclick=()=>{{const t=R.dataset.tema==='claro'?'escuro':'claro';R.dataset.tema
 {{const L=document.querySelectorAll('[data-jogo]'),B=document.querySelectorAll('[data-inst]');
 if(L.length&&navigator.getInstalledRelatedApps)navigator.getInstalledRelatedApps().then(A=>{{for(const a of L)if(A.some(x=>x.url&&x.url.startsWith(a.dataset.jogo+'/'))){{a.textContent='Abrir a app';for(const b of B)if(b.dataset.inst===a.dataset.jogo)b.hidden=true}}}}).catch(()=>{{}});
 const ua=navigator.userAgent,app=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true,ios=/iphone|ipad|ipod/i.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
-if(app&&(ios||/android/i.test(ua)))for(const b of B)b.onclick=ev=>{{ev.preventDefault();const u=b.href.replace('instalar=1','instalar=app'),h=new URL(u).host,d=document.createElement('dialog');d.className='inst';
+const tel=ios||/android/i.test(ua);
+// No computador, o Chrome e o Edge recentes instalam daqui com um clique. Se recusarem, segue-se para a página do jogo.
+if(!tel&&typeof navigator.install==='function')for(const b of B)b.onclick=ev=>{{if(ev.ctrlKey||ev.metaKey||ev.shiftKey)return;ev.preventDefault();b.textContent='A instalar…';
+  navigator.install({{manifest:b.dataset.man,manifestId:b.dataset.inst+'/'}}).then(()=>{{b.textContent='Instalado'}}).catch(e=>{{b.textContent='Instalar';if(!e||e.name!=='AbortError')location.href=b.href}})}};
+if(app&&tel)for(const b of B)b.onclick=ev=>{{ev.preventDefault();const u=b.href.replace('instalar=1','instalar=app'),h=new URL(u).host,d=document.createElement('dialog');d.className='inst';
   d.innerHTML='<h2>Instalar o jogo</h2><p>O jogo instala-se a partir do '+(ios?'Safari':'Chrome')+', não de dentro desta app.</p><ol><li>Carrega em <b>Abrir a página do jogo</b>, aqui em baixo</li><li>'+(ios?'Na janela que abre, toca no ícone do <b>Safari</b> (a bússola)':'Na janela que abre, toca nos <b>três pontos ⋮</b> e escolhe <b>Abrir no Chrome</b>')+'</li><li>'+(ios?'No Safari, toca em <b>Partilhar</b> e em <b>Adicionar ao ecrã principal</b>':'No Chrome, carrega em <b>Instalar</b>')+'</li></ol><p class="mut">Também podes escrever o endereço no navegador: <b>'+h+'</b></p><a class="bt p" target="_blank" rel="noopener" href="'+u+'">Abrir a página do jogo</a><button class="bt s" type="button">Fechar</button>';
   d.querySelector('button').onclick=()=>d.close();d.onclose=()=>d.remove();document.body.append(d);d.showModal()}}}}
 </script>
@@ -474,8 +478,8 @@ def casa(j):
 def bt_inst(j, cls='bt s'):
     """Botão «Instalar»: data-inst é a app e a ligação leva à página onde se instala."""
     if j in RAPIDOS:
-        return f'<a class="{cls}" data-inst="{casa(j)}" href="{casa(j)}/{j["slug"]}/jogar/?instalar=1">Instalar</a>' if j['slug'] in SUBDOMINIOS else ''
-    return f'<a class="{cls}" data-inst="{j["url"]}" href="{j["url"]}/">Instalar</a>'
+        return f'<a class="{cls}" data-inst="{casa(j)}" data-man="{casa(j)}/{j["slug"]}/app.webmanifest" href="{casa(j)}/{j["slug"]}/jogar/?instalar=1">Instalar</a>' if j['slug'] in SUBDOMINIOS else ''
+    return f'<a class="{cls}" data-inst="{j["url"]}" data-man="{j["url"]}/manifest.webmanifest" href="{j["url"]}/">Instalar</a>'
 
 
 def cartao(j, r):
