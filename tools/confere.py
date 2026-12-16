@@ -43,5 +43,14 @@ with sync_playwright() as p:
         for l, q in (('de-DE', 'Spielen'), ('sv-SE', 'Play')):
             c, g = abre(l, 320, 568); diz(s, f'língua {l}', g.inner_text('#bJogar') == q, g.inner_text('#bJogar')); diz(s, f'cabe a 320 ({l})', g.evaluate("(()=>{const x=document.querySelector('#pEnt .cx');return x.scrollWidth<=x.clientWidth})()")); c.close()
         print(('ok   ' if len(maus) == antes else 'MAL  ') + s + (' (oculto)' if oc else ''))
+    # as páginas do site: nenhuma anda para o lado, e o botão de instalar fica sempre à vista
+    antes = len(maus)
+    for w in (320, 360, 390, 430, 600, 768, 820, 960, 1280):
+        c = b.new_context(viewport={'width': w, 'height': 700}, locale='pt-PT', is_mobile=w < 1000, has_touch=w < 1000); c.route('**/*', serve); g = c.new_page()
+        for f in sorted(x for x in R.rglob('index.html') if 'jogar' not in x.parts and 'node_modules' not in x.parts):
+            u = f.parent.relative_to(R).as_posix(); g.goto('https://gamesonfire.net/' + ('' if u == '.' else u + '/')); g.evaluate(PEDE); g.wait_for_timeout(60)
+            s, d = g.evaluate("[document.documentElement.scrollWidth,(document.querySelector('#instalar')||{getBoundingClientRect:()=>({right:0})}).getBoundingClientRect().right]"); diz('site', f'cabe a {w}: {u}', s <= w and d <= w, f'{s} {round(d)}')
+        c.close()
+    print('ok   site' if len(maus) == antes else 'MAL  site')
     b.close()
 print(f'{len(maus)} falhas' if maus else 'tudo certo'); sys.exit(1 if maus else 0)
