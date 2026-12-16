@@ -281,6 +281,8 @@ RAPIDOS = [
     },
 ]
 
+VISIVEIS = [j for j in RAPIDOS if not j.get('oculto')]   # os que já estão publicados
+
 # As três bolas do logótipo e dos ícones: ficam sempre iguais, seja qual for a ordem dos jogos.
 # Os ícones do site saem de tools/icones/site/ com tools/icones.py. Ao mudá-los, subir este número: os navegadores guardam as imagens uma semana.
 V_ICONE = '?v=2'
@@ -509,7 +511,7 @@ def pagina_rapido(j):
     regras = ''.join(f'<li>{e(x)}</li>' for x in j['regras'])
     modos = ''.join(f'<div class="caixa"><h3>{e(a)}</h3><p>{e(b)}</p></div>' for a, b in j['modos'])
     linhas = ''.join(f'<tr><td>{e(a)}</td><td>{e(b)}</td><td>{e(c)}</td></tr>' for a, b, c in j['controlos'])
-    outros = ''.join(cartao_rapido(o, r) for o in RAPIDOS if o is not j) + cartao(pai, r)
+    outros = ''.join(cartao_rapido(o, r) for o in VISIVEIS if o is not j) + cartao(pai, r)
     corpo = f"""<div class="w" style="--c:{j['cor']}">
 <div class="migalhas"><a href="{r}">Jogos</a> › {e(j['nome'])}</div>
 <section class="jogo-hero"><div>
@@ -589,8 +591,8 @@ SUBDOMINIOS = ['telhados', 'blocos', 'cartas', 'planetas', 'biberoes', 'azulejos
 
 # Ordem dos jogos em destaque no início. Os Jogos rápidos que aqui entram saem da secção de baixo, para não aparecerem duas vezes.
 TOPO = ['calor-invictus', 'telhados', 'skytravellers', 'human-kagoshico']
-DESTAQUE = [next(x for x in JOGOS + RAPIDOS if x['slug'] == k) for k in TOPO]
-RESTO = [x for x in RAPIDOS if x['slug'] not in TOPO]
+DESTAQUE = [next(x for x in JOGOS + VISIVEIS if x['slug'] == k) for k in TOPO]
+RESTO = [x for x in VISIVEIS if x['slug'] not in TOPO]
 
 
 def inicio():
@@ -603,7 +605,7 @@ def inicio():
   <p class="lead">{e(LEMA)} Todos abrem no navegador, e todos se podem instalar no telemóvel como uma app.</p>
   <p class="mut">O Calor Invictus e os Jogos rápidos falam {len(LINGUAS)} línguas: abrem na do teu aparelho ou, se não a tivermos, em inglês. O Skytravellers e o Human Kagoshico são em português.</p>
   <p class="mut" lang="en">Free browser games in {len(LINGUAS)} languages. Calor Invictus and the quick games open in your device's language, or in English.</p>
-  <ul class="pilulas"><li>Telemóvel e computador</li><li>{len(LINGUAS)} línguas</li><li>Sem descarregar nada</li><li>{len(JOGOS) + len(RAPIDOS)} jogos</li></ul>
+  <ul class="pilulas"><li>Telemóvel e computador</li><li>{len(LINGUAS)} línguas</li><li>Sem descarregar nada</li><li>{len(JOGOS) + len(VISIVEIS)} jogos</li></ul>
 </section>
 <div class="grelha dois">{''.join(cartao(j, '') if j in JOGOS else cartao_rapido(j, '', True) for j in DESTAQUE)}</div>
 <section id="rapidos" style="scroll-margin-top:80px"><h2>Jogos rápidos</h2><p class="mut texto">Partidas de poucos minutos, com um dedo só. A dificuldade ajusta-se a ti e há um desafio novo todos os dias.</p>
@@ -953,7 +955,7 @@ def main():
     escrever('avenca/index.html', avenca())
     escrever('rankings/index.html', rankings())
     escrever('404.html', nao_encontrada())
-    urls = [''] + [f'jogos/{j["slug"]}/' for j in JOGOS] + [f'{j["slug"]}/' for j in RAPIDOS] + ['aprender/', 'sobre/', 'contacto/', 'anunciar/', 'avenca/', 'rankings/', 'privacidade/']
+    urls = [''] + [f'jogos/{j["slug"]}/' for j in JOGOS] + [f'{j["slug"]}/' for j in VISIVEIS] + ['aprender/', 'sobre/', 'contacto/', 'anunciar/', 'avenca/', 'rankings/', 'privacidade/']
     escrever('sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
              ''.join(f'  <url><loc>{BASE}/{u}</loc><lastmod>{HOJE.isoformat()}</lastmod></url>\n' for u in urls) + '</urlset>\n')
     escrever('robots.txt', f'User-agent: *\nAllow: /\n\nSitemap: {BASE}/sitemap.xml\n')
