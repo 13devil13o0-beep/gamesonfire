@@ -293,5 +293,6 @@
  "Jogo instalado!": "Oyun yüklendi!",
  "Fechar": "Kapat",
  "<p>Abre-o pelo ícone, no ecrã principal ou na lista de apps. Assim não aparece a barra do navegador.</p>": "<p>Ana ekrandaki veya uygulama listesindeki simgesinden aç. Böylece tarayıcı çubuğu görünmez.</p>",
- "<p>Toca nos <b>três pontos ⋮</b> em cima e escolhe <b>Abrir no Chrome</b>. Lá já se pode instalar.</p>": "<p>Üstteki <b>üç noktaya ⋮</b> dokun ve <b>Chrome'da aç</b>'ı seç. Orada yükleyebilirsin.</p>"
+ "<p>Toca nos <b>três pontos ⋮</b> em cima e escolhe <b>Abrir no Chrome</b>. Lá já se pode instalar.</p>": "<p>Üstteki <b>üç noktaya ⋮</b> dokun ve <b>Chrome'da aç</b>'ı seç. Orada yükleyebilirsin.</p>",
+ "Já estou no Chrome": "Artık Chrome'dayım"
 }

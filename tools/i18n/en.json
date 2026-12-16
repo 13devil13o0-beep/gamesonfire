@@ -318,5 +318,6 @@
  "Jogo instalado!": "Game installed!",
  "Fechar": "Close",
  "<p>Abre-o pelo ícone, no ecrã principal ou na lista de apps. Assim não aparece a barra do navegador.</p>": "<p>Open it from its icon, on the home screen or in the app list. That way the browser bar doesn't show.</p>",
- "<p>Toca nos <b>três pontos ⋮</b> em cima e escolhe <b>Abrir no Chrome</b>. Lá já se pode instalar.</p>": "<p>Tap the <b>three dots ⋮</b> at the top and choose <b>Open in Chrome</b>. You can install it there.</p>"
+ "<p>Toca nos <b>três pontos ⋮</b> em cima e escolhe <b>Abrir no Chrome</b>. Lá já se pode instalar.</p>": "<p>Tap the <b>three dots ⋮</b> at the top and choose <b>Open in Chrome</b>. You can install it there.</p>",
+ "Já estou no Chrome": "I'm in Chrome now"
 }

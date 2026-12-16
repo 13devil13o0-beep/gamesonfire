@@ -293,5 +293,6 @@
  "Jogo instalado!": "インストール完了！",
  "Fechar": "閉じる",
  "<p>Abre-o pelo ícone, no ecrã principal ou na lista de apps. Assim não aparece a barra do navegador.</p>": "<p>ホーム画面またはアプリ一覧のアイコンから開いてください。ブラウザのバーが表示されません。</p>",
- "<p>Toca nos <b>três pontos ⋮</b> em cima e escolhe <b>Abrir no Chrome</b>. Lá já se pode instalar.</p>": "<p>上の<b>3つの点 ⋮</b>をタップして<b>Chromeで開く</b>を選んでください。そこでインストールできます。</p>"
+ "<p>Toca nos <b>três pontos ⋮</b> em cima e escolhe <b>Abrir no Chrome</b>. Lá já se pode instalar.</p>": "<p>上の<b>3つの点 ⋮</b>をタップして<b>Chromeで開く</b>を選んでください。そこでインストールできます。</p>",
+ "Já estou no Chrome": "Chromeで開きました"
 }

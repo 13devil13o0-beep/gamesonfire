@@ -293,5 +293,6 @@
  "Jogo instalado!": "Spiel installiert!",
  "Fechar": "Schließen",
  "<p>Abre-o pelo ícone, no ecrã principal ou na lista de apps. Assim não aparece a barra do navegador.</p>": "<p>Öffne es über das Symbol auf dem Startbildschirm oder in der App-Liste. Dann erscheint keine Browserleiste.</p>",
- "<p>Toca nos <b>três pontos ⋮</b> em cima e escolhe <b>Abrir no Chrome</b>. Lá já se pode instalar.</p>": "<p>Tippe oben auf die <b>drei Punkte ⋮</b> und wähle <b>In Chrome öffnen</b>. Dort kannst du es installieren.</p>"
+ "<p>Toca nos <b>três pontos ⋮</b> em cima e escolhe <b>Abrir no Chrome</b>. Lá já se pode instalar.</p>": "<p>Tippe oben auf die <b>drei Punkte ⋮</b> und wähle <b>In Chrome öffnen</b>. Dort kannst du es installieren.</p>",
+ "Já estou no Chrome": "Ich bin jetzt in Chrome"
 }
