@@ -12,7 +12,7 @@ BASE = 'https://gamesonfire.net'
 LEMA = 'Jogos grátis para jogar no telemóvel e no computador, sem instalar nada.'
 # As línguas do Calor Invictus e dos Jogos rápidos. Os outros dois jogos e as páginas do site ainda são só em português.
 LINGUAS = ['pt', 'en', 'es', 'fr', 'it', 'de', 'nl', 'pl', 'ru', 'tr', 'hi', 'id', 'ja', 'zh', 'vi']
-COM_LINGUAS = {'calor-invictus'}
+COM_LINGUAS = {'calor-invictus', 'bellathor'}
 EMAIL = 'suporte@gamesonfire.net'
 RESPONSAVEL = 'Francisco Guedes'
 ADSENSE = 'ca-pub-5194189885671918'
@@ -75,6 +75,46 @@ JOGOS = [
         'termos': 'https://calor.gamesonfire.net/termos.html',
         'notas': 'Joga-se sem conta. A conta, que é opcional, guarda o progresso; entre os 13 e os 17 anos as compras precisam de autorização de um tutor. '
                  'Na versão grátis pode haver anúncios.',
+    },
+    {
+        'slug': 'bellathor', 'nome': 'Bellathor', 'cor': '#ff7a3d', 'cor2': '#5affc8',
+        'url': 'https://bellathor.gamesonfire.net', 'icone': 'img/bellathor-icone.png', 'capa': 'img/bellathor-capa.jpg',
+        'lema': 'Assaltos de cinema pelos telhados de Lisboa, sozinho ou com 5 amigos.',
+        'genero': 'Ação e plataformas', 'estado': 'Novo', 'idade': 'Maiores de 13 anos',
+        'preco': 'Grátis, sem conta',
+        'resumo': 'Um herói com uma corda, uma equipa no rádio e a polícia atrás. Balança-te de telhado em telhado, abre cofres '
+                  'e foge de carrinha, lancha, mota ou quadricóptero, por ruas de Lisboa que existem mesmo.',
+        'texto': [
+            'O Bellathor é um filme de assalto em que és tu a estrela. Começa às 19h47 nos telhados de Alfama, passa por uma ourivesaria cheia de lasers '
+            'e acaba do outro lado do Tejo, com seis cenas seguidas: telhados, cofre, fuga, carrinha, navio e helicóptero. A corda é a tua melhor amiga: agarra-te a candeeiros, '
+            'cabos e gruas, balança e larga a subir.',
+            'Nos Golpes em Lisboa escolhes o bairro. Alfama, a Baixa e Belém têm as ruas e os prédios verdadeiros, tirados do OpenStreetMap. Quanto mais atuas no mesmo sítio, mais te conhecem, '
+            'e há mais guardas e mais drones. Para a fama arrefecer, muda de ares: de quadricóptero por cima dos telhados ou de mota pelas ruas. No Tejo há um porta-contentores à espera.',
+            'Com amigos jogam até 6, cada um no seu telemóvel. Em Polícias e ladrões, a polícia prende quem apanhar, e o preso vira múmia de muletas até um colega lhe levar a pastilha. '
+            'No Golpe em bando, são todos contra a polícia do computador. Basta mandar o convite: não é preciso conta. '
+            'É tudo ficção de banda desenhada, sem sangue, e as lojas, o navio e os cofres são inventados.',
+        ],
+        'destaques': [
+            ('Balanços de corda', 'Agarra-te a candeeiros, cabos e gruas, e larga no momento certo.'),
+            ('Lisboa a sério', 'Ruas e prédios verdadeiros de Alfama, da Baixa e de Belém.'),
+            ('Até 6 amigos', 'Polícias e ladrões, ou todos no mesmo bando, com um código de 4 letras.'),
+            ('Veículos', 'Carrinha, lancha, mota, helicóptero e quadricóptero, e boleias no trânsito.'),
+            ('O teu herói', 'Cores, capas, chapéus e máscaras, só com pontos ganhos a jogar.'),
+            ('Em 15 línguas', 'Português, inglês, espanhol, francês e mais onze.'),
+        ],
+        'controlos': [
+            ('Correr', 'setas ou A e D', 'polegar esquerdo'),
+            ('Saltar e planar', 'Espaço', 'botão Saltar'),
+            ('Corda', 'Shift ou rato', 'botão Corda'),
+            ('Pulso (ou apito, se fores polícia)', 'E', 'botão Pulso'),
+            ('Pausa', 'Esc', 'botão de pausa'),
+        ],
+        'galeria': [('img/bellathor-amigos.jpg', 'Dois ladrões na corda e a polícia à espera deles no telhado'),
+                    ('img/bellathor-mota.jpg', 'De mota entre Alfama e a Baixa, a desviar-se do elétrico'),
+                    ('img/bellathor-navio.jpg', 'No porto, a caminho do navio')],
+        'privacidade': None,
+        'notas': 'Joga-se sem conta, e o progresso fica no teu aparelho. Nas salas com amigos, o nome que escreveres e os movimentos passam pelo nosso servidor só durante o jogo. '
+                 'Mapas: © OpenStreetMap contributors.',
     },
     {
         'slug': 'skytravellers', 'nome': 'Skytravellers', 'cor': '#ffb02e', 'cor2': '#5fd4ff',
@@ -590,7 +630,7 @@ def estrelas():
 SUBDOMINIOS = ['telhados', 'blocos', 'cartas', 'planetas', 'biberoes', 'azulejos']
 
 # Ordem dos jogos em destaque no início. Os Jogos rápidos que aqui entram saem da secção de baixo, para não aparecerem duas vezes.
-TOPO = ['calor-invictus', 'telhados', 'skytravellers', 'human-kagoshico']
+TOPO = ['calor-invictus', 'bellathor', 'telhados', 'skytravellers', 'human-kagoshico']
 DESTAQUE = [next(x for x in JOGOS + VISIVEIS if x['slug'] == k) for k in TOPO]
 RESTO = [x for x in VISIVEIS if x['slug'] not in TOPO]
 
@@ -603,8 +643,8 @@ def inicio():
 <section class="hero">
   <h1>Escolhe um jogo e começa já.</h1>
   <p class="lead">{e(LEMA)} Todos abrem no navegador, e todos se podem instalar no telemóvel como uma app.</p>
-  <p class="mut">O Calor Invictus e os Jogos rápidos falam {len(LINGUAS)} línguas: abrem na do teu aparelho ou, se não a tivermos, em inglês. O Skytravellers e o Human Kagoshico são em português.</p>
-  <p class="mut" lang="en">Free browser games in {len(LINGUAS)} languages. Calor Invictus and the quick games open in your device's language, or in English.</p>
+  <p class="mut">O Calor Invictus, o Bellathor e os Jogos rápidos falam {len(LINGUAS)} línguas: abrem na do teu aparelho ou, se não a tivermos, em inglês. O Skytravellers e o Human Kagoshico são em português.</p>
+  <p class="mut" lang="en">Free browser games in {len(LINGUAS)} languages. Calor Invictus, Bellathor and the quick games open in your device's language, or in English.</p>
   <ul class="pilulas"><li>Telemóvel e computador</li><li>{len(LINGUAS)} línguas</li><li>Sem descarregar nada</li><li>{len(JOGOS) + len(VISIVEIS)} jogos</li></ul>
 </section>
 <div class="grelha dois">{''.join(cartao(j, '') if j in JOGOS else cartao_rapido(j, '', True) for j in DESTAQUE)}</div>
@@ -623,7 +663,7 @@ def inicio():
   <div class="tres" style="margin-top:18px">
     <div class="caixa"><h3>Android e computador</h3><p>No Chrome, Edge ou Samsung Internet, toca no jogo e depois em «Instalar».</p></div>
     <div class="caixa"><h3>iPhone e iPad</h3><p>No Safari, abre o jogo, toca em Partilhar e depois em «Adicionar ao ecrã principal».</p></div>
-    <div class="caixa"><h3>Sem conta, se quiseres</h3><p>O Calor Invictus e o Skytravellers jogam-se sem criar conta. O progresso fica no teu aparelho.</p></div>
+    <div class="caixa"><h3>Sem conta, se quiseres</h3><p>O Calor Invictus, o Bellathor e o Skytravellers jogam-se sem criar conta. O progresso fica no teu aparelho.</p></div>
   </div>
 </div></section>"""
     ld = {"@context": "https://schema.org", "@type": "ItemList", "name": NOME,
@@ -712,7 +752,7 @@ def sobre():
 <h1>Sobre</h1>
 <p class="lead">{e(NOME)} junta os jogos que fazemos em Portugal: jogos para o telemóvel e o computador, que abrem no navegador e se instalam como uma app.</p>
 </section>
-<p>Cada jogo tem um mundo e um público diferentes. O <a href="../jogos/calor-invictus/">Calor Invictus</a> é ação em mundo aberto, na cidade que escolheres. O <a href="../jogos/skytravellers/">Skytravellers</a> é uma aventura espacial que ensina o céu verdadeiro. O <a href="../jogos/human-kagoshico/">Human Kagoshico</a> é uma simulação de vida, em que se cuida de um humano virtual até aos 21 anos.</p>
+<p>Cada jogo tem um mundo e um público diferentes. O <a href="../jogos/calor-invictus/">Calor Invictus</a> é ação em mundo aberto, na cidade que escolheres. O <a href="../jogos/bellathor/">Bellathor</a> é um filme de assalto pelos telhados de Lisboa, sozinho ou com amigos. O <a href="../jogos/skytravellers/">Skytravellers</a> é uma aventura espacial que ensina o céu verdadeiro. O <a href="../jogos/human-kagoshico/">Human Kagoshico</a> é uma simulação de vida, em que se cuida de um humano virtual até aos 21 anos.</p>
 <p>O que os une é a forma de os fazer: escritos em português de Portugal, quase todos traduzidos em {len(LINGUAS)} línguas, sem obrigar a descarregar nada, com voz e som pensados para o telemóvel, e com a privacidade levada a sério. Nenhum dos jogos pede mais dados do que precisa, e os que se jogam sem conta guardam o progresso só no teu aparelho.</p>
 <p>Gostamos de jogos que deixam alguma coisa quando se fecham. No Skytravellers isso é literal: cada estrela visitada traz um facto real, sempre separado da ficção. Os factos estão também na página <a href="../aprender/">Aprender</a>.</p>
 <h2 style="margin-top:34px">Quem somos</h2>
@@ -839,6 +879,7 @@ def privacidade():
 <p>Cada jogo abre no seu próprio endereço e tem a sua política de privacidade, que é a que conta quando estás a jogar:</p>
 <ul>
 <li><b>Calor Invictus</b>: <a href="https://calor.gamesonfire.net/privacidade.html">política de privacidade</a>.</li>
+<li><b>Bellathor</b>: sem conta; o progresso fica no teu navegador. Nas salas com amigos, o nome que escreveres, o aspeto do teu herói e os movimentos passam pelo nosso servidor (Cloudflare) para chegarem aos outros jogadores, e são apagados quando a sala fica vazia.</li>
 <li><b>Skytravellers</b>: sem conta; o progresso fica no teu navegador. As fotografias do céu carregam da Wikimedia Commons.</li>
 <li><b>Human Kagoshico</b>: <a href="https://kagoshico.gamesonfire.net/privacidade.html">política de privacidade</a>.</li>
 </ul>
@@ -907,7 +948,7 @@ def app():
     """O site instala-se como app (PWA): manifesto e um service worker pequeno, que guarda as páginas para abrirem sem rede."""
     import json
     escrever('manifest.webmanifest', json.dumps({
-        'name': NOME, 'short_name': NOME, 'description': 'Jogos grátis no telemóvel e no computador, quase todos em 15 línguas: Calor Invictus, Telhados, Skytravellers, Human Kagoshico e mais.',
+        'name': NOME, 'short_name': NOME, 'description': 'Jogos grátis no telemóvel e no computador, quase todos em 15 línguas: Calor Invictus, Bellathor, Telhados, Skytravellers, Human Kagoshico e mais.',
         'id': '/', 'lang': 'pt-PT', 'start_url': '/', 'scope': '/', 'display': 'standalone',
         # no computador, os jogos grandes abrem dentro do site instalado, sem barra (cada um confirma-o em /.well-known/web-app-origin-association)
         'scope_extensions': [{'type': 'origin', 'origin': j['url']} for j in JOGOS], 'background_color': '#07091a', 'theme_color': '#07091a',
