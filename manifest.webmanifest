@@ -1,7 +1,7 @@
 {
  "name": "Games on Fire",
  "short_name": "Games on Fire",
- "description": "Jogos grátis no telemóvel e no computador, quase todos em 15 línguas: Calor Invictus, Telhados, Skytravellers, Human Kagoshico e mais.",
+ "description": "Jogos grátis no telemóvel e no computador, quase todos em 15 línguas: Calor Invictus, Bellathor, Telhados, Skytravellers, Human Kagoshico e mais.",
  "id": "/",
  "lang": "pt-PT",
  "start_url": "/",
@@ -11,6 +11,10 @@
   {
    "type": "origin",
    "origin": "https://calor.gamesonfire.net"
+  },
+  {
+   "type": "origin",
+   "origin": "https://bellathor.gamesonfire.net"
   },
   {
    "type": "origin",
@@ -46,6 +50,11 @@
    "platform": "webapp",
    "url": "https://calor.gamesonfire.net/manifest.webmanifest",
    "id": "https://calor.gamesonfire.net/"
+  },
+  {
+   "platform": "webapp",
+   "url": "https://bellathor.gamesonfire.net/manifest.webmanifest",
+   "id": "https://bellathor.gamesonfire.net/"
   },
   {
    "platform": "webapp",
@@ -95,6 +104,17 @@
    "icons": [
     {
      "src": "/img/calor-icone.png",
+     "sizes": "128x128",
+     "type": "image/png"
+    }
+   ]
+  },
+  {
+   "name": "Bellathor",
+   "url": "https://bellathor.gamesonfire.net",
+   "icons": [
+    {
+     "src": "/img/bellathor-icone.png",
      "sizes": "128x128",
      "type": "image/png"
     }
