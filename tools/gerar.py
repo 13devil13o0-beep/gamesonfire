@@ -276,6 +276,8 @@ RAPIDOS = [
 ]
 
 # As três bolas do logótipo e dos ícones: ficam sempre iguais, seja qual for a ordem dos jogos.
+# Os ícones do site saem de tools/icones/site/ com tools/icones.py. Ao mudá-los, subir este número: os navegadores guardam as imagens uma semana.
+V_ICONE = '?v=2'
 CORES_LOGO = ['#ffb02e', '#ff4fa3', '#7b5cff']
 
 CEU = json.load(open(os.path.join(RAIZ, 'tools', 'ceu.json'), encoding='utf-8'))
@@ -387,8 +389,8 @@ def pagina(caminho, titulo, descricao, corpo, ativo='', imagem='img/partilha.png
 <script>/* os endereços dos jogos rápidos só servem o jogo; o resto está em {BASE} */(function(){{var h=location.hostname.match(/^([a-z]+)[.]gamesonfire[.]net$/),s={json.dumps([x['slug'] for x in RAPIDOS])};if(h&&s.indexOf(h[1])>=0)location.replace(location.pathname==='/'?'/'+h[1]+'/jogar/':'{BASE}'+location.pathname)}})()</script>
 <script>/* tema: o escolhido no botão ou, sem escolha, o do aparelho */(function(){{var t;try{{t=localStorage.getItem("gof-tema")}}catch(e){{}}if(t!=="claro"&&t!=="escuro")t=matchMedia("(prefers-color-scheme: light)").matches?"claro":"escuro";document.documentElement.dataset.tema=t;document.querySelector("meta[name=theme-color]").content=t==="claro"?"#f6f6fc":"#07091a"}})()</script>
 <meta name="google-adsense-account" content="{ADSENSE}">
-<link rel="icon" type="image/png" href="{r}img/favicon.png">
-<link rel="apple-touch-icon" href="{r}img/icone-180.png">
+<link rel="icon" type="image/png" href="{r}img/favicon.png{V_ICONE}">
+<link rel="apple-touch-icon" href="{r}img/icone-180.png{V_ICONE}">
 <link rel="manifest" href="{r}manifest.webmanifest">
 <meta name="apple-mobile-web-app-title" content="{e(NOME)}">
 <style>{CSS}</style>
@@ -519,7 +521,7 @@ def casca(j):
 <meta property="og:type" content="website"><meta property="og:title" content="{e(j['nome'])} | {NOME}"><meta property="og:description" content="{e(j['lema'])}"><meta property="og:image" content="{BASE}/{j['capa']}"><meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#07091a">
 <script>(function(){{var t;try{{t=localStorage.getItem("gof-tema")}}catch(e){{}}if(t!=="claro"&&t!=="escuro")t=matchMedia("(prefers-color-scheme: light)").matches?"claro":"escuro";document.documentElement.dataset.tema=t;document.querySelector("meta[name=theme-color]").content=t==="claro"?"#eef0fa":"#07091a"}})()</script>
-<link rel="icon" type="image/png" href="../../img/favicon.png">
+<link rel="icon" type="image/png" href="../../img/favicon.png{V_ICONE}">
 <link rel="apple-touch-icon" href="../icone-180.png">
 <meta name="apple-mobile-web-app-title" content="{e(j['nome'])}">
 <script src="../../rapidos/subs.js"></script>
@@ -837,7 +839,7 @@ def imagens():
     try:
         import cairocffi as cairo
     except ImportError:
-        print('Sem cairocffi: a imagem de partilha e os ícones ficam como estavam.')
+        print('Sem cairocffi: a imagem de partilha fica como estava.')
         return
     import math
 
@@ -846,20 +848,6 @@ def imagens():
         c.set_source(g); c.paint()
 
     def rgb(hx): return tuple(int(hx[i:i + 2], 16) / 255 for i in (1, 3, 5))
-
-    def icone(n, fn, margem=1.0):
-        # As três bolas dos jogos com a chama a sair da do meio, como o logótipo. `margem` < 1 encolhe o desenho
-        # para a zona segura dos ícones «maskable» (o Android recorta-os em círculo).
-        s = cairo.ImageSurface(cairo.FORMAT_ARGB32, n, n); c = cairo.Context(s); fundo(c, n, n)
-        k = n * margem; cx, cy = n / 2, n * .56; r = k * .15
-        c.save(); c.translate(cx, cy - r * .95); h = k * .27
-        c.move_to(0, -h); c.curve_to(h * .55, -h * .45, h * .42, 0, 0, h * .08); c.curve_to(-h * .42, 0, -h * .55, -h * .45, 0, -h); c.close_path()
-        g = cairo.LinearGradient(0, -h, 0, h * .1); g.add_color_stop_rgb(0, 1, .92, .55); g.add_color_stop_rgb(1, 1, .55, .2); c.set_source(g); c.fill(); c.restore()
-        for i, cor in enumerate(CORES_LOGO):
-            c.set_source_rgb(*rgb(cor)); c.arc(cx + (i - 1) * r * 1.55, cy, r, 0, 2 * math.pi); c.fill()
-        s.write_to_png(os.path.join(RAIZ, fn))
-    icone(64, 'img/favicon.png'); icone(180, 'img/icone-180.png')
-    icone(192, 'img/app-192.png'); icone(512, 'img/app-512.png'); icone(512, 'img/app-mascara-512.png', .78)
 
     W, H = 1200, 630
     s = cairo.ImageSurface(cairo.FORMAT_ARGB32, W, H); c = cairo.Context(s); fundo(c, W, H)
@@ -880,9 +868,9 @@ def app():
     escrever('manifest.webmanifest', json.dumps({
         'name': NOME, 'short_name': NOME, 'description': 'Os jogos grátis Games on Fire: Calor Invictus, Skytravellers e Human Kagoshico.',
         'lang': 'pt-PT', 'start_url': '/', 'scope': '/', 'display': 'standalone', 'background_color': '#07091a', 'theme_color': '#07091a',
-        'icons': [{'src': '/img/app-192.png', 'sizes': '192x192', 'type': 'image/png'},
-                  {'src': '/img/app-512.png', 'sizes': '512x512', 'type': 'image/png'},
-                  {'src': '/img/app-mascara-512.png', 'sizes': '512x512', 'type': 'image/png', 'purpose': 'maskable'}],
+        'icons': [{'src': '/img/app-192.png' + V_ICONE, 'sizes': '192x192', 'type': 'image/png'},
+                  {'src': '/img/app-512.png' + V_ICONE, 'sizes': '512x512', 'type': 'image/png'},
+                  {'src': '/img/app-mascara-512.png' + V_ICONE, 'sizes': '512x512', 'type': 'image/png', 'purpose': 'maskable'}],
         # Deixa saber, no Android, quais destes jogos já estão instalados (cada jogo confirma-o no seu /.well-known/assetlinks.json).
         'related_applications': [{'platform': 'webapp', 'url': j['url'] + '/manifest.webmanifest', 'id': j['url'] + '/'} for j in JOGOS],
         'shortcuts': [{'name': j['nome'], 'url': j['url'], 'icons': [{'src': '/' + j['icone'], 'sizes': '128x128', 'type': 'image/png'}]} for j in JOGOS],
