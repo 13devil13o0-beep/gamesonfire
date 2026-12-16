@@ -47,3 +47,4 @@ body{background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,-apple-syste
 .bt.dest{min-height:60px;font-size:18px;animation:brilha 1.9s ease-in-out infinite}.bt.dest span::before{content:"▶";font-size:.8em;margin-right:9px}@keyframes brilha{50%{box-shadow:0 0 0 5px color-mix(in srgb,var(--c) 32%,transparent)}}@media(prefers-reduced-motion:reduce){.bt.dest{animation:none}}
 @media(max-height:480px){#pEnt .cx>img{width:64px;height:64px;margin-bottom:6px;border-radius:15px}}
 #toast{z-index:7}#pEnt{background:color-mix(in srgb,var(--bg) 96%,transparent)}
+#pEnt .volta{display:inline-flex;align-items:center;min-height:40px;margin:-8px 0 2px;padding:0 10px;color:var(--mut);font-size:15px;text-decoration:none}

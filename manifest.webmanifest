@@ -2,10 +2,25 @@
  "name": "Games on Fire",
  "short_name": "Games on Fire",
  "description": "Jogos grátis no telemóvel e no computador, quase todos em 15 línguas: Calor Invictus, Telhados, Skytravellers, Human Kagoshico e mais.",
+ "id": "/",
  "lang": "pt-PT",
  "start_url": "/",
  "scope": "/",
  "display": "standalone",
+ "scope_extensions": [
+  {
+   "type": "origin",
+   "origin": "https://calor.gamesonfire.net"
+  },
+  {
+   "type": "origin",
+   "origin": "https://skytravellers.gamesonfire.net"
+  },
+  {
+   "type": "origin",
+   "origin": "https://kagoshico.gamesonfire.net"
+  }
+ ],
  "background_color": "#07091a",
  "theme_color": "#07091a",
  "icons": [

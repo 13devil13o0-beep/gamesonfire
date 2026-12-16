@@ -33,16 +33,18 @@ body{margin:0;background:radial-gradient(1200px 600px at 80% -10%,var(--luz1) 0,
 a{color:inherit}img{max-width:100%;display:block}
 .w{max-width:1120px;margin:0 auto;padding:0 20px}
 header.top{position:sticky;top:0;z-index:5;backdrop-filter:blur(10px);background:var(--topo);border-bottom:1px solid var(--line)}
-header.top .w{display:flex;align-items:center;gap:18px;height:62px}
+header.top .w{position:relative;display:flex;align-items:center;gap:18px;height:62px}
 .inst{flex:none;font:inherit;font-weight:700;font-size:15px;color:#fff;background:linear-gradient(90deg,#ff4fa3,#7b5cff);border:0;border-radius:999px;padding:8px 14px;cursor:pointer}
 .ios{position:fixed;inset:0;z-index:50;display:flex;align-items:flex-end;justify-content:center;background:rgba(3,4,12,.7);padding:16px}.ios>div{max-width:440px;width:100%;background:var(--bg2);border:1px solid var(--line);border-radius:18px;padding:20px}.ios ol{padding-left:22px;margin:10px 0 16px}
-.marca{white-space:nowrap;display:flex;align-items:center;gap:10px;font-weight:800;font-size:19px;text-decoration:none;letter-spacing:-.01em}
+.marca{position:relative;white-space:nowrap;display:flex;align-items:center;gap:10px;font:inherit;font-weight:800;font-size:19px;letter-spacing:-.01em;color:var(--ink);background:none;border:1px solid transparent;border-radius:13px;min-height:46px;padding:0 12px;margin-left:-13px;cursor:pointer}.marca svg{width:19px;height:19px;color:var(--mut);flex:none}.marca:hover,.marca[aria-expanded=true]{background:var(--leve);border-color:var(--line)}.marca:hover svg{color:var(--ac)}
+.marca::after{content:attr(data-dica);position:absolute;left:12px;top:calc(100% + 6px);background:var(--ink);color:var(--bg);font-size:14px;font-weight:650;padding:6px 11px;border-radius:9px;opacity:0;pointer-events:none;transition:opacity .15s}@media(hover:hover){.marca:hover::after,.marca:focus-visible::after{opacity:1}}.marca[aria-expanded=true]::after{opacity:0!important}
+.part{position:absolute;z-index:6;left:14px;top:calc(100% + 6px);display:grid;min-width:230px;padding:8px;background:var(--bg2);border:1px solid var(--line);border-radius:14px;box-shadow:0 14px 40px rgba(0,0,0,.35)}.part[hidden]{display:none}.part a,.part button{display:flex;align-items:center;min-height:46px;padding:0 14px;border-radius:10px;font:inherit;font-weight:650;color:var(--ink);background:none;border:0;text-decoration:none;text-align:left;cursor:pointer}.part a:hover,.part button:hover{background:var(--leve)}
 .marca i{display:flex;gap:4px}.marca i b{width:10px;height:10px;border-radius:50%}
 nav.m{margin-left:auto;display:flex;gap:4px}nav.m a{text-decoration:none;color:var(--mut);padding:8px 12px;border-radius:10px;font-size:15px}
 nav.m a:hover,nav.m a[aria-current]{color:var(--ink);background:var(--leve)}
 @media(max-width:560px){nav.m a.sec{display:none}.inst{padding:7px 10px;font-size:15px}.inst span{display:none}header.top .w{gap:10px}}
-@media(max-width:340px){.marca{font-size:15px}.marca i{display:none}}
-@media(max-width:420px){nav.m a.ini{display:none}.marca{font-size:17px}nav.m a{padding:8px 9px}}
+@media(max-width:340px){.marca{font-size:15px;padding:0 8px;gap:7px;margin-left:-9px}header.top .w nav.m a{padding:8px 4px}.marca i{display:none}}
+@media(max-width:420px){nav.m a.ini[aria-current],nav.m a.ini:not([aria-current])~a{display:none}.marca{font-size:17px}nav.m a{padding:8px 9px}}
 h1,h2,h3{line-height:1.15;letter-spacing:-.02em;margin:0 0 .4em}
 h1{font-size:clamp(34px,6vw,58px);font-weight:850}h2{font-size:clamp(26px,3.6vw,36px);font-weight:800}h3{font-size:20px}
 p{margin:0 0 1em}.mut{color:var(--mut)}
@@ -100,10 +102,11 @@ footer button.lnk{background:none;border:0;color:inherit;font:inherit;padding:0;
 </head>
 <body>
 <header class="top"><div class="w">
-  <a class="marca" href="../"><i aria-hidden="true"><b style="background:#ffb02e"></b><b style="background:#ff4fa3"></b><b style="background:#7b5cff"></b></i>Games on Fire</a>
+  <button class="marca" id="partilha" type="button" aria-label="Games on Fire: partilhar o site" aria-expanded="false" data-dica="Partilhar o site"><i aria-hidden="true"><b style="background:#ffb02e"></b><b style="background:#ff4fa3"></b><b style="background:#7b5cff"></b></i><span>Games on Fire</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.600 10.500l6.800-4M8.600 13.500l6.800 4"/></svg></button>
   <nav class="m" aria-label="Principal"><a class="ini" href="../">Jogos</a><a class="" href="../rankings/">Rankings</a><a class="sec" href="../aprender/">Aprender</a><a class="sec" href="../avenca/">Avença</a><a class="sec" href="../sobre/">Sobre</a><a class="sec" href="../contacto/">Contacto</a></nav>
   <button class="tema" id="tema" type="button" aria-label="Mudar para o tema claro"><svg class="lua" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.500A8.500 8.500 0 019.500 4a8.500 8.500 0 1010.500 10.500z"/></svg><svg class="sol" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.500"/><path d="M12 2v2.500M12 19.500V22M2 12h2.500M19.500 12H22M5 5l1.700 1.700M17.300 17.300L19 19M19 5l-1.700 1.700M6.700 17.300L5 19"/></svg></button>
   <button class="inst" id="instalar" type="button" aria-label="Instalar a app" hidden>📲<span> Instalar</span></button>
+  <div class="part" id="partM" hidden><a href="https://wa.me/?text=Jogos%20gr%C3%A1tis%20no%20Games%20on%20Fire%3A%20https%3A%2F%2Fgamesonfire.net%2F" target="_blank" rel="noopener">WhatsApp</a><a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fgamesonfire.net%2F" target="_blank" rel="noopener">Facebook</a><button id="partC" type="button">Copiar a ligação</button></div>
 </div></header>
 <main>
 <div class="w" style="--c:#ff4fa3">
@@ -172,12 +175,20 @@ b.onclick=async()=>{if(ev){ev.prompt();await ev.userChoice;ev=null;b.hidden=true
   o.onclick=e=>{if(e.target===o||e.target.tagName==='BUTTON')o.remove()};document.body.appendChild(o)}}
 </script>
 <script>
+// Partilhar o site: no telemóvel abre a partilha do aparelho; no computador, um pequeno menu.
+{const b=document.getElementById('partilha'),m=document.getElementById('partM'),c=document.getElementById('partC'),U='https://gamesonfire.net/',abre=v=>{m.hidden=!v;b.setAttribute('aria-expanded',String(v))};
+b.onclick=()=>{if(navigator.share&&matchMedia('(pointer: coarse)').matches)return navigator.share({title:'Games on Fire',text:'Jogos grátis no Games on Fire',url:U}).catch(()=>{});abre(m.hidden)};
+c.onclick=async()=>{try{await navigator.clipboard.writeText(U);c.textContent='Ligação copiada'}catch(e){c.textContent=U}setTimeout(()=>{abre(false);c.textContent='Copiar a ligação'},1400)};
+addEventListener('click',e=>{if(!m.hidden&&!m.contains(e.target)&&!b.contains(e.target))abre(false)});addEventListener('keydown',e=>{if(e.key==='Escape'&&!m.hidden){abre(false);b.focus()}})}
+</script>
+<script>
 // Tema claro ou escuro: fica guardado neste aparelho.
 {const b=document.getElementById('tema'),R=document.documentElement,rot=()=>b.setAttribute('aria-label','Mudar para o tema '+(R.dataset.tema==='claro'?'escuro':'claro'));rot();
 b.onclick=()=>{const t=R.dataset.tema==='claro'?'escuro':'claro';R.dataset.tema=t;document.querySelector('meta[name=theme-color]').content=t==='claro'?'#f6f6fc':'#07091a';try{localStorage.setItem('gof-tema',t)}catch(e){}rot()}}
 // Jogos instalados: no Android sabe-se daqui (o manifesto e os assetlinks de cada jogo ligam-nos a este site).
 // O cartão inteiro abre o jogo. Instalar e jogar escolhem-se no cartão seguinte, já dentro do jogo e na língua do aparelho.
 {const L=document.querySelectorAll('[data-jogo]');
+if(matchMedia('(display-mode: standalone)').matches)for(const a of L)if(a.pathname==='/')a.search='?site=1';
 if(L.length&&navigator.getInstalledRelatedApps)navigator.getInstalledRelatedApps().then(A=>{for(const a of L)if(A.some(x=>x.url&&x.url.startsWith(a.dataset.jogo+'/'))){const c=a.closest('.cartao');if(c){const t=document.createElement('span');t.className='etq tem';t.textContent='Instalado';c.append(t)}else a.textContent='Abrir a app'}}).catch(()=>{})}
 </script>
 <script>
