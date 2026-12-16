@@ -292,7 +292,5 @@
  "<ol><li>Toca nos <b>três pontos ⋮</b> em cima, à direita</li><li>Escolhe <b>Instalar app</b> (ou <b>Adicionar ao ecrã principal</b> → <b>Instalar</b>)</li></ol>": "<ol><li>Tik rechtsboven op de <b>drie puntjes ⋮</b></li><li>Kies <b>App installeren</b> (of <b>Toevoegen aan startscherm</b> → <b>Installeren</b>)</li></ol>",
  "Jogo instalado!": "Spel geïnstalleerd!",
  "Fechar": "Sluiten",
- "<p>Abre-o pelo ícone, no ecrã principal ou na lista de apps. Assim não aparece a barra do navegador.</p>": "<p>Open het via het icoon op je startscherm of in de lijst met apps. Dan zie je geen browserbalk.</p>",
- "<p>Toca nos <b>três pontos ⋮</b> em cima e escolhe <b>Abrir no Chrome</b>. Lá já se pode instalar.</p>": "<p>Tik bovenaan op de <b>drie puntjes ⋮</b> en kies <b>Openen in Chrome</b>. Daar kun je het installeren.</p>",
- "Já estou no Chrome": "Ik ben nu in Chrome"
+ "<p>Abre-o pelo ícone, no ecrã principal ou na lista de apps. Assim não aparece a barra do navegador.</p>": "<p>Open het via het icoon op je startscherm of in de lijst met apps. Dan zie je geen browserbalk.</p>"
 }
