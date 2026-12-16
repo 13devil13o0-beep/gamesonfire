@@ -2,7 +2,7 @@
 // quem entra por gamesonfire.net/telhados/jogar/ é levado para lá com o progresso. A lista dos que já têm endereço vem de rapidos/subs.js,
 // gerado a partir de SUBDOMINIOS em tools/gerar.py. Corre antes de tudo o resto na página do jogo.
 const CASA = (() => {
-  const DOM = 'gamesonfire.net', L = location, slug = L.pathname.split('/')[1], subs = window.GOF_SUBS || [], propria = L.hostname === slug + '.' + DOM;
+  const DOM = 'gamesonfire.net', L = location, slug = L.pathname.split('/')[1], subs = window.GOF_SUBS || [], teste = L.hostname === slug + '.gamesonfire.pages.dev', propria = teste || L.hostname === slug + '.' + DOM; // <jogo>.gamesonfire.pages.dev: ramo de teste de um jogo ainda por publicar
   const CH = { cartas: ['cartas', 'freecell', 'paciencia'] }[slug] || [slug], R = document.documentElement;
   const minhas = k => k === 'gof-tema' || k === 'gof-r-opcoes' || k === 'gof-r-lingua' || CH.some(c => k.startsWith('gof-r-' + c + '-')), progresso = () => Object.keys(localStorage).some(k => k !== 'gof-tema' && k !== 'gof-r-opcoes' && k !== 'gof-r-lingua' && minhas(k));
   const url = s => subs.includes(s) ? `https://${s}.${DOM}/${s}/jogar/` : `https://${DOM}/${s}/jogar/`, Q = 'gof-r-' + slug + '-quando';
@@ -23,7 +23,7 @@ const CASA = (() => {
   // manifesto: o do jogo na casa dele, o do site em gamesonfire.net
   const m = document.createElement('link'); m.rel = 'manifest'; m.href = propria ? `/${slug}/app.webmanifest` : '/manifest.webmanifest'; document.head.append(m);
   // ---- instalar. O botão está sempre à vista enquanto o jogo não estiver instalado: ou o navegador instala, ou mostram-se os passos dele
-  const UA = navigator.userAgent, ios = /iphone|ipad|ipod/i.test(UA) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1), android = /android/i.test(UA), sitio = slug + '.' + DOM,
+  const UA = navigator.userAgent, ios = /iphone|ipad|ipod/i.test(UA) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1), android = /android/i.test(UA), sitio = propria ? L.hostname : slug + '.' + DOM,
     // aberto a partir do site instalado: a janela ainda não é a do navegador, e só lá se instala
     naApp = noSite || /instalar=app/.test(L.search);
   const passos = () => /FBAN|FBAV|Instagram|Line\/|GSA\/|; wv\)|WhatsApp|Snapchat|TikTok|musical_ly/i.test(UA) ? $t`<p>Estás a ver o jogo dentro de outra app (WhatsApp, Instagram, Gmail…), e aí não se pode instalar.</p><ol><li>Toca nos <b>três pontos</b> ou no ícone de partilha</li><li>Escolhe <b>Abrir no Chrome</b> (ou no Safari, no iPhone)</li><li>Lá, volta a carregar em Jogar</li></ol>`
