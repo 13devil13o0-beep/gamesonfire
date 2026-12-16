@@ -292,5 +292,10 @@
  "<p>Abre-o pelo ícone, no ecrã principal ou na lista de apps. Assim não aparece a barra do navegador.</p>": "<p>请从主屏幕或应用列表中的图标打开,这样就不会出现浏览器地址栏。</p>",
  "Instalar": "安装",
  "ícone de acesso direto e rápido na próxima vez": "下次可用图标快速打开",
- "Jogar": "开始游戏"
+ "Jogar": "开始游戏",
+ "Link copiado": "链接已复制",
+ "Copiar o link": "复制链接",
+ "Fechar": "关闭",
+ "Partilhar o jogo": "分享游戏",
+ "Não deu para copiar. Seleciona o link e copia-o.": "复制失败。请选中链接并复制。"
 }

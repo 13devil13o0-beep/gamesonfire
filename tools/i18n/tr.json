@@ -292,5 +292,10 @@
  "<p>Abre-o pelo ícone, no ecrã principal ou na lista de apps. Assim não aparece a barra do navegador.</p>": "<p>Ana ekrandaki veya uygulama listesindeki simgesinden aç. Böylece tarayıcı çubuğu görünmez.</p>",
  "Instalar": "Yükle",
  "ícone de acesso direto e rápido na próxima vez": "bir dahaki sefere hızlı erişim simgesi",
- "Jogar": "Oyna"
+ "Jogar": "Oyna",
+ "Link copiado": "Bağlantı kopyalandı",
+ "Copiar o link": "Bağlantıyı kopyala",
+ "Fechar": "Kapat",
+ "Partilhar o jogo": "Oyunu paylaş",
+ "Não deu para copiar. Seleciona o link e copia-o.": "Kopyalanamadı. Bağlantıyı seçip kopyala."
 }

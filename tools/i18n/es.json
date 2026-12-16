@@ -292,5 +292,10 @@
  "<p>Abre-o pelo ícone, no ecrã principal ou na lista de apps. Assim não aparece a barra do navegador.</p>": "<p>Ábrelo desde su icono, en la pantalla de inicio o en la lista de apps. Así no aparece la barra del navegador.</p>",
  "Instalar": "Instalar",
  "ícone de acesso direto e rápido na próxima vez": "icono de acceso directo y rápido para la próxima vez",
- "Jogar": "Jugar"
+ "Jogar": "Jugar",
+ "Link copiado": "Enlace copiado",
+ "Copiar o link": "Copiar el enlace",
+ "Fechar": "Cerrar",
+ "Partilhar o jogo": "Compartir el juego",
+ "Não deu para copiar. Seleciona o link e copia-o.": "No se pudo copiar. Selecciona el enlace y cópialo."
 }

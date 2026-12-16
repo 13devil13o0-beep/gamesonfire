@@ -7,15 +7,16 @@
 <meta name="description" content="Arruma a carga da Arca, enche linhas e salta de estrela em estrela.">
 <meta name="robots" content="noindex">
 <link rel="canonical" href="https://gamesonfire.net/blocos/">
+<meta property="og:type" content="website"><meta property="og:title" content="Porão da Arca | Games on Fire"><meta property="og:description" content="Arruma a carga da Arca, enche linhas e salta de estrela em estrela."><meta property="og:image" content="https://gamesonfire.net/img/blocos-capa.jpg"><meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#07091a">
 <script>(function(){var t;try{t=localStorage.getItem("gof-tema")}catch(e){}if(t!=="claro"&&t!=="escuro")t=matchMedia("(prefers-color-scheme: light)").matches?"claro":"escuro";document.documentElement.dataset.tema=t;document.querySelector("meta[name=theme-color]").content=t==="claro"?"#eef0fa":"#07091a"})()</script>
 <link rel="icon" type="image/png" href="../../img/favicon.png?v=2">
 <link rel="apple-touch-icon" href="../icone-180.png">
 <meta name="apple-mobile-web-app-title" content="Porão da Arca">
-<script src="../../rapidos/subs.js?v=34be0c54"></script>
-<script src="../../rapidos/casa.js?v=34be0c54"></script>
-<script src="../../rapidos/lingua.js?v=34be0c54"></script>
-<link rel="stylesheet" href="../../rapidos/base.css?v=34be0c54">
+<script src="../../rapidos/subs.js?v=2041cbd8"></script>
+<script src="../../rapidos/casa.js?v=2041cbd8"></script>
+<script src="../../rapidos/lingua.js?v=2041cbd8"></script>
+<link rel="stylesheet" href="../../rapidos/base.css?v=2041cbd8">
 </head>
 <body>
 <canvas id="jogo" tabindex="0" role="application" aria-label="Teclas 1, 2 e 3 escolhem a caixa, as setas movem-na e Enter pousa-a."></canvas>
@@ -40,11 +41,12 @@
   <div class="facto" id="rF"><b></b><span></span></div>
   <div class="col du"><button class="bt p" id="bOutra" type="button"></button><button class="bt" id="bPart" type="button">Partilhar</button><button class="bt" id="bIni2" type="button">Mudar de modo</button></div></div></div>
 
-<script src="../../rapidos/base.js?v=34be0c54"></script>
-<script src="../../rapidos/pub.js?v=34be0c54"></script>
-<script src="../../rapidos/estrelas.js?v=34be0c54"></script>
-<script src="../../rapidos/musica.js?v=34be0c54"></script>
-<script src="regras.js?v=34be0c54"></script>
+<script src="../../rapidos/base.js?v=2041cbd8"></script>
+<script src="../../rapidos/pub.js?v=2041cbd8"></script>
+<script src="../../rapidos/partilha.js?v=2041cbd8"></script>
+<script src="../../rapidos/estrelas.js?v=2041cbd8"></script>
+<script src="../../rapidos/musica.js?v=2041cbd8"></script>
+<script src="regras.js?v=2041cbd8"></script>
 <script>
 {
 const { $, cl, num, tom } = GOF, P = PORAO, N = P.N, F = P.FORMAS, cv = $('jogo'), cx = cv.getContext('2d');
@@ -198,7 +200,7 @@ function desenha() { vivo = 0; const t = performance.now(), calmo = GOF.calmo(),
   ANIM.x = ANIM.x.filter(f => t - f.t0 < 1000); cx.textAlign = 'center'; for (const f of ANIM.x) { mexe = true; const k = (t - f.t0) / 1000, x = cl(bx + f.x * c, bx + 60, bx + B - 60), y = by + f.y * c - (calmo ? 0 : k * 40); cx.globalAlpha = k > .6 ? (1 - k) / .4 : 1; cx.lineWidth = 5; cx.strokeStyle = 'rgba(7,9,26,.85)'; cx.fillStyle = '#fff'; cx.font = '850 30px system-ui,sans-serif'; cx.strokeText(f.t, x, y); cx.fillText(f.t, x, y); if (f.s) { cx.font = '750 17px system-ui,sans-serif'; cx.strokeText(f.s, x, y + 22); cx.fillStyle = '#ffd37a'; cx.fillText(f.s, x, y + 22) } } cx.globalAlpha = 1; cx.textAlign = 'left';
   if (ARR) { const p = V.ban[ARR.i], f = F[p.f], k = cl((t - ARR.t) / 120, 0, 1); if (k < 1) mexe = true; const g = c * (.62 + .38 * k); forma(p, ARR.px - f.w * g / 2, ARR.py - f.h * g / 2, g, .95) }
   if (mexe) acorda() }
-{ LINGUA.dom(document.body); MUSICA.liga({ tema: 'blocos', parado: () => parado }); LINGUA.liga(document.querySelector('#pIni .cx')); if (!PT) document.title = 'Porão da Arca | Games on Fire' } cores(); mede(); inicio(); CASA.entrada(); if ('serviceWorker' in navigator) navigator.serviceWorker.register('../../sw.js').catch(() => {});
+{ LINGUA.dom(document.body); MUSICA.liga({ tema: 'blocos', parado: () => parado }); LINGUA.liga(document.querySelector('#pIni .cx')); if (!PT) document.title = 'Porão da Arca | Games on Fire' } cores(); mede(); inicio(); CASA.entrada(); PARTILHA.poe('Porão da Arca', 'Porão da Arca: ' + document.querySelector('#pIni p').textContent, CASA.url('blocos')); if ('serviceWorker' in navigator) navigator.serviceWorker.register('../../sw.js').catch(() => {});
 window.__porao = { get V() { return V }, get L() { return L }, larga, guincho, nova, fim, F, NV, acorda };
 }
 </script>

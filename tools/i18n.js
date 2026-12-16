@@ -2,7 +2,7 @@
 //                                node tools/i18n.js falta    mostra o que falta traduzir, por língua
 // As chaves são os textos em português dentro de $t`…`, mais os textos do HTML de blocos/jogar e os nomes das estrelas.
 const fs = require('fs'), path = require('path'); process.chdir(path.join(__dirname, '..'));
-const LS = ['en', 'es', 'fr', 'it', 'de', 'nl', 'pl', 'ru', 'tr', 'hi', 'id', 'ja', 'zh', 'vi'], FS = ['rapidos/base.js', 'rapidos/ecra.js', 'rapidos/casa.js', 'rapidos/musica.js', ...['telhados', 'blocos', 'cartas', 'planetas', 'biberoes', 'azulejos'].flatMap(s => fs.readdirSync(s + '/jogar').filter(f => /\.(js|html)$/.test(f)).map(f => `${s}/jogar/${f}`))];
+const LS = ['en', 'es', 'fr', 'it', 'de', 'nl', 'pl', 'ru', 'tr', 'hi', 'id', 'ja', 'zh', 'vi'], FS = ['rapidos/base.js', 'rapidos/ecra.js', 'rapidos/casa.js', 'rapidos/partilha.js', 'rapidos/musica.js', ...['telhados', 'blocos', 'cartas', 'planetas', 'biberoes', 'azulejos'].flatMap(s => fs.readdirSync(s + '/jogar').filter(f => /\.(js|html)$/.test(f)).map(f => `${s}/jogar/${f}`))];
 // jogos ainda em preparação: os textos já contam, mas faltarem traduções não dá erro. Ao publicar, tirar daqui.
 const PREPARA = [], K = new Map(), poe = (k, f) => { if (!K.has(k)) K.set(k, f) }, NOMES = new Set(['Porão da Arca', 'Telhados', 'Games on Fire']);
 // lê um modelo `…${…}…` a partir do acento inicial; devolve a chave com {0}, {1}… e trata também os que estiverem lá dentro

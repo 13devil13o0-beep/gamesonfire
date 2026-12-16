@@ -292,5 +292,10 @@
  "<p>Abre-o pelo ícone, no ecrã principal ou na lista de apps. Assim não aparece a barra do navegador.</p>": "<p>Otwórz ją ikoną na ekranie głównym lub na liście aplikacji. Wtedy nie widać paska przeglądarki.</p>",
  "Instalar": "Zainstaluj",
  "ícone de acesso direto e rápido na próxima vez": "ikona do szybkiego startu następnym razem",
- "Jogar": "Graj"
+ "Jogar": "Graj",
+ "Link copiado": "Link skopiowany",
+ "Copiar o link": "Kopiuj link",
+ "Fechar": "Zamknij",
+ "Partilhar o jogo": "Udostępnij grę",
+ "Não deu para copiar. Seleciona o link e copia-o.": "Nie udało się skopiować. Zaznacz link i skopiuj go."
 }

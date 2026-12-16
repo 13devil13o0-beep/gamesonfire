@@ -292,5 +292,10 @@
  "<p>Abre-o pelo ícone, no ecrã principal ou na lista de apps. Assim não aparece a barra do navegador.</p>": "<p>Hãy mở bằng biểu tượng trên màn hình chính hoặc trong danh sách ứng dụng. Như vậy thanh trình duyệt sẽ không hiện.</p>",
  "Instalar": "Cài đặt",
  "ícone de acesso direto e rápido na próxima vez": "biểu tượng mở nhanh cho lần sau",
- "Jogar": "Chơi"
+ "Jogar": "Chơi",
+ "Link copiado": "Đã sao chép liên kết",
+ "Copiar o link": "Sao chép liên kết",
+ "Fechar": "Đóng",
+ "Partilhar o jogo": "Chia sẻ trò chơi",
+ "Não deu para copiar. Seleciona o link e copia-o.": "Không sao chép được. Hãy chọn liên kết rồi sao chép."
 }
