@@ -21,4 +21,4 @@ const LINGUA = {
   liga(onde) { const d = document.createElement('label'); d.className = 'ling'; d.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 100 18 9 9 0 000-18zM3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg><select aria-label="Language"></select>'; const s = d.lastChild; for (const [k, v] of Object.entries(LINGUAS)) { const o = document.createElement('option'); o.value = k; o.lang = LOCAIS[k]; o.textContent = v; o.selected = k === LANG; s.append(o) } s.onchange = () => LINGUA.muda(s.value); onde.append(d) },
 };
 document.documentElement.lang = LOCAIS[LANG];
-if (!PT) document.write('<script src="../../rapidos/lang/' + LANG + '.js"><\/script>');
+if (!PT) document.write('<script src="../../rapidos/lang/' + LANG + '.js?' + (document.currentScript.src.split('?')[1] || '') + '"><\/script>');

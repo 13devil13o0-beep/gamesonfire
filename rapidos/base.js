@@ -49,7 +49,7 @@ const GOF = (() => {
   const toque = () => matchMedia('(pointer: coarse)').matches;
   // cartão de início: os jogos a meio ficam em destaque, para continuar; sem nenhum, destaca-se o primeiro modo, com «Jogar»
   const realca = L => { const V = L.filter(x => !x[0].hidden), algum = V.some(x => x[1]); V.forEach(([b, m], i) => { const d = algum ? m : !i; b.classList.toggle('p', d); b.classList.toggle('dest', d); if (d && !algum) { const n = b.children[0].textContent; b.children[0].textContent = $t`Jogar`; b.children[1].textContent = n } }) };
-  const inteiro = () => { const e = document.documentElement; if (toque() && !document.fullscreenElement && e.requestFullscreen) e.requestFullscreen({ navigationUI: 'hide' }).catch(() => {}) };
+  const inteiro = () => { const e = document.documentElement; if (!document.fullscreenElement && e.requestFullscreen) e.requestFullscreen({ navigationUI: 'hide' }).catch(() => {}) };
   let tt = 0; const toast = t => { const e = $('toast'); e.textContent = t; e.classList.add('v'); clearTimeout(tt); tt = setTimeout(() => e.classList.remove('v'), 2600) };
   const num = n => Math.round(n).toLocaleString(LOCAIS[LANG]);
   const partilhar = async t => { try { if (navigator.share) { await navigator.share({ text: t }); return } await navigator.clipboard.writeText(t); toast($t`Resultado copiado`) } catch (e) { if (e && e.name !== 'AbortError') toast($t`Não foi possível partilhar`) } };
