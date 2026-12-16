@@ -4,7 +4,7 @@ const ECRA = (() => {
   const ico = d => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`;
   const bt = (id, t, p) => `<button class="bt${p ? ' p' : ''}" id="${id}" type="button">${t}</button>`;
   // C: {slug, nome, frase, ajudaTela, niveis:[[rótulo, NV]], modos:[{id, nome, sub}], joga(id), recomeca(), pausa(), continua(), sobrePausa(), recT, partilha(), musica:{tema, est()}, mede(W,H), desenha(t, cx, dt)}
-  function monta(c) { C = c; const ops = [['som', $t`Som`], ...(c.musica ? [['mus', $t`Música`]] : []), ['voz', $t`Voz`], ['vib', $t`Vibração`]].filter(o => !(c.sem || []).includes(o[0]));
+  function monta(c) { C = c; const ops = [['som', $t`Som`], ['voz', $t`Voz`], ['vib', $t`Vibração`]].filter(o => !(c.sem || []).includes(o[0]));
     document.body.insertAdjacentHTML('beforeend', `<canvas id="jogo" tabindex="0" role="application" aria-label="${c.ajudaTela}"></canvas>
 <header class="barra"><a class="ic" href="../" aria-label="${$t`Sair do jogo`}">${ico('M15 5l-7 7 7 7')}</a><b>${c.nome}</b><span class="esp"></span><span id="hud"></span><button class="ic" id="bMenu" type="button" aria-label="${$t`Pausa e opções`}">${ico('M9 5v14M15 5v14')}</button></header>
 <div id="toast" role="status"></div><div class="sr" id="voz" aria-live="polite"></div>

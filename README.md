@@ -50,7 +50,7 @@ Os textos escrevem-se em português dentro de `` $t`…` `` (`rapidos/lingua.js`
 
 ### Música
 
-`rapidos/musica.js` toca as músicas por síntese, sem ficheiros de som. Só entram lá as aprovadas (por agora, a marcha do Painel de Azulejos). Um jogo liga a sua com `musica: { tema, est }` em `ECRA.monta` e juntando o ficheiro aos `scripts` em `tools/gerar.py`. O botão «Música» aparece sozinho na pausa.
+`rapidos/musica.js` toca as músicas dos seis jogos por síntese, sem ficheiros de som. Um jogo liga a sua com `musica: { tema, est }` em `ECRA.monta`; `est()` diz a tensão (`aperto`, 0 a 1) e, nos Telhados, o bairro. O mesmo ficheiro trata da nota na barra (liga e desliga), do volume na pausa e de baixar a música durante as falas e os outros sons.
 
 ### Instalar cada jogo
 
