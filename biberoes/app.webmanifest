@@ -19,6 +19,14 @@
   "games",
   "entertainment"
  ],
+ "prefer_related_applications": false,
+ "related_applications": [
+  {
+   "platform": "webapp",
+   "url": "https://biberoes.gamesonfire.net/biberoes/app.webmanifest",
+   "id": "https://biberoes.gamesonfire.net/"
+  }
+ ],
  "icons": [
   {
    "src": "/biberoes/icone-192.png",

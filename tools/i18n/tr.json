@@ -33,9 +33,6 @@
  "Amanhã há outro, igual para todos.": "Yarın yenisi var, herkes için aynı.",
  "Instalar o jogo": "Oyunu yükle",
  "fica com ícone": "kendi simgesiyle",
- "Instalar no ecrã principal": "Ana ekrana yükle",
- "1. Toca em <b>Partilhar</b>, o quadrado com a seta.<br>2. Escolhe <b>Adicionar ao ecrã principal</b>.<br>3. Toca em <b>Adicionar</b>.": "1. <b>Paylaş</b>'a dokun (oklu kare).<br>2. <b>Ana Ekrana Ekle</b>'yi seç.<br>3. <b>Ekle</b>'ye dokun.",
- "Percebi": "Anladım",
  "cor-de-rosa": "pembe",
  "turquesa": "turkuaz",
  "amarelo": "sarı",
@@ -287,5 +284,14 @@
  "Música": "Müzik",
  "Baixar a música": "Müziği kıs",
  "Subir a música": "Müziği aç",
- "Volume da música": "Müzik sesi"
+ "Volume da música": "Müzik sesi",
+ "<p>Estás a ver o jogo dentro de outra app (WhatsApp, Instagram, Gmail…), e aí não se pode instalar.</p><ol><li>Toca nos <b>três pontos</b> ou no ícone de partilha</li><li>Escolhe <b>Abrir no Chrome</b> (ou no Safari, no iPhone)</li><li>Lá, volta a carregar em Jogar</li></ol>": "<p>Oyunu başka bir uygulamanın içinde görüyorsun (WhatsApp, Instagram, Gmail…), orada yüklenemez.</p><ol><li><b>Üç noktaya</b> ya da paylaş simgesine dokun</li><li><b>Chrome'da aç</b>'ı seç (iPhone'da Safari)</li><li>Orada tekrar Oyna'ya bas</li></ol>",
+ "<ol><li>Toca em <b>Partilhar</b> (o quadrado com a seta, em baixo)</li><li>Desce e escolhe <b>Adicionar ao ecrã principal</b></li><li>Toca em <b>Adicionar</b></li></ol>": "<ol><li><b>Paylaş</b>'a dokun (alttaki oklu kare)</li><li>Aşağı kaydır ve <b>Ana Ekrana Ekle</b>'yi seç</li><li><b>Ekle</b>'ye dokun</li></ol>",
+ "<ol><li>Toca no menu <b>☰</b> em baixo</li><li>Escolhe <b>Adicionar página a</b> → <b>Ecrã principal</b></li></ol>": "<ol><li>Alttaki <b>☰</b> menüsüne dokun</li><li><b>Sayfayı ekle</b> → <b>Ana ekran</b>'ı seç</li></ol>",
+ "<ol><li>Toca nos <b>três pontos</b></li><li>Escolhe <b>Instalar</b> ou <b>Adicionar ao ecrã principal</b></li></ol>": "<ol><li><b>Üç noktaya</b> dokun</li><li><b>Yükle</b> ya da <b>Ana ekrana ekle</b>'yi seç</li></ol>",
+ "<ol><li>Toca nos <b>três pontos ⋮</b> em cima, à direita</li><li>Escolhe <b>Instalar app</b> (ou <b>Adicionar ao ecrã principal</b> → <b>Instalar</b>)</li></ol>": "<ol><li>Sağ üstteki <b>üç noktaya ⋮</b> dokun</li><li><b>Uygulamayı yükle</b>'yi seç (ya da <b>Ana ekrana ekle</b> → <b>Yükle</b>)</li></ol>",
+ "Jogo instalado!": "Oyun yüklendi!",
+ "Fechar": "Kapat",
+ "<p>Abre-o pelo ícone, no ecrã principal ou na lista de apps. Assim não aparece a barra do navegador.</p>": "<p>Ana ekrandaki veya uygulama listesindeki simgesinden aç. Böylece tarayıcı çubuğu görünmez.</p>",
+ "<p>Toca nos <b>três pontos ⋮</b> em cima e escolhe <b>Abrir no Chrome</b>. Lá já se pode instalar.</p>": "<p>Üstteki <b>üç noktaya ⋮</b> dokun ve <b>Chrome'da aç</b>'ı seç. Orada yükleyebilirsin.</p>"
 }

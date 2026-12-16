@@ -7,10 +7,13 @@ import json, os, html, datetime
 NOME = 'Games on Fire'                     # o nome do site; muda-se só aqui
 BASE = 'https://gamesonfire.net'
 LEMA = 'Jogos grátis para jogar no telemóvel e no computador, sem instalar nada.'
+# As línguas do Calor Invictus e dos Jogos rápidos. Os outros dois jogos e as páginas do site ainda são só em português.
+LINGUAS = ['pt', 'en', 'es', 'fr', 'it', 'de', 'nl', 'pl', 'ru', 'tr', 'hi', 'id', 'ja', 'zh', 'vi']
+COM_LINGUAS = {'calor-invictus'}
 EMAIL = 'suporte@gamesonfire.net'
 RESPONSAVEL = 'Francisco Guedes'
 ADSENSE = 'ca-pub-5194189885671918'
-HOJE = datetime.date(2026, 12, 15)
+HOJE = datetime.date(2026, 12, 16)
 
 # Anúncios da Google (AdSense, anúncios automáticos). O script entra em todas as páginas com conteúdo;
 # a Google só mostra anúncios depois de aprovar o site, e o pedido de consentimento (RGPD) é a
@@ -427,11 +430,15 @@ b.onclick=async()=>{{if(ev){{ev.prompt();await ev.userChoice;ev=null;b.hidden=tr
 {{const b=document.getElementById('tema'),R=document.documentElement,rot=()=>b.setAttribute('aria-label','Mudar para o tema '+(R.dataset.tema==='claro'?'escuro':'claro'));rot();
 b.onclick=()=>{{const t=R.dataset.tema==='claro'?'escuro':'claro';R.dataset.tema=t;document.querySelector('meta[name=theme-color]').content=t==='claro'?'#f6f6fc':'#07091a';try{{localStorage.setItem('gof-tema',t)}}catch(e){{}}rot()}}}}
 // Jogos instalados: no Android sabe-se daqui (o manifesto e os assetlinks de cada jogo ligam-nos a este site).
-// No computador, o Chrome e o Edge recentes instalam o jogo a partir daqui. Nos outros casos, instala-se à entrada do jogo.
+// No computador, o Chrome e o Edge recentes instalam o jogo a partir daqui. Nos outros casos, o botão leva à página do jogo, que instala ou
+// mostra os passos. No site já instalado, o Android só instala no navegador a sério: abre-se lá.
 {{const L=document.querySelectorAll('[data-jogo]'),B=document.querySelectorAll('[data-inst]');
-if(L.length&&navigator.getInstalledRelatedApps)navigator.getInstalledRelatedApps().then(A=>{{for(const a of L)if(A.some(x=>x.url&&x.url.startsWith(a.dataset.jogo+'/')))a.textContent='Abrir a app'}}).catch(()=>{{}});
-if(typeof navigator.install==='function'&&!/android|iphone|ipad|ipod/i.test(navigator.userAgent))for(const b of B){{b.hidden=false;b.onclick=()=>{{const u=b.dataset.inst;
-  navigator.install({{manifest:u+'/manifest.webmanifest',manifestId:u+'/'}}).then(()=>{{b.textContent='Instalado';b.disabled=true}}).catch(e=>{{if(e&&(e.name==='AbortError'||e.name==='NotAllowedError'))return;location.href=u}})}}}}}}
+if(L.length&&navigator.getInstalledRelatedApps)navigator.getInstalledRelatedApps().then(A=>{{for(const a of L)if(A.some(x=>x.url&&x.url.startsWith(a.dataset.jogo+'/'))){{a.textContent='Abrir a app';for(const b of B)if(b.dataset.inst===a.dataset.jogo)b.hidden=true}}}}).catch(()=>{{}});
+const ua=navigator.userAgent,app=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true,tel=/android|iphone|ipad|ipod/i.test(ua);
+for(const b of B)b.onclick=()=>{{const u=b.dataset.inst,ir=b.dataset.ir,vai=()=>{{if(!app||!/android/i.test(ua)){{location.href=ir;return}}
+    const a=ir.replace('instalar=1','instalar=app'),p=/SamsungBrowser/i.test(ua)?'com.sec.android.app.sbrowser':'com.android.chrome';location.href='intent://'+a.slice(8)+'#Intent;scheme=https;package='+p+';S.browser_fallback_url='+encodeURIComponent(a)+';end'}};
+  if(typeof navigator.install!=='function'||tel)return vai();
+  navigator.install({{manifest:u+b.dataset.man,manifestId:u+'/'}}).then(()=>{{b.textContent='Instalado';b.disabled=true}}).catch(e=>{{if(e&&(e.name==='AbortError'||e.name==='NotAllowedError'))return;vai()}})}}}}
 </script>
 <script>
 // Volta a abrir a mensagem de consentimento da Google (só existe depois de o AdSense a carregar).
@@ -451,8 +458,24 @@ def espaco(onde, r):
         return (f'<aside class="patro" aria-label="Patrocinado"><p class="rot">Patrocinado · {e(p["nome"])}</p>'
                 f'<a class="ban" href="{e(p["url"])}" rel="sponsored noopener"><img src="{r}{p["img"]}" alt="{e(p["alt"])}" loading="lazy" width="1200" height="300"></a></aside>')
     return (f'<aside class="patro" aria-label="Espaço publicitário"><div class="conv"><div><b>Este espaço pode ser teu</b>'
-            f'<span>Anuncia a tua marca, a tua loja ou o teu jogo a quem joga em português.</span></div>'
+            f'<span>Anuncia a tua marca, a tua loja ou o teu jogo a quem joga em {len(LINGUAS)} línguas.</span></div>'
             f'<a class="bt p" style="--c:#ffb02e" href="{r}anunciar/">Anunciar no {e(NOME)}</a></div></aside>')
+
+
+def linguas(j):
+    return f'{len(LINGUAS)} línguas' if j in RAPIDOS or j['slug'] in COM_LINGUAS else 'Em português'
+
+
+def casa(j):
+    """O endereço onde o Jogo rápido se instala."""
+    return f"https://{j['slug']}.gamesonfire.net"
+
+
+def bt_inst(j, cls='bt s'):
+    """Botão «Instalar»: data-inst é a app, data-man o manifesto dela e data-ir a página onde se instala."""
+    if j in RAPIDOS:
+        return f'<button class="{cls}" data-inst="{casa(j)}" data-man="/{j["slug"]}/app.webmanifest" data-ir="{casa(j)}/{j["slug"]}/jogar/?instalar=1" type="button">Instalar</button>' if j['slug'] in SUBDOMINIOS else ''
+    return f'<button class="{cls}" data-inst="{j["url"]}" data-man="/manifest.webmanifest" data-ir="{j["url"]}/" type="button">Instalar</button>'
 
 
 def cartao(j, r):
@@ -462,20 +485,20 @@ def cartao(j, r):
   <div class="corpo">
     <div class="cab"><img src="{r}{j['icone']}" alt="" width="46" height="46"><div><div class="gen">{e(j['genero'])}</div><h3>{e(j['nome'])}</h3></div></div>
     <p class="mut" style="margin:0">{e(j['lema'])}</p>
-    <ul class="pilulas" style="margin:4px 0 0"><li>{e(j['preco'])}</li><li>{e(j['idade'])}</li></ul>
-    <div class="acoes"><a class="bt p" data-jogo="{j['url']}" href="{j['url']}" rel="noopener">Jogar agora</a><button class="bt s" data-inst="{j['url']}" type="button" hidden>Instalar</button><a class="bt s" href="{r}jogos/{j['slug']}/">Saber mais</a></div>
+    <ul class="pilulas" style="margin:4px 0 0"><li>{e(linguas(j))}</li><li>{e(j['preco'])}</li><li>{e(j['idade'])}</li></ul>
+    <div class="acoes"><a class="bt p" data-jogo="{j['url']}" href="{j['url']}" rel="noopener">Jogar agora</a>{bt_inst(j)}<a class="bt s" href="{r}jogos/{j['slug']}/">Saber mais</a></div>
   </div>
 </article>"""
 
 
 def cartao_rapido(j, r, destaque=False):
     etq = '<span class="etq">Novo</span>' if destaque else ''
-    pil = '<ul class="pilulas" style="margin:4px 0 0"><li>Grátis, sem conta</li><li>Para todas as idades</li></ul>' if destaque else ''
+    pil = '<ul class="pilulas" style="margin:4px 0 0"><li>' + linguas(j) + '</li><li>Grátis, sem conta</li><li>Para todas as idades</li></ul>' if destaque else ''
     return f"""<article class="cartao" style="--c:{j['cor']}">{etq}
   <a href="{r}{j['slug']}/jogar/" aria-label="Jogar {e(j['nome'])}"><img class="capa" src="{r}{j['capa']}" alt="" loading="lazy" width="1200" height="630"></a>
   <div class="corpo"><div><div class="gen">{e(j['genero'])}</div><h3>{e(j['nome'])}</h3></div>
     <p class="mut" style="margin:0">{e(j['lema'])}</p>
-    {pil}<div class="acoes"><a class="bt p" href="{r}{j['slug']}/jogar/">Jogar</a><a class="bt s" href="{r}{j['slug']}/">Como se joga</a></div></div>
+    {pil}<div class="acoes"><a class="bt p" data-jogo="{casa(j)}" href="{r}{j['slug']}/jogar/">Jogar</a>{bt_inst(j)}<a class="bt s" href="{r}{j['slug']}/">Como se joga</a></div></div>
 </article>"""
 
 
@@ -491,8 +514,8 @@ def pagina_rapido(j):
 <section class="jogo-hero"><div>
   <div class="gen" style="color:var(--ct);font-weight:800;text-transform:uppercase;letter-spacing:.07em;font-size:14px">{e(j['genero'])} · Jogo rápido</div>
   <h1>{e(j['nome'])}</h1><p class="lead mut" style="font-size:19px">{e(j['resumo'])}</p>
-  <dl class="ficha"><dt>Preço</dt><dd>Grátis, sem conta</dd><dt>Idade</dt><dd>Para todas as idades</dd><dt>Partida</dt><dd>{j.get('partida', '2 a 5 minutos')}</dd></dl>
-  <a class="bt p g" href="jogar/">Jogar agora</a></div>
+  <dl class="ficha"><dt>Preço</dt><dd>Grátis, sem conta</dd><dt>Idade</dt><dd>Para todas as idades</dd><dt>Partida</dt><dd>{j.get('partida', '2 a 5 minutos')}</dd><dt>Línguas</dt><dd>{len(LINGUAS)}: abre na do teu aparelho ou em inglês</dd></dl>
+  <a class="bt p g" data-jogo="{casa(j)}" href="jogar/">Jogar agora</a> {bt_inst(j, 'bt s g')}</div>
   <a href="jogar/" aria-label="Jogar {e(j['nome'])}"><img class="capa" src="{r}{j['capa']}" alt="{e(j['nome'])}" width="1200" height="630"></a></section></div>
 <section class="b" style="--c:{j['cor']}"><div class="w texto" style="margin-left:auto;margin-right:auto;max-width:1120px"><h2>Como se joga</h2><ol class="passos" style="max-width:760px">{regras}</ol></div></section>
 <section class="b" style="--c:{j['cor']}"><div class="w"><h2>Três maneiras de jogar</h2><div class="tres">{modos}</div><p class="mut texto" style="margin-top:22px">{e(j['saber'])}</p></div></section>
@@ -500,7 +523,7 @@ def pagina_rapido(j):
 <p class="mut" style="margin-top:16px">O progresso, o nível e os recordes ficam só no teu aparelho.</p></div></section>
 <section class="b"><div class="w"><h2>Continua a jogar</h2><div class="grelha">{outros}</div></div></section>"""
     ld = {"@context": "https://schema.org", "@type": "VideoGame", "name": j['nome'], "url": f"{BASE}/{j['slug']}/", "description": j['resumo'], "genre": j['genero'],
-          "inLanguage": "pt-PT", "gamePlatform": ["Navegador", "Android", "iOS", "Windows", "macOS"], "applicationCategory": "Game", "operatingSystem": "Qualquer (navegador)",
+          "inLanguage": LINGUAS, "gamePlatform": ["Navegador", "Android", "iOS", "Windows", "macOS"], "applicationCategory": "Game", "operatingSystem": "Qualquer (navegador)",
           "image": f"{BASE}/{j['capa']}", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}
     return pagina(f"{j['slug']}/", f"{j['nome']} — {j['lema']} | {NOME}", j['resumo'], corpo, imagem=j['capa'],
                   extra_head=f'<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>\n')
@@ -543,6 +566,7 @@ def manifesto_jogo(j):
         'id': '/', 'name': j['nome'], 'short_name': j['nome'], 'description': j['lema'], 'lang': 'pt-PT', 'dir': 'ltr',
         'start_url': f"/{j['slug']}/jogar/", 'scope': '/', 'display_override': ['fullscreen', 'standalone'], 'display': 'standalone', 'orientation': 'any',
         'background_color': '#07091a', 'theme_color': '#07091a', 'categories': ['games', 'entertainment'],
+        'prefer_related_applications': False, 'related_applications': [{'platform': 'webapp', 'url': f"{casa(j)}/{j['slug']}/app.webmanifest", 'id': casa(j) + '/'}],
         'icons': [ic('icone-192', 192), ic('icone-512', 512), ic('icone-mascara-512', 512, purpose='maskable')],
     }, ensure_ascii=False, indent=1) + '\n'
 
@@ -576,7 +600,9 @@ def inicio():
 <section class="hero">
   <h1>Escolhe um jogo e começa já.</h1>
   <p class="lead">{e(LEMA)} Todos abrem no navegador, e todos se podem instalar no telemóvel como uma app.</p>
-  <ul class="pilulas"><li>Telemóvel e computador</li><li>Em português</li><li>Sem descarregar nada</li><li>{len(JOGOS) + len(RAPIDOS)} jogos</li></ul>
+  <p class="mut">O Calor Invictus e os Jogos rápidos falam {len(LINGUAS)} línguas: abrem na do teu aparelho ou, se não a tivermos, em inglês. O Skytravellers e o Human Kagoshico são em português.</p>
+  <p class="mut" lang="en">Free browser games in {len(LINGUAS)} languages. Calor Invictus and the quick games open in your device's language, or in English.</p>
+  <ul class="pilulas"><li>Telemóvel e computador</li><li>{len(LINGUAS)} línguas</li><li>Sem descarregar nada</li><li>{len(JOGOS) + len(RAPIDOS)} jogos</li></ul>
 </section>
 <div class="grelha dois">{''.join(cartao(j, '') if j in JOGOS else cartao_rapido(j, '', True) for j in DESTAQUE)}</div>
 <section id="rapidos" style="scroll-margin-top:80px"><h2>Jogos rápidos</h2><p class="mut texto">Partidas de poucos minutos, com um dedo só. A dificuldade ajusta-se a ti e há um desafio novo todos os dias.</p>
@@ -592,16 +618,17 @@ def inicio():
   <h2>Como uma app, sem loja</h2>
   <p class="mut texto">Os nossos jogos são aplicações web: abrem logo no navegador e, se quiseres, ficam com ícone no ecrã do telemóvel e abrem em ecrã inteiro.</p>
   <div class="tres" style="margin-top:18px">
-    <div class="caixa"><h3>Android e computador</h3><p>No Chrome, Edge ou Samsung Internet, abre o jogo e escolhe «Instalar e jogar» à entrada.</p></div>
+    <div class="caixa"><h3>Android e computador</h3><p>No Chrome, Edge ou Samsung Internet, carrega em «Instalar» no jogo que quiseres.</p></div>
     <div class="caixa"><h3>iPhone e iPad</h3><p>No Safari, abre o jogo, toca em Partilhar e depois em «Adicionar ao ecrã principal».</p></div>
     <div class="caixa"><h3>Sem conta, se quiseres</h3><p>O Calor Invictus e o Skytravellers jogam-se sem criar conta. O progresso fica no teu aparelho.</p></div>
   </div>
 </div></section>"""
     ld = {"@context": "https://schema.org", "@type": "ItemList", "name": NOME,
           "itemListElement": [{"@type": "ListItem", "position": i + 1, "url": f"{BASE}/{'jogos/' if j in JOGOS else ''}{j['slug']}/", "name": j['nome']} for i, j in enumerate(DESTAQUE + RESTO)]}
-    return pagina('', f'{NOME} — jogos grátis no telemóvel e no computador',
-                  f'{LEMA} Calor Invictus, Skytravellers, Human Kagoshico e jogos rápidos: escolhe e joga.', corpo, 'inicio',
-                  extra_head=f'<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>\n')
+    desc = f'Jogos grátis no navegador, no telemóvel e no computador. Quase todos em {len(LINGUAS)} línguas: abrem na do teu aparelho ou em inglês. Nada para descarregar.'
+    site = {"@context": "https://schema.org", "@type": "WebSite", "name": NOME, "url": BASE + '/', "description": desc, "inLanguage": "pt-PT"}
+    return pagina('', f'{NOME} — jogos grátis em {len(LINGUAS)} línguas, no telemóvel e no PC', desc, corpo, 'inicio',
+                  extra_head=f'<script type="application/ld+json">{json.dumps([site, ld], ensure_ascii=False)}</script>\n')
 
 
 def pagina_jogo(j):
@@ -626,8 +653,8 @@ def pagina_jogo(j):
     <div class="gen" style="color:var(--ct);font-weight:800;text-transform:uppercase;letter-spacing:.07em;font-size:14px">{e(j['genero'])} · {e(j['estado'])}</div>
     <h1>{e(j['nome'])}</h1>
     <p class="lead mut" style="font-size:19px">{e(j['resumo'])}</p>
-    <dl class="ficha"><dt>Preço</dt><dd>{e(j['preco'])}</dd><dt>Idade</dt><dd>{e(j['idade'])}</dd><dt>Onde</dt><dd>Telemóvel e computador, no navegador</dd><dt>Endereço</dt><dd>{e(j['url'].replace('https://', ''))}</dd></dl>
-    <a class="bt p g" data-jogo="{j['url']}" href="{j['url']}" rel="noopener">Jogar agora</a> <button class="bt s g" data-inst="{j['url']}" type="button" hidden>Instalar</button>
+    <dl class="ficha"><dt>Preço</dt><dd>{e(j['preco'])}</dd><dt>Idade</dt><dd>{e(j['idade'])}</dd><dt>Línguas</dt><dd>{f'{len(LINGUAS)}: abre na do teu aparelho ou em inglês' if j['slug'] in COM_LINGUAS else 'Português'}</dd><dt>Onde</dt><dd>Telemóvel e computador, no navegador</dd><dt>Endereço</dt><dd>{e(j['url'].replace('https://', ''))}</dd></dl>
+    <a class="bt p g" data-jogo="{j['url']}" href="{j['url']}" rel="noopener">Jogar agora</a> {bt_inst(j, 'bt s g')}
   </div>
   <img class="capa" src="{r}{j['capa']}" alt="{e(j['nome'])}" width="1200" height="630">
 </section>
@@ -645,7 +672,7 @@ def pagina_jogo(j):
 </div></section>
 <section class="b"><div class="w">{espaco('jogos', r)}<h2>Outros jogos</h2><div class="grelha">{outros}</div></div></section>"""
     ld = {"@context": "https://schema.org", "@type": "VideoGame", "name": j['nome'], "url": j['url'],
-          "description": j['resumo'], "genre": j['genero'], "inLanguage": "pt-PT", "gamePlatform": ["Navegador", "Android", "iOS", "Windows", "macOS"],
+          "description": j['resumo'], "genre": j['genero'], "inLanguage": LINGUAS if j['slug'] in COM_LINGUAS else "pt-PT", "gamePlatform": ["Navegador", "Android", "iOS", "Windows", "macOS"],
           "applicationCategory": "Game", "operatingSystem": "Qualquer (navegador)", "image": f"{BASE}/{j['capa']}",
           "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}
     return pagina(f'jogos/{j["slug"]}/', f'{j["nome"]} — {j["lema"]} | {NOME}', j['resumo'], corpo, imagem=j['capa'],
@@ -683,7 +710,7 @@ def sobre():
 <p class="lead">{e(NOME)} junta os jogos que fazemos em Portugal: jogos para o telemóvel e o computador, que abrem no navegador e se instalam como uma app.</p>
 </section>
 <p>Cada jogo tem um mundo e um público diferentes. O <a href="../jogos/calor-invictus/">Calor Invictus</a> é ação em mundo aberto, na cidade que escolheres. O <a href="../jogos/skytravellers/">Skytravellers</a> é uma aventura espacial que ensina o céu verdadeiro. O <a href="../jogos/human-kagoshico/">Human Kagoshico</a> é uma simulação de vida, em que se cuida de um humano virtual até aos 21 anos.</p>
-<p>O que os une é a forma de os fazer: tudo em português de Portugal, sem obrigar a descarregar nada, com voz e som pensados para o telemóvel, e com a privacidade levada a sério. Nenhum dos jogos pede mais dados do que precisa, e os que se jogam sem conta guardam o progresso só no teu aparelho.</p>
+<p>O que os une é a forma de os fazer: escritos em português de Portugal, quase todos traduzidos em {len(LINGUAS)} línguas, sem obrigar a descarregar nada, com voz e som pensados para o telemóvel, e com a privacidade levada a sério. Nenhum dos jogos pede mais dados do que precisa, e os que se jogam sem conta guardam o progresso só no teu aparelho.</p>
 <p>Gostamos de jogos que deixam alguma coisa quando se fecham. No Skytravellers isso é literal: cada estrela visitada traz um facto real, sempre separado da ficção. Os factos estão também na página <a href="../aprender/">Aprender</a>.</p>
 <h2 style="margin-top:34px">Quem somos</h2>
 <p>Os jogos são criados e mantidos por {e(RESPONSAVEL)}, em Portugal. Sugestões, erros encontrados e ideias para jogos novos são bem-vindos: escreve-nos pela página de <a href="../contacto/">contacto</a>.</p>
@@ -708,7 +735,7 @@ def anunciar():
     jogos = ', '.join(j['nome'] for j in JOGOS)
     corpo = f"""<div class="w"><section class="hero" style="padding-bottom:20px">
 <h1>Anunciar no {e(NOME)}</h1>
-<p class="lead">Chega a quem joga no telemóvel e no computador, em português. A tua marca aparece ao lado dos nossos jogos ({e(jogos)}), num espaço marcado e sem confusão com o conteúdo.</p>
+<p class="lead">Chega a quem joga no telemóvel e no computador, em {len(LINGUAS)} línguas. A tua marca aparece ao lado dos nossos jogos ({e(jogos)}), num espaço marcado e sem confusão com o conteúdo.</p>
 </section>
 <section style="padding:10px 0 40px"><h2>Onde pode aparecer</h2><div class="precos">
   <div class="caixa"><h3>Destaque na página inicial</h3><p>Uma faixa larga logo a seguir aos jogos, a primeira coisa que se vê depois de escolher.</p><ul><li>Imagem 1200 × 300 (JPG ou PNG)</li><li>Uma ligação para o teu site</li></ul></div>
@@ -866,13 +893,13 @@ def app():
     """O site instala-se como app (PWA): manifesto e um service worker pequeno, que guarda as páginas para abrirem sem rede."""
     import json
     escrever('manifest.webmanifest', json.dumps({
-        'name': NOME, 'short_name': NOME, 'description': 'Os jogos grátis Games on Fire: Calor Invictus, Skytravellers e Human Kagoshico.',
+        'name': NOME, 'short_name': NOME, 'description': 'Jogos grátis no telemóvel e no computador, quase todos em 15 línguas: Calor Invictus, Telhados, Skytravellers, Human Kagoshico e mais.',
         'lang': 'pt-PT', 'start_url': '/', 'scope': '/', 'display': 'standalone', 'background_color': '#07091a', 'theme_color': '#07091a',
         'icons': [{'src': '/img/app-192.png' + V_ICONE, 'sizes': '192x192', 'type': 'image/png'},
                   {'src': '/img/app-512.png' + V_ICONE, 'sizes': '512x512', 'type': 'image/png'},
                   {'src': '/img/app-mascara-512.png' + V_ICONE, 'sizes': '512x512', 'type': 'image/png', 'purpose': 'maskable'}],
         # Deixa saber, no Android, quais destes jogos já estão instalados (cada jogo confirma-o no seu /.well-known/assetlinks.json).
-        'related_applications': [{'platform': 'webapp', 'url': j['url'] + '/manifest.webmanifest', 'id': j['url'] + '/'} for j in JOGOS],
+        'related_applications': [{'platform': 'webapp', 'url': j['url'] + '/manifest.webmanifest', 'id': j['url'] + '/'} for j in JOGOS] + [{'platform': 'webapp', 'url': f"{casa(j)}/{j['slug']}/app.webmanifest", 'id': casa(j) + '/'} for j in RAPIDOS if j['slug'] in SUBDOMINIOS],
         'shortcuts': [{'name': j['nome'], 'url': j['url'], 'icons': [{'src': '/' + j['icone'], 'sizes': '128x128', 'type': 'image/png'}]} for j in JOGOS],
     }, ensure_ascii=False, indent=1))
     escrever('sw.js', """// Games on Fire: as páginas vêm da rede e guardam-se; sem rede, abre a cópia guardada.
@@ -895,6 +922,8 @@ def main():
     escrever('index.html', inicio())
     for j in JOGOS:
         escrever(f'jogos/{j["slug"]}/index.html', pagina_jogo(j))
+    escrever('.well-known/assetlinks.json', json.dumps([{'relation': ['delegate_permission/common.query_webapk'], 'target': {'namespace': 'web', 'site': x}}
+             for x in [BASE + '/manifest.webmanifest'] + [f"{casa(j)}/{j['slug']}/app.webmanifest" for j in RAPIDOS if j['slug'] in SUBDOMINIOS]], indent=1) + '\n')
     escrever('rapidos/subs.js', '// Gerado por tools/gerar.py (SUBDOMINIOS). Não editar à mão.\nwindow.GOF_SUBS = ' + json.dumps(SUBDOMINIOS) + ';\n')
     for j in RAPIDOS:
         escrever(f'{j["slug"]}/index.html', pagina_rapido(j))

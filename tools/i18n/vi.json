@@ -33,9 +33,6 @@
  "Amanhã há outro, igual para todos.": "Ngày mai có thử thách mới, giống nhau cho mọi người.",
  "Instalar o jogo": "Cài đặt trò chơi",
  "fica com ícone": "có biểu tượng riêng",
- "Instalar no ecrã principal": "Cài vào màn hình chính",
- "1. Toca em <b>Partilhar</b>, o quadrado com a seta.<br>2. Escolhe <b>Adicionar ao ecrã principal</b>.<br>3. Toca em <b>Adicionar</b>.": "1. Chạm <b>Chia sẻ</b>, ô vuông có mũi tên.<br>2. Chọn <b>Thêm vào MH chính</b>.<br>3. Chạm <b>Thêm</b>.",
- "Percebi": "Đã hiểu",
  "cor-de-rosa": "hồng",
  "turquesa": "ngọc lam",
  "amarelo": "vàng",
@@ -287,5 +284,14 @@
  "Música": "Nhạc",
  "Baixar a música": "Giảm nhạc",
  "Subir a música": "Tăng nhạc",
- "Volume da música": "Âm lượng nhạc"
+ "Volume da música": "Âm lượng nhạc",
+ "<p>Estás a ver o jogo dentro de outra app (WhatsApp, Instagram, Gmail…), e aí não se pode instalar.</p><ol><li>Toca nos <b>três pontos</b> ou no ícone de partilha</li><li>Escolhe <b>Abrir no Chrome</b> (ou no Safari, no iPhone)</li><li>Lá, volta a carregar em Jogar</li></ol>": "<p>Bạn đang mở game trong một ứng dụng khác (WhatsApp, Instagram, Gmail…), ở đó không cài được.</p><ol><li>Chạm <b>ba dấu chấm</b> hoặc biểu tượng chia sẻ</li><li>Chọn <b>Mở bằng Chrome</b> (hoặc Safari trên iPhone)</li><li>Ở đó, nhấn Chơi lần nữa</li></ol>",
+ "<ol><li>Toca em <b>Partilhar</b> (o quadrado com a seta, em baixo)</li><li>Desce e escolhe <b>Adicionar ao ecrã principal</b></li><li>Toca em <b>Adicionar</b></li></ol>": "<ol><li>Chạm <b>Chia sẻ</b> (ô vuông có mũi tên, ở dưới)</li><li>Kéo xuống và chọn <b>Thêm vào MH chính</b></li><li>Chạm <b>Thêm</b></li></ol>",
+ "<ol><li>Toca no menu <b>☰</b> em baixo</li><li>Escolhe <b>Adicionar página a</b> → <b>Ecrã principal</b></li></ol>": "<ol><li>Chạm menu <b>☰</b> ở dưới</li><li>Chọn <b>Thêm trang vào</b> → <b>Màn hình chờ</b></li></ol>",
+ "<ol><li>Toca nos <b>três pontos</b></li><li>Escolhe <b>Instalar</b> ou <b>Adicionar ao ecrã principal</b></li></ol>": "<ol><li>Chạm <b>ba dấu chấm</b></li><li>Chọn <b>Cài đặt</b> hoặc <b>Thêm vào màn hình chính</b></li></ol>",
+ "<ol><li>Toca nos <b>três pontos ⋮</b> em cima, à direita</li><li>Escolhe <b>Instalar app</b> (ou <b>Adicionar ao ecrã principal</b> → <b>Instalar</b>)</li></ol>": "<ol><li>Chạm <b>ba dấu chấm ⋮</b> ở góc trên bên phải</li><li>Chọn <b>Cài đặt ứng dụng</b> (hoặc <b>Thêm vào màn hình chính</b> → <b>Cài đặt</b>)</li></ol>",
+ "Jogo instalado!": "Đã cài game!",
+ "Fechar": "Đóng",
+ "<p>Abre-o pelo ícone, no ecrã principal ou na lista de apps. Assim não aparece a barra do navegador.</p>": "<p>Hãy mở bằng biểu tượng trên màn hình chính hoặc trong danh sách ứng dụng. Như vậy thanh trình duyệt sẽ không hiện.</p>",
+ "<p>Toca nos <b>três pontos ⋮</b> em cima e escolhe <b>Abrir no Chrome</b>. Lá já se pode instalar.</p>": "<p>Chạm <b>ba chấm ⋮</b> ở trên rồi chọn <b>Mở trong Chrome</b>. Ở đó có thể cài đặt.</p>"
 }

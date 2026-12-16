@@ -3,7 +3,7 @@
 const GOF = (() => {
   const $ = id => document.getElementById(id), cl = (v, a, b) => Math.max(a, Math.min(b, v));
   const ler = (k, d) => { try { const v = JSON.parse(localStorage.getItem('gof-r-' + k)); return v == null ? d : v } catch (e) { return d } };
-  const guardar = (k, v) => { try { localStorage.setItem('gof-r-' + k, JSON.stringify(v)) } catch (e) {} };
+  const guardar = (k, v) => { try { localStorage.setItem('gof-r-' + k, JSON.stringify(v)); if (CASA.tocou && CASA.minha('gof-r-' + k)) CASA.marca() } catch (e) {} };
 
   // ---- opções, iguais em todos os jogos rápidos
   const op = Object.assign({ som: true, voz: true, vib: true }, ler('opcoes', {})); if (op.mus == null) op.mus = op.som;
@@ -11,7 +11,7 @@ const GOF = (() => {
 
   // ---- som
   let ac = null, m = null;
-  const acorda = () => { if (!ac) { const A = window.AudioContext || window.webkitAudioContext; if (!A) return; ac = new A(); m = ac.createGain(); m.gain.value = .55; m.connect(ac.destination) } if (ac.state === 'suspended') ac.resume() };
+  const acorda = () => { CASA.tocou = true; if (!ac) { const A = window.AudioContext || window.webkitAudioContext; if (!A) return; ac = new A(); m = ac.createGain(); m.gain.value = .55; m.connect(ac.destination) } if (ac.state === 'suspended') ac.resume() };
   addEventListener('pointerdown', acorda, true); addEventListener('keydown', acorda, true);
   const tom = (f, d, tp, v, f2, esp) => { if (!ac || !op.som) return; if ((v || .2) >= .08) avisa('som', (esp || 0) + d); const t = ac.currentTime + (esp || 0), o = ac.createOscillator(), g = ac.createGain(); o.type = tp || 'sine'; o.frequency.setValueAtTime(f, t); if (f2) o.frequency.exponentialRampToValueAtTime(Math.max(20, f2), t + d);
     g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(v || .2, t + .008); g.gain.exponentialRampToValueAtTime(.0008, t + d); o.connect(g); g.connect(m); o.start(t); o.stop(t + d + .03) };

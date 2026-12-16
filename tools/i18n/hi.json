@@ -33,9 +33,6 @@
  "Amanhã há outro, igual para todos.": "कल एक और चुनौती है, सबके लिए एक जैसी।",
  "Instalar o jogo": "खेल इंस्टॉल करें",
  "fica com ícone": "अपने आइकन के साथ",
- "Instalar no ecrã principal": "होम स्क्रीन पर इंस्टॉल करें",
- "1. Toca em <b>Partilhar</b>, o quadrado com a seta.<br>2. Escolhe <b>Adicionar ao ecrã principal</b>.<br>3. Toca em <b>Adicionar</b>.": "1. <b>शेयर करें</b> पर टैप करें, तीर वाला चौकोर।<br>2. <b>होम स्क्रीन में जोड़ें</b> चुनें।<br>3. <b>जोड़ें</b> पर टैप करें।",
- "Percebi": "समझ गया",
  "cor-de-rosa": "गुलाबी",
  "turquesa": "फ़िरोज़ी",
  "amarelo": "पीला",
@@ -287,5 +284,14 @@
  "Música": "संगीत",
  "Baixar a música": "संगीत धीमा करें",
  "Subir a música": "संगीत तेज़ करें",
- "Volume da música": "संगीत की आवाज़"
+ "Volume da música": "संगीत की आवाज़",
+ "<p>Estás a ver o jogo dentro de outra app (WhatsApp, Instagram, Gmail…), e aí não se pode instalar.</p><ol><li>Toca nos <b>três pontos</b> ou no ícone de partilha</li><li>Escolhe <b>Abrir no Chrome</b> (ou no Safari, no iPhone)</li><li>Lá, volta a carregar em Jogar</li></ol>": "<p>तुम गेम किसी दूसरे ऐप के अंदर देख रहे हो (WhatsApp, Instagram, Gmail…), वहाँ इंस्टॉल नहीं होता।</p><ol><li><b>तीन बिंदु</b> या शेयर आइकन पर टैप करो</li><li><b>Chrome में खोलें</b> चुनो (iPhone पर Safari)</li><li>वहाँ फिर खेलो दबाओ</li></ol>",
+ "<ol><li>Toca em <b>Partilhar</b> (o quadrado com a seta, em baixo)</li><li>Desce e escolhe <b>Adicionar ao ecrã principal</b></li><li>Toca em <b>Adicionar</b></li></ol>": "<ol><li><b>शेयर</b> पर टैप करो (नीचे तीर वाला चौकोर)</li><li>नीचे जाकर <b>होम स्क्रीन पर जोड़ें</b> चुनो</li><li><b>जोड़ें</b> पर टैप करो</li></ol>",
+ "<ol><li>Toca no menu <b>☰</b> em baixo</li><li>Escolhe <b>Adicionar página a</b> → <b>Ecrã principal</b></li></ol>": "<ol><li>नीचे <b>☰</b> मेन्यू पर टैप करो</li><li><b>पेज जोड़ें</b> → <b>होम स्क्रीन</b> चुनो</li></ol>",
+ "<ol><li>Toca nos <b>três pontos</b></li><li>Escolhe <b>Instalar</b> ou <b>Adicionar ao ecrã principal</b></li></ol>": "<ol><li><b>तीन बिंदु</b> पर टैप करो</li><li><b>इंस्टॉल करें</b> या <b>होम स्क्रीन पर जोड़ें</b> चुनो</li></ol>",
+ "<ol><li>Toca nos <b>três pontos ⋮</b> em cima, à direita</li><li>Escolhe <b>Instalar app</b> (ou <b>Adicionar ao ecrã principal</b> → <b>Instalar</b>)</li></ol>": "<ol><li>ऊपर दाईं ओर <b>तीन बिंदु ⋮</b> पर टैप करो</li><li><b>ऐप इंस्टॉल करें</b> चुनो (या <b>होम स्क्रीन पर जोड़ें</b> → <b>इंस्टॉल करें</b>)</li></ol>",
+ "Jogo instalado!": "गेम इंस्टॉल हो गया!",
+ "Fechar": "बंद करो",
+ "<p>Abre-o pelo ícone, no ecrã principal ou na lista de apps. Assim não aparece a barra do navegador.</p>": "<p>इसे होम स्क्रीन या ऐप सूची के आइकन से खोलें। तब ब्राउज़र की पट्टी नहीं दिखती।</p>",
+ "<p>Toca nos <b>três pontos ⋮</b> em cima e escolhe <b>Abrir no Chrome</b>. Lá já se pode instalar.</p>": "<p>ऊपर <b>तीन बिंदु ⋮</b> पर टैप करें और <b>Chrome में खोलें</b> चुनें। वहाँ इंस्टॉल कर सकते हैं।</p>"
 }

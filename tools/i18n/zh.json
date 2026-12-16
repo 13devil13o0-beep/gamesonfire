@@ -33,9 +33,6 @@
  "Amanhã há outro, igual para todos.": "明天还有新的,人人相同。",
  "Instalar o jogo": "安装游戏",
  "fica com ícone": "自带图标",
- "Instalar no ecrã principal": "安装到主屏幕",
- "1. Toca em <b>Partilhar</b>, o quadrado com a seta.<br>2. Escolhe <b>Adicionar ao ecrã principal</b>.<br>3. Toca em <b>Adicionar</b>.": "1. 轻点<b>共享</b>,带箭头的方框。<br>2. 选择<b>添加到主屏幕</b>。<br>3. 轻点<b>添加</b>。",
- "Percebi": "知道了",
  "cor-de-rosa": "粉色",
  "turquesa": "青绿色",
  "amarelo": "黄色",
@@ -287,5 +284,14 @@
  "Música": "音乐",
  "Baixar a música": "调低音乐",
  "Subir a música": "调高音乐",
- "Volume da música": "音乐音量"
+ "Volume da música": "音乐音量",
+ "<p>Estás a ver o jogo dentro de outra app (WhatsApp, Instagram, Gmail…), e aí não se pode instalar.</p><ol><li>Toca nos <b>três pontos</b> ou no ícone de partilha</li><li>Escolhe <b>Abrir no Chrome</b> (ou no Safari, no iPhone)</li><li>Lá, volta a carregar em Jogar</li></ol>": "<p>你正在其他应用（WhatsApp、Instagram、Gmail…）里打开游戏，这里无法安装。</p><ol><li>点<b>三个点</b>或分享图标</li><li>选择<b>在 Chrome 中打开</b>（iPhone 上用 Safari）</li><li>在那里再点“开始游戏”</li></ol>",
+ "<ol><li>Toca em <b>Partilhar</b> (o quadrado com a seta, em baixo)</li><li>Desce e escolhe <b>Adicionar ao ecrã principal</b></li><li>Toca em <b>Adicionar</b></li></ol>": "<ol><li>点<b>分享</b>（底部带箭头的方框）</li><li>下滑选择<b>添加到主屏幕</b></li><li>点<b>添加</b></li></ol>",
+ "<ol><li>Toca no menu <b>☰</b> em baixo</li><li>Escolhe <b>Adicionar página a</b> → <b>Ecrã principal</b></li></ol>": "<ol><li>点底部的<b>☰</b>菜单</li><li>选择<b>添加页面到</b> → <b>主屏幕</b></li></ol>",
+ "<ol><li>Toca nos <b>três pontos</b></li><li>Escolhe <b>Instalar</b> ou <b>Adicionar ao ecrã principal</b></li></ol>": "<ol><li>点<b>三个点</b></li><li>选择<b>安装</b>或<b>添加到主屏幕</b></li></ol>",
+ "<ol><li>Toca nos <b>três pontos ⋮</b> em cima, à direita</li><li>Escolhe <b>Instalar app</b> (ou <b>Adicionar ao ecrã principal</b> → <b>Instalar</b>)</li></ol>": "<ol><li>点右上角的<b>三个点 ⋮</b></li><li>选择<b>安装应用</b>（或<b>添加到主屏幕</b> → <b>安装</b>）</li></ol>",
+ "Jogo instalado!": "游戏已安装！",
+ "Fechar": "关闭",
+ "<p>Abre-o pelo ícone, no ecrã principal ou na lista de apps. Assim não aparece a barra do navegador.</p>": "<p>请从主屏幕或应用列表中的图标打开,这样就不会出现浏览器地址栏。</p>",
+ "<p>Toca nos <b>três pontos ⋮</b> em cima e escolhe <b>Abrir no Chrome</b>. Lá já se pode instalar.</p>": "<p>点按上方的<b>三个点 ⋮</b>,选择<b>在 Chrome 中打开</b>,在那里就能安装。</p>"
 }

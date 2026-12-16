@@ -152,11 +152,15 @@ b.onclick=async()=>{if(ev){ev.prompt();await ev.userChoice;ev=null;b.hidden=true
 {const b=document.getElementById('tema'),R=document.documentElement,rot=()=>b.setAttribute('aria-label','Mudar para o tema '+(R.dataset.tema==='claro'?'escuro':'claro'));rot();
 b.onclick=()=>{const t=R.dataset.tema==='claro'?'escuro':'claro';R.dataset.tema=t;document.querySelector('meta[name=theme-color]').content=t==='claro'?'#f6f6fc':'#07091a';try{localStorage.setItem('gof-tema',t)}catch(e){}rot()}}
 // Jogos instalados: no Android sabe-se daqui (o manifesto e os assetlinks de cada jogo ligam-nos a este site).
-// No computador, o Chrome e o Edge recentes instalam o jogo a partir daqui. Nos outros casos, instala-se à entrada do jogo.
+// No computador, o Chrome e o Edge recentes instalam o jogo a partir daqui. Nos outros casos, o botão leva à página do jogo, que instala ou
+// mostra os passos. No site já instalado, o Android só instala no navegador a sério: abre-se lá.
 {const L=document.querySelectorAll('[data-jogo]'),B=document.querySelectorAll('[data-inst]');
-if(L.length&&navigator.getInstalledRelatedApps)navigator.getInstalledRelatedApps().then(A=>{for(const a of L)if(A.some(x=>x.url&&x.url.startsWith(a.dataset.jogo+'/')))a.textContent='Abrir a app'}).catch(()=>{});
-if(typeof navigator.install==='function'&&!/android|iphone|ipad|ipod/i.test(navigator.userAgent))for(const b of B){b.hidden=false;b.onclick=()=>{const u=b.dataset.inst;
-  navigator.install({manifest:u+'/manifest.webmanifest',manifestId:u+'/'}).then(()=>{b.textContent='Instalado';b.disabled=true}).catch(e=>{if(e&&(e.name==='AbortError'||e.name==='NotAllowedError'))return;location.href=u})}}}
+if(L.length&&navigator.getInstalledRelatedApps)navigator.getInstalledRelatedApps().then(A=>{for(const a of L)if(A.some(x=>x.url&&x.url.startsWith(a.dataset.jogo+'/'))){a.textContent='Abrir a app';for(const b of B)if(b.dataset.inst===a.dataset.jogo)b.hidden=true}}).catch(()=>{});
+const ua=navigator.userAgent,app=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true,tel=/android|iphone|ipad|ipod/i.test(ua);
+for(const b of B)b.onclick=()=>{const u=b.dataset.inst,ir=b.dataset.ir,vai=()=>{if(!app||!/android/i.test(ua)){location.href=ir;return}
+    const a=ir.replace('instalar=1','instalar=app'),p=/SamsungBrowser/i.test(ua)?'com.sec.android.app.sbrowser':'com.android.chrome';location.href='intent://'+a.slice(8)+'#Intent;scheme=https;package='+p+';S.browser_fallback_url='+encodeURIComponent(a)+';end'};
+  if(typeof navigator.install!=='function'||tel)return vai();
+  navigator.install({manifest:u+b.dataset.man,manifestId:u+'/'}).then(()=>{b.textContent='Instalado';b.disabled=true}).catch(e=>{if(e&&(e.name==='AbortError'||e.name==='NotAllowedError'))return;vai()})}}
 </script>
 <script>
 // Volta a abrir a mensagem de consentimento da Google (só existe depois de o AdSense a carregar).

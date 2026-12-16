@@ -1,7 +1,7 @@
 {
  "name": "Games on Fire",
  "short_name": "Games on Fire",
- "description": "Os jogos grátis Games on Fire: Calor Invictus, Skytravellers e Human Kagoshico.",
+ "description": "Jogos grátis no telemóvel e no computador, quase todos em 15 línguas: Calor Invictus, Telhados, Skytravellers, Human Kagoshico e mais.",
  "lang": "pt-PT",
  "start_url": "/",
  "scope": "/",
@@ -41,6 +41,36 @@
    "platform": "webapp",
    "url": "https://kagoshico.gamesonfire.net/manifest.webmanifest",
    "id": "https://kagoshico.gamesonfire.net/"
+  },
+  {
+   "platform": "webapp",
+   "url": "https://blocos.gamesonfire.net/blocos/app.webmanifest",
+   "id": "https://blocos.gamesonfire.net/"
+  },
+  {
+   "platform": "webapp",
+   "url": "https://cartas.gamesonfire.net/cartas/app.webmanifest",
+   "id": "https://cartas.gamesonfire.net/"
+  },
+  {
+   "platform": "webapp",
+   "url": "https://planetas.gamesonfire.net/planetas/app.webmanifest",
+   "id": "https://planetas.gamesonfire.net/"
+  },
+  {
+   "platform": "webapp",
+   "url": "https://biberoes.gamesonfire.net/biberoes/app.webmanifest",
+   "id": "https://biberoes.gamesonfire.net/"
+  },
+  {
+   "platform": "webapp",
+   "url": "https://azulejos.gamesonfire.net/azulejos/app.webmanifest",
+   "id": "https://azulejos.gamesonfire.net/"
+  },
+  {
+   "platform": "webapp",
+   "url": "https://telhados.gamesonfire.net/telhados/app.webmanifest",
+   "id": "https://telhados.gamesonfire.net/"
   }
  ],
  "shortcuts": [
