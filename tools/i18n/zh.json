@@ -292,7 +292,5 @@
  "<ol><li>Toca nos <b>três pontos ⋮</b> em cima, à direita</li><li>Escolhe <b>Instalar app</b> (ou <b>Adicionar ao ecrã principal</b> → <b>Instalar</b>)</li></ol>": "<ol><li>点右上角的<b>三个点 ⋮</b></li><li>选择<b>安装应用</b>（或<b>添加到主屏幕</b> → <b>安装</b>）</li></ol>",
  "Jogo instalado!": "游戏已安装！",
  "Fechar": "关闭",
- "<p>Abre-o pelo ícone, no ecrã principal ou na lista de apps. Assim não aparece a barra do navegador.</p>": "<p>请从主屏幕或应用列表中的图标打开,这样就不会出现浏览器地址栏。</p>",
- "<p>Toca nos <b>três pontos ⋮</b> em cima e escolhe <b>Abrir no Chrome</b>. Lá já se pode instalar.</p>": "<p>点按上方的<b>三个点 ⋮</b>,选择<b>在 Chrome 中打开</b>,在那里就能安装。</p>",
- "Já estou no Chrome": "我已在 Chrome 中"
+ "<p>Abre-o pelo ícone, no ecrã principal ou na lista de apps. Assim não aparece a barra do navegador.</p>": "<p>请从主屏幕或应用列表中的图标打开,这样就不会出现浏览器地址栏。</p>"
 }
