@@ -292,5 +292,10 @@
  "<p>Abre-o pelo ícone, no ecrã principal ou na lista de apps. Assim não aparece a barra do navegador.</p>": "<p>Open het via het icoon op je startscherm of in de lijst met apps. Dan zie je geen browserbalk.</p>",
  "Instalar": "Installeren",
  "ícone de acesso direto e rápido na próxima vez": "pictogram om de volgende keer snel te starten",
- "Jogar": "Spelen"
+ "Jogar": "Spelen",
+ "Link copiado": "Link gekopieerd",
+ "Copiar o link": "Link kopiëren",
+ "Fechar": "Sluiten",
+ "Partilhar o jogo": "Het spel delen",
+ "Não deu para copiar. Seleciona o link e copia-o.": "Kopiëren lukte niet. Selecteer de link en kopieer hem."
 }

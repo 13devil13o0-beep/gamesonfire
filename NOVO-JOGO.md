@@ -21,6 +21,7 @@ A receita para um jogo já nascer com tudo o que os outros têm.
 | Língua do aparelho ou inglês, e a escolha da língua | `rapidos/lingua.js` |
 | Música com volume, que baixa com falas e sons | `rapidos/musica.js`: um tema por jogo |
 | Nível do perito, pausa, resultado, partilha, voz, vibração | `rapidos/base.js` e `rapidos/ecra.js` |
+| Botão de partilhar no cartão de entrada, no de início e na pausa | `rapidos/partilha.js`; o texto é «nome: frase», ou `convite` em `ECRA.monta` |
 | Progresso igual no site instalado e no endereço do jogo | `rapidos/ponte.html` |
 | Versão nova sem cache antiga (`?v=`) | `versoes()` em `tools/gerar.py` |
 

@@ -292,5 +292,10 @@
  "<p>Abre-o pelo ícone, no ecrã principal ou na lista de apps. Assim não aparece a barra do navegador.</p>": "<p>Buka lewat ikonnya, di layar utama atau daftar aplikasi. Dengan begitu bilah browser tidak muncul.</p>",
  "Instalar": "Pasang",
  "ícone de acesso direto e rápido na próxima vez": "ikon akses cepat untuk lain kali",
- "Jogar": "Main"
+ "Jogar": "Main",
+ "Link copiado": "Tautan disalin",
+ "Copiar o link": "Salin tautan",
+ "Fechar": "Tutup",
+ "Partilhar o jogo": "Bagikan game",
+ "Não deu para copiar. Seleciona o link e copia-o.": "Gagal menyalin. Pilih tautannya lalu salin."
 }

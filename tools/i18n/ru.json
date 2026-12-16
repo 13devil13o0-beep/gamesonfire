@@ -292,5 +292,10 @@
  "<p>Abre-o pelo ícone, no ecrã principal ou na lista de apps. Assim não aparece a barra do navegador.</p>": "<p>Открывайте её значком на главном экране или в списке приложений. Тогда панели браузера не будет.</p>",
  "Instalar": "Установить",
  "ícone de acesso direto e rápido na próxima vez": "значок для быстрого запуска в следующий раз",
- "Jogar": "Играть"
+ "Jogar": "Играть",
+ "Link copiado": "Ссылка скопирована",
+ "Copiar o link": "Скопировать ссылку",
+ "Fechar": "Закрыть",
+ "Partilhar o jogo": "Поделиться игрой",
+ "Não deu para copiar. Seleciona o link e copia-o.": "Не удалось скопировать. Выдели ссылку и скопируй."
 }

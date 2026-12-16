@@ -292,5 +292,10 @@
  "<p>Abre-o pelo ícone, no ecrã principal ou na lista de apps. Assim não aparece a barra do navegador.</p>": "<p>इसे होम स्क्रीन या ऐप सूची के आइकन से खोलें। तब ब्राउज़र की पट्टी नहीं दिखती।</p>",
  "Instalar": "इंस्टॉल करें",
  "ícone de acesso direto e rápido na próxima vez": "अगली बार सीधे और जल्दी खोलने का आइकन",
- "Jogar": "खेलें"
+ "Jogar": "खेलें",
+ "Link copiado": "लिंक कॉपी हुआ",
+ "Copiar o link": "लिंक कॉपी करो",
+ "Fechar": "बंद करो",
+ "Partilhar o jogo": "गेम शेयर करो",
+ "Não deu para copiar. Seleciona o link e copia-o.": "कॉपी नहीं हुआ। लिंक चुनकर कॉपी करो।"
 }

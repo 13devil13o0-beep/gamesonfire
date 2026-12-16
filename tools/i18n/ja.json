@@ -292,5 +292,10 @@
  "<p>Abre-o pelo ícone, no ecrã principal ou na lista de apps. Assim não aparece a barra do navegador.</p>": "<p>ホーム画面またはアプリ一覧のアイコンから開いてください。ブラウザのバーが表示されません。</p>",
  "Instalar": "インストール",
  "ícone de acesso direto e rápido na próxima vez": "次回すぐに開けるアイコン",
- "Jogar": "プレイ"
+ "Jogar": "プレイ",
+ "Link copiado": "リンクをコピーしました",
+ "Copiar o link": "リンクをコピー",
+ "Fechar": "閉じる",
+ "Partilhar o jogo": "ゲームをシェア",
+ "Não deu para copiar. Seleciona o link e copia-o.": "コピーできませんでした。リンクを選んでコピーしてください。"
 }

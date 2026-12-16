@@ -574,7 +574,7 @@ def pagina_rapido(j):
 
 def casca(j):
     """A página do jogo em si: só a base comum e os ficheiros dele. O resto monta-se em rapidos/ecra.js."""
-    s = ''.join(f'<script src="{x}"></script>\n' for x in ['../../rapidos/base.js', '../../rapidos/pub.js', '../../rapidos/ecra.js', '../../rapidos/musica.js'] + j['scripts'])
+    s = ''.join(f'<script src="{x}"></script>\n' for x in ['../../rapidos/base.js', '../../rapidos/pub.js', '../../rapidos/partilha.js', '../../rapidos/ecra.js', '../../rapidos/musica.js'] + j['scripts'])
     return f"""<!doctype html>
 <html lang="pt-PT">
 <head>

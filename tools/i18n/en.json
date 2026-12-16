@@ -317,5 +317,10 @@
  "<p>Abre-o pelo ícone, no ecrã principal ou na lista de apps. Assim não aparece a barra do navegador.</p>": "<p>Open it from its icon, on the home screen or in the app list. That way the browser bar doesn't show.</p>",
  "Instalar": "Install",
  "ícone de acesso direto e rápido na próxima vez": "quick access icon for next time",
- "Jogar": "Play"
+ "Jogar": "Play",
+ "Link copiado": "Link copied",
+ "Copiar o link": "Copy link",
+ "Fechar": "Close",
+ "Partilhar o jogo": "Share the game",
+ "Não deu para copiar. Seleciona o link e copia-o.": "Couldn't copy. Select the link and copy it."
 }

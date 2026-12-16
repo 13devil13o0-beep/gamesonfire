@@ -292,5 +292,10 @@
  "<p>Abre-o pelo ícone, no ecrã principal ou na lista de apps. Assim não aparece a barra do navegador.</p>": "<p>Öffne es über das Symbol auf dem Startbildschirm oder in der App-Liste. Dann erscheint keine Browserleiste.</p>",
  "Instalar": "Installieren",
  "ícone de acesso direto e rápido na próxima vez": "Symbol für den schnellen Start beim nächsten Mal",
- "Jogar": "Spielen"
+ "Jogar": "Spielen",
+ "Link copiado": "Link kopiert",
+ "Copiar o link": "Link kopieren",
+ "Fechar": "Schließen",
+ "Partilhar o jogo": "Spiel teilen",
+ "Não deu para copiar. Seleciona o link e copia-o.": "Kopieren ging nicht. Markiere den Link und kopiere ihn."
 }
