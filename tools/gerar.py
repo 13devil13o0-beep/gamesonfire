@@ -279,7 +279,27 @@ RAPIDOS = [
         'saber': 'Há três missões novas por dia, que dão natas. A cidade constrói-se à tua frente, sempre diferente, e todos os vãos se conseguem passar. É ficção: na vida real, os telhados são para os gatos.',
         'controlos': [('Saltar', 'Espaço, seta para cima ou clique', 'tocar'), ('Lançar a corda', 'manter carregado no ar', 'segurar no ar'), ('Soltar a corda', 'largar', 'largar'), ('Pausa', 'Esc', 'botão de pausa')],
     },
+    {
+        # oculto: ainda em preparação. Tem página, jogo, ícones e instalação, mas não aparece no site, no sitemap nem no manifesto
+        'oculto': True,
+        'slug': 'golpe', 'nome': 'Telhados: O Golpe', 'cor': '#ff7a3d', 'cor2': '#5affc8', 'capa': 'img/golpe-capa.jpg',
+        'genero': 'Filme de assalto', 'do': 'calor-invictus', 'scripts': ['regras.js', 'cenario.js', 'jogo.js'], 'partida': '4 a 8 minutos',
+        'lema': 'Um assalto de cinema pelos telhados de Alfama, com fuga de helicóptero.',
+        'resumo': 'Cinco cenas, como num filme: os telhados, o cofre, a fuga, o voo sobre o Tejo e uma cidade que não vem em mapa nenhum. Escolhe o teu herói e não te deixes ver.',
+        'regras': [
+            'Corre, salta e balança-te de corda em corda. Os beirais agarram-se sozinhos, e as varandas servem de escada.',
+            'Guardas, câmaras e drones enchem a barra do olho. Se ela chegar ao fim, a cena repete-se do último ponto seguro.',
+            'Sai da vista deles e a barra desce. Debaixo dos toldos e das varandas, quem está em cima não te vê.',
+            'Cair em cima de um guarda deixa-o a ver estrelas durante uns segundos.',
+            'No cofre, carrega quando o ponteiro passar no verde, três vezes.',
+        ],
+        'modos': [('O filme', 'Cinco cenas seguidas. Podes parar e continuar depois, na cena onde ias. A dificuldade ajusta-se a ti, de Cadete até Lenda.')],
+        'saber': 'As casas de Alfama são as verdadeiras: a largura de cada uma, os becos e os nomes das ruas vêm do OpenStreetMap (© contribuidores do OpenStreetMap). A ourivesaria e a Cidade Lume são inventadas, e é tudo ficção.',
+        'controlos': [('Correr', 'setas, ou A e D', 'polegar esquerdo'), ('Saltar', 'Espaço', 'botão Saltar'), ('Corda', 'segurar Shift ou o rato', 'segurar o botão Corda'), ('Poder', 'E', 'botão do poder'), ('Pausa', 'Esc', 'botão de pausa')],
+    },
 ]
+
+VISIVEIS = [j for j in RAPIDOS if not j.get('oculto')]   # os que já estão publicados
 
 # As três bolas do logótipo e dos ícones: ficam sempre iguais, seja qual for a ordem dos jogos.
 # Os ícones do site saem de tools/icones/site/ com tools/icones.py. Ao mudá-los, subir este número: os navegadores guardam as imagens uma semana.
@@ -509,7 +529,7 @@ def pagina_rapido(j):
     regras = ''.join(f'<li>{e(x)}</li>' for x in j['regras'])
     modos = ''.join(f'<div class="caixa"><h3>{e(a)}</h3><p>{e(b)}</p></div>' for a, b in j['modos'])
     linhas = ''.join(f'<tr><td>{e(a)}</td><td>{e(b)}</td><td>{e(c)}</td></tr>' for a, b, c in j['controlos'])
-    outros = ''.join(cartao_rapido(o, r) for o in RAPIDOS if o is not j) + cartao(pai, r)
+    outros = ''.join(cartao_rapido(o, r) for o in VISIVEIS if o is not j) + cartao(pai, r)
     corpo = f"""<div class="w" style="--c:{j['cor']}">
 <div class="migalhas"><a href="{r}">Jogos</a> › {e(j['nome'])}</div>
 <section class="jogo-hero"><div>
@@ -589,8 +609,8 @@ SUBDOMINIOS = ['telhados', 'blocos', 'cartas', 'planetas', 'biberoes', 'azulejos
 
 # Ordem dos jogos em destaque no início. Os Jogos rápidos que aqui entram saem da secção de baixo, para não aparecerem duas vezes.
 TOPO = ['calor-invictus', 'telhados', 'skytravellers', 'human-kagoshico']
-DESTAQUE = [next(x for x in JOGOS + RAPIDOS if x['slug'] == k) for k in TOPO]
-RESTO = [x for x in RAPIDOS if x['slug'] not in TOPO]
+DESTAQUE = [next(x for x in JOGOS + VISIVEIS if x['slug'] == k) for k in TOPO]
+RESTO = [x for x in VISIVEIS if x['slug'] not in TOPO]
 
 
 def inicio():
@@ -603,7 +623,7 @@ def inicio():
   <p class="lead">{e(LEMA)} Todos abrem no navegador, e todos se podem instalar no telemóvel como uma app.</p>
   <p class="mut">O Calor Invictus e os Jogos rápidos falam {len(LINGUAS)} línguas: abrem na do teu aparelho ou, se não a tivermos, em inglês. O Skytravellers e o Human Kagoshico são em português.</p>
   <p class="mut" lang="en">Free browser games in {len(LINGUAS)} languages. Calor Invictus and the quick games open in your device's language, or in English.</p>
-  <ul class="pilulas"><li>Telemóvel e computador</li><li>{len(LINGUAS)} línguas</li><li>Sem descarregar nada</li><li>{len(JOGOS) + len(RAPIDOS)} jogos</li></ul>
+  <ul class="pilulas"><li>Telemóvel e computador</li><li>{len(LINGUAS)} línguas</li><li>Sem descarregar nada</li><li>{len(JOGOS) + len(VISIVEIS)} jogos</li></ul>
 </section>
 <div class="grelha dois">{''.join(cartao(j, '') if j in JOGOS else cartao_rapido(j, '', True) for j in DESTAQUE)}</div>
 <section id="rapidos" style="scroll-margin-top:80px"><h2>Jogos rápidos</h2><p class="mut texto">Partidas de poucos minutos, com um dedo só. A dificuldade ajusta-se a ti e há um desafio novo todos os dias.</p>
@@ -953,7 +973,7 @@ def main():
     escrever('avenca/index.html', avenca())
     escrever('rankings/index.html', rankings())
     escrever('404.html', nao_encontrada())
-    urls = [''] + [f'jogos/{j["slug"]}/' for j in JOGOS] + [f'{j["slug"]}/' for j in RAPIDOS] + ['aprender/', 'sobre/', 'contacto/', 'anunciar/', 'avenca/', 'rankings/', 'privacidade/']
+    urls = [''] + [f'jogos/{j["slug"]}/' for j in JOGOS] + [f'{j["slug"]}/' for j in VISIVEIS] + ['aprender/', 'sobre/', 'contacto/', 'anunciar/', 'avenca/', 'rankings/', 'privacidade/']
     escrever('sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
              ''.join(f'  <url><loc>{BASE}/{u}</loc><lastmod>{HOJE.isoformat()}</lastmod></url>\n' for u in urls) + '</urlset>\n')
     escrever('robots.txt', f'User-agent: *\nAllow: /\n\nSitemap: {BASE}/sitemap.xml\n')

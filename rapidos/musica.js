@@ -83,11 +83,18 @@ const MUSICA = (() => {
         notas(B, c, q, n => I.sino(n, t, .06, 2.4)) } },
     biberoes: { eco: [2, .45], comp: 6, v: 1.1, sec: () => NANA, bpm: (E, B) => 76 + 18 * E.aperto,
       toca(I, B, c, q, t, dt, E, volta) { const a = B.a[c], V = perto(a, 60, 3); if (q === 0) I.caixinha(V[0], t, .11); else if (q === 2 || q === 4) { I.caixinha(V[1], t, .05); I.caixinha(V[2], t + .012, .05) } notas(B, c, q, (n, d) => { I.caixinha(n + 12, t, .15); if (volta % 2 && d < 6) I.caixinha(perto(a, n + 3, 1)[0] + 12, t + dt, .04) }); if (q === 0 && c % 8 === 0) I.manto(perto(a, 48, 3), t, dt * 46, .006, 700) } },
+    // golpe: contrabaixo a andar, vassouras e guitarra em surdina; aperta com o alarme
+    golpe: { eco: [1.3, .4], comp: 8, v: 1, sec: () => NOITE, bpm: E => (E.cena === 2 || E.cena === 3 ? 132 : 112) * (1 + .14 * E.aperto),
+      toca(I, B, c, q, t, dt, E, volta) { const a = B.a[c], x = E.aperto, W = [baixo(a, 0, 40), perto(a, baixo(a, 0, 40) + 1, 3)[0], perto(a, baixo(a, 0, 40) + 4, 3)[1], baixo(a, 1, 40) - 1], swing = q % 2 ? dt * .22 : 0; t += swing;
+        if (q % 2 === 0) I.contra(W[q / 2], t, dt * 1.7, .4); if (q % 4 === 2) { I.palma(t, .045 + .04 * x); I.chia(t, .05, 7200, .05, 'highpass', .7, .2, .1) } else I.chia(t, q % 2 ? .016 : .03, 5200, .09, 'bandpass', .5, .25, .2);
+        if (q === 3 || q === 6) perto(a, 55, 3).forEach((m, i) => I.viola(m, t + i * .006, .085, dt * .5)); if (E.cena === 4) { if (q % 2 === 0) I.gota(perto(a, 76, 4)[(q / 2 + c) % 4], t, .05, (q - 3) * .12); if (q === 0) I.manto(perto(a, 52, 3), t, dt * 8, .03, 900) }
+        if (volta % 2 || x > .45) notas(B, c, q, (n, d) => I.guitarra(n - (volta % 4 === 1 ? 12 : 0), t, d * dt, .2)); if (x > .35 && q % 2 === 0) I.adufe(t, .08 + .2 * x); if (x > .7) I.bombo(t, q % 4 ? .12 : .3); if (c % 4 === 3 && q === 7) I.sino(baixo(a, 0, 76), t, .03, 1.6) } },
     azulejos: { eco: [1.1, .35], comp: 4, v: .95, sec: () => MARCHA, bpm: E => 112 * (1 + .28 * E.aperto),
       toca(I, B, c, q, t, dt, E, volta) { const a = B.a[c]; if (q % 2 === 0) { I.tuba(baixo(a, q === 2, 36), t, dt * 1.1, .26); I.bombo(t, q ? .25 : .42) } else { perto(a, 57, 3).forEach(m => I.acordeao(m, t, dt * .42, .02)); I.caixa(t, .1) }
         if (c % 4 === 3 && q > 1 || E.aperto > .5) I.caixa(t + dt / 2, .055); if (q === 0 && c % 8 === 0) I.chia(t, .09, 5200, .9, 'highpass', .5, .2, .3);
         if (volta % 3 === 1 && c < 8) notas(B, c, q, (n, d) => I.guitarra(n, t, d * dt, .24)); else notas(B, c, q, (n, d) => { I.acordeao(n, t, d * dt * .88, .052); if (volta % 2) I.acordeao(perto(a, n - 9, 1)[0], t, d * dt * .88, .022) }) } },
   };
+  const NOITE = { a: acs('Em Em Am Em Em C B7 B7'), m: mel('E5:1 r:1 G5:1 A5:1 Bb5:1 A5:1 G5:2|E5:1 r:2 D5:1 E5:4|A4:1 r:1 C5:1 D5:1 Eb5:1 D5:1 C5:2|B4:1 r:2 A4:1 B4:4|E5:1 r:1 G5:1 A5:1 Bb5:1 B5:1 D6:2|C6:1 B5:1 G5:2 E5:4|D#5:1 r:1 F#5:1 A5:1 C6:1 B5:1 A5:2|F#5:1 D#5:1 B4:2 r:4') };
   const TASCA = { a: acs('G G Em Em Am Am D7 D7 G B7 Em C Am D7 G G'), m: mel('D5:2 B4:4|D5:1 E5:1 D5:4|G5:2 E5:4|F#5:1 E5:1 B4:4|C5:2 E5:4|D5:1 C5:1 A4:4|F#4:2 A4:2 C5:2|B4:1 A4:5|B4:2 D5:4|D#5:2 F#5:4|G5:2 F#5:1 E5:3|E5:2 G5:4|C5:2 E5:2 D5:2|C5:2 A4:2 F#4:2|G4:6|r:6') };
   const PORAO = { a: acs('Dm9 Bbmaj7 Fmaj7 Cadd9 Dm9 Bbmaj7 Gm7 Am7'), m: mel('r:2 A5:6|F5:4 E5:4|D5:8|r:4 C5:4|A5:6 G5:2|E5:8|r:2 D5:2 G5:4|E5:8|r:2 A5:4 C6:2|A5:8|F5:4 D5:4|r:8|G5:4 Bb5:4|A5:2 F5:6|E5:8|r:8') };
   const CHUVA = { a: acs('Amaj7 E F#m7 Dmaj7 Amaj7 C#m7 Bm7 E7'), m: mel('E6:4 C#6:4|r:8|B5:4 G#5:4|r:8|A5:4 C#6:4|E6:2 C#6:6|A5:4 F#5:4|r:8|E6:4 G#5:4|r:8|G#5:4 B5:4|E6:8|D6:4 B5:4|A5:2 F#5:6|G#5:4 B5:4|r:8') };
