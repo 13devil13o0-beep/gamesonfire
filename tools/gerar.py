@@ -359,7 +359,7 @@ nav.m a:hover,nav.m a[aria-current]{color:var(--ink);background:var(--leve)}
 @media(max-width:560px){header.top .w{gap:4px;padding-left:14px;padding-right:14px}.marca{display:grid;grid-template-columns:auto auto;gap:3px 8px;align-content:center;font-size:17px;padding:0 8px;margin-left:-9px}.marca i{grid-area:1/1;margin-left:.78em}.marca i b{width:7px;height:7px}.marca span{grid-area:2/1;line-height:1.1}.marca svg{grid-area:1/2/3/3;align-self:center}nav.m a{padding:8px 7px}}
 @media(max-width:430px){nav.m a.ini[aria-current],nav.m a.ini:not([aria-current])~a{display:none}}
 .pod{display:none}
-@media(max-width:345px){h1{font-size:30px!important;overflow-wrap:break-word}.jogo-hero>*{min-width:0}nav.m a{padding:8px 3px}nav.m a.rk{display:grid;place-items:center;width:42px;height:40px;padding:0}.pod{display:block;width:32px;height:22px}nav.m a.rk span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}
+@media(max-width:345px){h1{font-size:30px}.ficha dd{overflow-wrap:anywhere}nav.m a{padding:8px 3px}nav.m a.rk{display:grid;place-items:center;width:42px;height:40px;padding:0}.pod{display:block;width:32px;height:22px}nav.m a.rk span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}
 h1,h2,h3{line-height:1.15;letter-spacing:-.02em;margin:0 0 .4em}
 h1{font-size:clamp(34px,6vw,58px);font-weight:850}h2{font-size:clamp(26px,3.6vw,36px);font-weight:800}h3{font-size:20px}
 p{margin:0 0 1em}.mut{color:var(--mut)}
