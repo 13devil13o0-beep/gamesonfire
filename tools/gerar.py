@@ -123,9 +123,10 @@ JOGOS = [
         'genero': 'Duelo para amigos', 'estado': 'Novo', 'idade': 'Maiores de 16 anos',
         'preco': 'Grátis, sem conta',
         'resumo': 'Um duelo do faroeste para jogar à mesa com os amigos. Quando a lanterna acende, ganha quem sacar mais depressa, '
-                  'e quem perde aparece no cartaz de procurado: é quem vai à caixa pagar a rodada.',
+                  'e quem perde aparece no cartaz «Já foste! Vai na caixa»: é quem paga a rodada.',
         'texto': [
-            'No Last Round, o dedo espera no coldre enquanto os dois pistoleiros se olham nos olhos. A lanterna acende quando lhe apetece, e ninguém sabe quando. '
+            'Antes do duelo, cada um vê o cartaz de procurado do rival, com a arma que calhou aos dois: são seis, todas do tempo do faroeste, e cada jogo novo traz outra. '
+            'Depois, o dedo espera no coldre enquanto os dois pistoleiros se olham nos olhos. A lanterna acende quando lhe apetece, e ninguém sabe quando. '
             'A partir daí, cada mira do teu padrão é um momento do duelo: abrir o coldre, agarrar, sacar, erguer e apontar. Levantas o dedo, e o tiro sai.',
             'Cada jogador tem o seu padrão, sorteado ou inventado por ele, e todos têm a mesma dificuldade: o mesmo número de pontos, de curvas e de diagonais. '
             'Se os dois dispararem quase ao mesmo tempo, as balas batem uma na outra e repete-se. Quem sacar antes da luz fica de cuecas, '
@@ -139,7 +140,7 @@ JOGOS = [
             ('Salas até 6', 'Apontam a câmara ao código QR e entram, sem instalar nada.'),
             ('Justo para todos', 'Padrões de igual dificuldade, e cada tempo conta desde a luz no próprio ecrã.'),
             ('Alvo no chapéu', 'Morte súbita, melhor de 3, melhor de 5 ou livre até 15 duelos.'),
-            ('Cartaz de procurado', 'Uma imagem com quem paga, pronta a mandar ao grupo.'),
+            ('Cartazes de época', 'O de procurado, antes do duelo, e o «Já foste!», pronto a mandar ao grupo.'),
             ('Em 15 línguas', 'Português, inglês, espanhol, francês e mais onze.'),
         ],
         'controlos': [
@@ -150,7 +151,7 @@ JOGOS = [
         ],
         'galeria': [('img/last-round-luz.jpg', 'A luz acendeu: cada mira acertada é um movimento do pistoleiro'),
                     ('img/last-round-olhos.jpg', 'À espera da luz, olhos nos olhos'),
-                    ('img/last-round-cartaz.jpg', 'O cartaz de quem paga a rodada')],
+                    ('img/last-round-cartaz.jpg', 'Antes do duelo, o cartaz do rival; no fim, o de quem paga a rodada')],
         'privacidade': None,
         'notas': 'Joga-se sem conta, e as tuas escolhas ficam no teu aparelho. Nas salas com amigos, o nome que escreveres e os disparos passam pelo nosso servidor só durante o jogo. '
                  'O jogo não mede se alguém está em condições de conduzir: quem bebeu não conduz.',
