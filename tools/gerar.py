@@ -993,7 +993,7 @@ def imagens():
     c.set_font_size(32); linhas = ['']
     for j in JOGOS:
         t = (linhas[-1] + ' · ' if linhas[-1] else '') + j['nome']
-        if c.text_extents(t).width > W - 160: linhas.append(j['nome'])
+        if c.text_extents(t)[2] > W - 160: linhas.append(j['nome'])
         else: linhas[-1] = t
     for k, t in enumerate(linhas): c.move_to(80, 458 + k * 42); c.show_text(t)
     c.set_font_size(30); c.set_source_rgb(1, .69, .18); c.move_to(80, 560); c.show_text(BASE.replace('https://', ''))
