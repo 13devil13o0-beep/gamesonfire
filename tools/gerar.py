@@ -773,7 +773,7 @@ def pagina_jogo(j):
     <li>Abre <a href="{j['url']}">{e(j['url'].replace('https://', ''))}</a> no navegador do telemóvel.</li>
     <li><b>Android:</b> escolhe «Instalar e jogar» à entrada. <b>iPhone:</b> no Safari, toca em Partilhar e em «Adicionar ao ecrã principal».</li>
     <li>O ícone fica no ecrã e o jogo abre em ecrã inteiro, como uma app.</li></ol></div>
-  <div><h2>Idade e privacidade</h2><p class="mut">{e(j['idade'])}. {e(j['notas'])}{legal}</p></div>
+  {'<div><h2>Tens um café ou um bar?</h2><p class="mut">Imprime o cartaz «Procuram-se pistoleiros» em A4, com o nome da tua casa, e põe-no ao balcão. Quem apontar a câmara entra no Saloon: grátis, sem instalar nada.</p><p><a class="bt p" href="https://lastround.gamesonfire.net/?cartaz=cafe" rel="noopener">Imprimir o cartaz</a></p></div>' if j['slug'] == 'last-round' else ''}<div><h2>Idade e privacidade</h2><p class="mut">{e(j['idade'])}. {e(j['notas'])}{legal}</p></div>
 </div></section>
 <section class="b"><div class="w">{espaco('jogos', r)}<h2>Outros jogos</h2><div class="grelha">{outros}</div></div></section>"""
     ld = {"@context": "https://schema.org", "@type": "VideoGame", "name": j['nome'], "url": j['url'],
