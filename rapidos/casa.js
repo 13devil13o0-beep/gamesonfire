@@ -21,7 +21,7 @@ const CASA = (() => {
   // chegada: só aceita o progresso se aqui ainda não houver nenhum, e só chaves deste jogo
   if (propria && L.hash.startsWith('#p=')) { const [p, resto] = L.hash.slice(3).split(/~(.*)/s); try { if (p && p.length < 800000 && !progresso()) { const o = JSON.parse(decodeURIComponent(escape(atob(p.replace(/-/g, '+').replace(/_/g, '/'))))); for (const k of Object.keys(o)) if (minhas(k) && typeof o[k] === 'string') { if (k !== 'gof-tema') JSON.parse(o[k]); localStorage.setItem(k, o[k]) } const t = localStorage.getItem('gof-tema'); if (t === 'claro' || t === 'escuro') R.dataset.tema = t } } catch (e) {} try { history.replaceState(null, '', L.pathname + L.search + (resto ? '#' + resto : '')) } catch (e) {} }
   // manifesto: o do jogo na casa dele, o do site em gamesonfire.net
-  const m = document.createElement('link'); m.rel = 'manifest'; m.href = propria ? `/${slug}/app.webmanifest` : '/manifest.webmanifest'; document.head.append(m);
+  if (!document.querySelector('link[rel=manifest]')) { const m = document.createElement('link'); m.rel = 'manifest'; m.href = propria ? `/${slug}/app.webmanifest` : '/manifest.webmanifest'; document.head.append(m) }
   // ---- instalar. O botão está sempre à vista enquanto o jogo não estiver instalado: ou o navegador instala, ou mostram-se os passos dele
   const UA = navigator.userAgent, ios = /iphone|ipad|ipod/i.test(UA) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1), android = /android/i.test(UA), sitio = propria ? L.hostname : slug + '.' + DOM,
     // aberto a partir do site instalado: a janela ainda não é a do navegador, e só lá se instala
@@ -33,22 +33,24 @@ const CASA = (() => {
     : $t`<ol><li>Toca nos <b>três pontos ⋮</b> em cima, à direita</li><li>Escolhe <b>Instalar app</b> (ou <b>Adicionar ao ecrã principal</b> → <b>Instalar</b>)</li></ol>`;
   // ---- cartão de entrada, a regra de todos os jogos: no site escolhe-se o jogo; aqui, «Instalar» (se ainda não estiver instalado) ou «Jogar»;
   // a seguir abre o cartão de início do jogo. Quem já entra pela app do jogo, ou por um desafio de um amigo, passa logo à frente.
-  let pn = null, tem = false, quer = false, veio = 0, falha = '', espera = 0;
-  // o Chrome e os da família dele só deixam instalar depois de um toque e de cerca de 30 segundos no jogo: até lá espera-se, em vez de dar a instalação por falhada
-  const DEMORA = 36000, capaz = 'onbeforeinstallprompt' in window && !ios && !/FBAN|FBAV|Instagram|; wv\)|WhatsApp|Snapchat|TikTok|musical_ly/i.test(UA);
+  let pn = null, tem = false, quer = false, veio = 0, falha = '';
+  // Instalar faz o mesmo que no Calor, no Skytravellers e no Kagoshico: o pedido do navegador, se já veio; senão a instalação direta; senão os passos, logo, sem esperas.
+  // Aberto a partir do site instalado, num Android, o jogo vem numa janela presa a essa app, onde não se instala: aí passa-se para o Chrome.
+  let doSite = /[?&]site=1/.test(L.search); try { doSite = doSite || sessionStorage.getItem('gof-site') === '1' } catch (e) {}
+  const presa = android && propria && !naApp && !/SamsungBrowser|Firefox/i.test(UA) && (doSite || /^android-app:/.test(document.referrer)), chrome = () => { const u = new URL(url(slug)); L.href = `intent://${u.host}${u.pathname}?instalar=app#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url=${encodeURIComponent(u.href + '?instalar=app')};end` };
   // uma linha pequena com o estado, para quem pedir ajuda: versão do navegador, janela, pedido, instalado, falha
   const codigo = () => [(UA.match(/SamsungBrowser\/\d+|Edg\w*\/\d+|Firefox\/\d+|Chrome\/\d+|Version\/\d+/) || ['?'])[0], android ? 'A' : ios ? 'i' : 'PC', noSite ? 'site' : naApp ? 'janela' : 'sep', 'p' + veio, 'i' + +tem, 's' + +!!(navigator.serviceWorker && navigator.serviceWorker.controller), falha].filter(Boolean).join(' · ');
   const pinta = () => { if (!pn) return; const c = pn.querySelector('.ins'), b = pn.querySelector('#bInst'); b.hidden = tem; b.classList.toggle('p', !tem); pn.querySelector('#bJogar').classList.toggle('p', tem);
-    c.innerHTML = tem ? `<b>${$t`Jogo instalado!`}</b>` + $t`<p>Abre-o pelo ícone, no ecrã principal ou na lista de apps. Assim não aparece a barra do navegador.</p>` : !quer || C.pedido ? '' : performance.now() < espera ? '<div class="anda"></div>' + (capaz ? $t`<p>O teu navegador só deixa instalar depois de uns segundos no jogo. Podes já jogar: o botão para instalar aparece no início, assim que estiver pronto.</p>` : '') : passos() + `<small>${codigo()}</small>` + (noSite ? `<a class="bt" target="_blank" rel="noopener" href="${url(slug)}?instalar=app">${sitio}</a>` : '') };
+    c.innerHTML = tem ? `<b>${$t`Jogo instalado!`}</b>` + $t`<p>Abre-o pelo ícone, no ecrã principal ou na lista de apps. Assim não aparece a barra do navegador.</p>` : !quer || C.pedido ? '' : passos() + `<small>${codigo()}</small>` + (noSite ? `<a class="bt" target="_blank" rel="noopener" href="${url(slug)}?instalar=app">${sitio}</a>` : '') };
   // pediu para instalar e entretanto foi jogar: o botão fica à espera dele no cartão de início
   const lembra = () => { const v = document.getElementById('bInst2'); if (v) v.remove(); const p = document.getElementById('pIni'); if (!quer || tem || pn || !C.pedido || !p) return; const b = document.createElement('button'); b.id = 'bInst2'; b.type = 'button'; b.className = 'bt inst p'; b.innerHTML = `<span>${$t`Já podes instalar`}</span><small>${$t`ícone de acesso direto e rápido na próxima vez`}</small>`; b.onclick = pede; (p.querySelector('.cx') || p).append(b) };
   const segue = () => { if (pn) pn.remove(); pn = null; try { sessionStorage.setItem('gof-entrou', slug) } catch (e) {} lembra() };
-  const pede = async () => { const p = C.pedido; if (!p) return; C.pedido = null; let r = null; try { p.prompt(); r = (await p.userChoice).outcome } catch (e) { falha = e.name || 'erro' } quer = !!falha; espera = 0; if (r === 'accepted') { tem = true; if (pn) segue(); else lembra(); GOF.toast($t`Jogo instalado!`) } else { pinta(); lembra() } };
-  const passo = () => { const d = ios ? 0 : capaz && !falha ? DEMORA : falha ? 0 : 4500; quer = true; espera = performance.now() + d; pinta(); setTimeout(pinta, d + 50) };
+  const pede = async () => { const p = C.pedido; if (!p) return; C.pedido = null; let r = null; try { p.prompt(); r = (await p.userChoice).outcome } catch (e) { falha = e.name || 'erro' } quer = !!falha; if (r === 'accepted') { tem = true; if (pn) segue(); else lembra(); GOF.toast($t`Jogo instalado!`) } else { pinta(); lembra() } };
+  const passo = () => { quer = true; pinta() };
   const instala = () => { if (C.pedido) return pede(); if (noSite && !ios) { const a = document.createElement('a'); a.href = url(slug) + '?instalar=app'; a.target = '_blank'; a.rel = 'noopener'; return a.click() }
     // no computador, o Chrome e o Edge recentes instalam a página onde se está, mesmo sem terem feito o pedido
     if (propria && navigator.install && navigator.userActivation && navigator.userActivation.isActive) return navigator.install().then(() => { tem = true; segue(); GOF.toast($t`Jogo instalado!`) }, e => { if (e.name !== 'AbortError') { falha = e.name; passo() } });
-    passo() };
+    if (presa) return chrome(); passo() };
   addEventListener('beforeinstallprompt', e => { if (!propria) return; e.preventDefault(); C.pedido = e; veio++; tem = false; pinta(); lembra(); if (quer && pn && navigator.userActivation && navigator.userActivation.isActive) pede() }); addEventListener('appinstalled', () => { if (!propria) return; C.pedido = null; tem = true; pinta(); lembra() });
   if (propria && navigator.getInstalledRelatedApps) navigator.getInstalledRelatedApps().then(a => { if (a.length && !C.pedido) { tem = true; pinta() } }).catch(() => {});
   // chama-se depois de montado o cartão de início (#pIni), de onde vêm o nome e a frase do jogo
