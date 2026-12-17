@@ -413,6 +413,7 @@ p{margin:0 0 1em}.mut{color:var(--mut)}
 .cartao .capa{aspect-ratio:1200/630;object-fit:cover;width:100%;height:auto;border-bottom:1px solid var(--line)}
 .cartao .corpo{padding:18px 18px 20px;display:flex;flex-direction:column;gap:8px;flex:1}
 .cartao .cab{display:flex;align-items:center;gap:12px}.cartao .cab img{width:46px;height:46px;border-radius:12px}
+.vivo{margin:0;font-weight:700;font-size:15px;color:color-mix(in srgb,#2f9e44 70%,var(--tinta))}.vivo::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;background:#40c057;margin-right:8px}
 .cartao h3{margin:0}.cartao .gen{font-size:13px;color:var(--ct);font-weight:700;text-transform:uppercase;letter-spacing:.06em}
 .cartao .acoes{display:flex;flex-wrap:wrap;gap:10px;margin-top:auto;padding-top:8px}.cartao .abre{color:inherit;text-decoration:none}.cartao .abre::after{content:"";position:absolute;inset:0;z-index:1;border-radius:inherit}.cartao .abre:focus-visible{outline:0}.cartao:has(.abre:focus-visible){outline:3px solid var(--ct);outline-offset:3px}.cartao:active{transform:scale(.985)}.cartao .mais{position:relative;z-index:2;color:var(--mut);font-size:15px;padding:10px 12px 10px 0;margin:-6px 0 -8px}.cartao .etq.tem{left:auto;right:14px}
 .etq{position:absolute;top:12px;left:12px;background:var(--etq);border:1px solid var(--c);color:var(--ink);font-size:13px;font-weight:700;padding:4px 10px;border-radius:999px}
@@ -551,6 +552,8 @@ if(L.length&&navigator.getInstalledRelatedApps)navigator.getInstalledRelatedApps
 </script>
 <script>
 // Volta a abrir a mensagem de consentimento da Google (só existe depois de o AdSense a carregar).
+{{// Last Round: só diz que há gente à espera quando há mesmo
+const V=document.querySelectorAll('[data-saloon]');if(V.length)fetch('https://salas.gamesonfire.net/lr/porta').then(r=>r.json()).then(d=>{{if(d.n>0)for(const v of V){{v.textContent=d.n===1?'1 pistoleiro à espera no Saloon':d.n+' pistoleiros à espera no Saloon';v.hidden=false}}}}).catch(()=>{{}})}}
 {{const b=document.getElementById('privAds');window.googlefc=window.googlefc||{{}};googlefc.callbackQueue=googlefc.callbackQueue||[];
 googlefc.callbackQueue.push({{CONSENT_API_READY:()=>{{b.hidden=false}}}});b.onclick=()=>{{try{{googlefc.showRevocationMessage()}}catch(e){{}}}}}}
 </script>
@@ -586,7 +589,7 @@ def cartao(j, r):
   <img class="capa" src="{r}{j['capa']}" alt="" loading="lazy" width="1200" height="630">
   <div class="corpo">
     <div class="cab"><img src="{r}{j['icone']}" alt="" width="46" height="46"><div><div class="gen">{e(j['genero'])}</div><h3><a class="abre" data-jogo="{j['url']}" href="{j['url']}/" rel="noopener">{e(j['nome'])}</a></h3></div></div>
-    <p class="mut" style="margin:0">{e(j['lema'])}</p>
+    <p class="mut" style="margin:0">{e(j['lema'])}</p>{'<p class="vivo" data-saloon hidden></p>' if j['slug'] == 'last-round' else ''}
     <ul class="pilulas" style="margin:4px 0 0"><li>{e(linguas(j))}</li><li>{e(j['preco'])}</li><li>{e(j['idade'])}</li></ul>
     <div class="acoes"><a class="mais" href="{r}jogos/{j['slug']}/">Saber mais</a></div>
   </div>
@@ -939,7 +942,7 @@ def privacidade():
 <ul>
 <li><b>Calor Invictus</b>: <a href="https://calor.gamesonfire.net/privacidade.html">política de privacidade</a>.</li>
 <li><b>Bellathor</b>: sem conta; o progresso fica no teu navegador. Nas salas com amigos, o nome que escreveres, o aspeto do teu herói e os movimentos passam pelo nosso servidor (Cloudflare) para chegarem aos outros jogadores, e são apagados quando a sala fica vazia.</li>
-<li><b>Last Round</b>: sem conta; as tuas escolhas ficam no teu navegador. Nas salas com amigos, o nome que escreveres, a personagem e os disparos passam pelo nosso servidor (Cloudflare) para chegarem aos outros jogadores, e são apagados quando a sala fica vazia. Se quiseres, a câmara tira uma foto e três expressões curtas para os cartazes e os duelos: só liga quando a pedires, não grava som, e as imagens ficam no teu aparelho e apagam-se quando fechas o jogo. Numa sala, só passam pelo nosso servidor para quem já jogou contigo e também mostra a sua cara, e não ficam lá guardadas. Quem as vê pode guardá-las, por isso mostra-as só a quem conheces; se fores menor, pede primeiro a quem toma conta de ti.</li>
+<li><b>Last Round</b>: sem conta; as tuas escolhas ficam no teu navegador. Nas salas com amigos, o nome que escreveres, a personagem e os disparos passam pelo nosso servidor (Cloudflare) para chegarem aos outros jogadores, e são apagados quando a sala fica vazia. No Saloon aberto, onde se joga com quem aparecer, não há nomes, conversa livre, voz nem câmara: só a personagem e frases prontas. Se quiseres, a câmara tira uma foto e três expressões curtas para os cartazes e os duelos: só liga quando a pedires, não grava som, e as imagens ficam no teu aparelho e apagam-se quando fechas o jogo. Numa sala, só passam pelo nosso servidor para quem já jogou contigo e também mostra a sua cara, e não ficam lá guardadas. Quem as vê pode guardá-las, por isso mostra-as só a quem conheces; se fores menor, pede primeiro a quem toma conta de ti.</li>
 <li><b>Skytravellers</b>: sem conta; o progresso fica no teu navegador. As fotografias do céu carregam da Wikimedia Commons.</li>
 <li><b>Human Kagoshico</b>: <a href="https://kagoshico.gamesonfire.net/privacidade.html">política de privacidade</a>.</li>
 </ul>
