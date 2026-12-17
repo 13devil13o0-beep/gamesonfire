@@ -300,5 +300,7 @@
  "Não deu para copiar. Seleciona o link e copia-o.": "Kopiëren lukte niet. Selecteer de link en kopieer hem.",
  "Aponta a câmara para abrir": "Richt je camera om te openen",
  "Enviar": "Versturen",
- "Joga no telemóvel": "Speel op je telefoon"
+ "Joga no telemóvel": "Speel op je telefoon",
+ "<p>O teu navegador só deixa instalar depois de uns segundos no jogo. Podes já jogar: o botão para instalar aparece no início, assim que estiver pronto.</p>": "<p>Je browser laat pas installeren na een paar seconden in het spel. Je kunt al spelen: de installatieknop verschijnt op het startscherm zodra het kan.</p>",
+ "Já podes instalar": "Klaar om te installeren"
 }

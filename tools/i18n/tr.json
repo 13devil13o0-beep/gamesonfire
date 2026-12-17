@@ -300,5 +300,7 @@
  "Não deu para copiar. Seleciona o link e copia-o.": "Kopyalanamadı. Bağlantıyı seçip kopyala.",
  "Aponta a câmara para abrir": "Açmak için kamerayı tut",
  "Enviar": "Gönder",
- "Joga no telemóvel": "Telefonda oyna"
+ "Joga no telemóvel": "Telefonda oyna",
+ "<p>O teu navegador só deixa instalar depois de uns segundos no jogo. Podes já jogar: o botão para instalar aparece no início, assim que estiver pronto.</p>": "<p>Tarayıcın yüklemeye ancak oyunda birkaç saniye geçtikten sonra izin veriyor. Şimdiden oynayabilirsin: hazır olunca yükleme düğmesi başlangıçta görünecek.</p>",
+ "Já podes instalar": "Artık yükleyebilirsin"
 }

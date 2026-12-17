@@ -584,7 +584,7 @@ def casa(j):
 
 
 def cartao(j, r):
-    return f"""<article class="cartao" style="--c:{j['cor']}">
+    return f"""<article class="cartao" data-s="{j['slug']}" style="--c:{j['cor']}">
   <span class="etq">{e(j['estado'])}</span>
   <img class="capa" src="{r}{j['capa']}" alt="" loading="lazy" width="1200" height="630">
   <div class="corpo">
@@ -599,7 +599,7 @@ def cartao(j, r):
 def cartao_rapido(j, r, destaque=False):
     etq = '<span class="etq">Novo</span>' if destaque else ''
     pil = '<ul class="pilulas" style="margin:4px 0 0"><li>' + linguas(j) + '</li><li>Grátis, sem conta</li><li>Para todas as idades</li></ul>' if destaque else ''
-    return f"""<article class="cartao" style="--c:{j['cor']}">{etq}
+    return f"""<article class="cartao" data-s="{j['slug']}" style="--c:{j['cor']}">{etq}
   <img class="capa" src="{r}{j['capa']}" alt="" loading="lazy" width="1200" height="630">
   <div class="corpo"><div><div class="gen">{e(j['genero'])}</div><h3><a class="abre" data-jogo="{casa(j)}" href="{r}{j['slug']}/jogar/">{e(j['nome'])}</a></h3></div>
     <p class="mut" style="margin:0">{e(j['lema'])}</p>
@@ -709,9 +709,13 @@ def inicio():
   <p class="mut" lang="en">Free browser games in {len(LINGUAS)} languages. Calor Invictus, Bellathor, Last Round and the quick games open in your device's language, or in English.</p>
   <ul class="pilulas"><li>Telemóvel e computador</li><li>{len(LINGUAS)} línguas</li><li>Sem descarregar nada</li><li>{len(JOGOS) + len(VISIVEIS)} jogos</li></ul>
 </section>
-<div class="grelha dois">{''.join(cartao(j, '') if j in JOGOS else cartao_rapido(j, '', True) for j in DESTAQUE)}</div>
+<div class="grelha dois" data-ordem>{''.join(cartao(j, '') if j in JOGOS else cartao_rapido(j, '', True) for j in DESTAQUE)}</div>
 <section id="rapidos" style="scroll-margin-top:80px"><h2>Jogos rápidos</h2><p class="mut texto">Partidas de poucos minutos, com um dedo só. A dificuldade ajusta-se a ti e há um desafio novo todos os dias.</p>
-<div class="grelha">{''.join(cartao_rapido(j, '') for j in RESTO)}</div></section>
+<div class="grelha" data-ordem>{''.join(cartao_rapido(j, '') for j in RESTO)}</div></section>
+<script>/* dos mais para os menos jogados nos últimos 30 dias. Usa logo a ordem da última visita; a nova só mexe nos cartões se ainda estiverem por ver */
+{{const K='gof-ordem',G=[...document.querySelectorAll('[data-ordem]')],poe=L=>{{for(const g of G){{const A=[...g.children],p=a=>{{const i=L.indexOf(a.dataset.s);return i<0?99:i}};A.map((a,i)=>[p(a),i,a]).sort((x,y)=>x[0]-y[0]||x[1]-y[1]).forEach(x=>g.append(x[2]))}}}};
+let a='';try{{a=localStorage.getItem(K)||'';if(a)poe(a.split(','))}}catch(e){{}}
+fetch('https://salas.gamesonfire.net/jogos/top').then(r=>r.json()).then(d=>{{const L=d.jogos.map(x=>x.j),n=L.join();if(!n||n===a)return;try{{localStorage.setItem(K,n)}}catch(e){{}}if(!a||scrollY<80&&performance.now()<2500)poe(L)}}).catch(()=>{{}})}}</script>
 {espaco('inicio', '')}
 </div>
 <section class="b"><div class="w" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:34px;align-items:start">
@@ -905,6 +909,9 @@ def rankings():
 <h1>Rankings</h1>
 <p class="lead">Os melhores jogadores de cada jogo. Só aparece o nome de jogador, e os pontos ganham-se a jogar: pagar nunca entra nestas contas.</p>
 </section>
+<section id="jogados" style="padding:10px 0 30px;--c:#ffb02e" hidden><h2>Os mais jogados</h2>
+<p class="mut texto">A ordem dos últimos 30 dias, e também a ordem dos jogos na página inicial. Conta uma partida por visita, depois de 20 segundos a jogar.</p>
+<ol class="rank" id="rkJogos"></ol></section>
 <section style="padding:10px 0 30px;--c:#ff4fa3"><h2>Calor Invictus · quem concluiu o jogo mais vezes</h2>
 <p class="mut texto">Conclui o jogo quem leva a casa do Estúdio até ao Palacete e chega aos 300 000 pontos. Em caso de empate, ganha quem precisou de menos tempo de jogo ativo.</p>
 <ol class="rank" id="rkConcl"><li class="mut">A carregar…</li></ol></section>
@@ -924,6 +931,8 @@ const MOD={{estudio:'Estúdio',t1:'T1',t2:'T2',t3:'T3',palacete:'Palacete'}};
 function encher(id,url,linha,vazio){{const ol=document.getElementById(id);
   fetch('{CONTAS}'+url).then(r=>r.json()).then(d=>{{const L=d.ranking||[];ol.innerHTML=L.length?L.map(linha).join(''):'<li class="mut">'+vazio+'</li>'}})
   .catch(()=>{{ol.innerHTML='<li class="mut">Não foi possível carregar agora. Tenta mais tarde.</li>'}})}}
+const NJ={json.dumps({x['slug']: x['nome'] for x in JOGOS + VISIVEIS}, ensure_ascii=False)};
+fetch('https://salas.gamesonfire.net/jogos/top').then(r=>r.json()).then(d=>{{const L=d.jogos.filter(x=>NJ[x.j]);if(!L.length)return;document.getElementById('rkJogos').innerHTML=L.map(x=>'<li><b>'+NJ[x.j]+'</b><span>'+fmt(x.n)+(x.n===1?' partida':' partidas')+'</span></li>').join('');document.getElementById('jogados').hidden=false}}).catch(()=>{{}});
 encher('rkConcl','/casas/conclusoes',r=>'<li><b>'+esc(r.nome)+'</b><span>'+r.vezes+(r.vezes>1?' vezes':' vez')+' · melhor tempo '+hm(r.melhor)+'</span></li>','Ainda ninguém concluiu o jogo. Pode ser o teu nome o primeiro.');
 encher('rkCasas','/casas/ranking',r=>'<li><b>'+esc(r.nome)+'</b><span>'+(MOD[r.modelo]||'')+' · '+fmt(r.valor)+' pontos</span></li>','Ainda não há casas.');}}
 </script>"""
@@ -936,7 +945,7 @@ def privacidade():
 </section>
 <p class="mut">Versão de {HOJE.day} de dezembro de {HOJE.year}.</p>
 <h2>O que este site guarda</h2>
-<p>Nós não guardamos nada sobre ti. Os Jogos rápidos, que se jogam aqui, guardam o progresso, o nível e os recordes só no teu navegador: não os recebemos. Nos Telhados podes desafiar um amigo com um link: leva o nome que escreveres e a tua corrida, vai só para quem o enviares, e nós não o recebemos. As páginas são ficheiros estáticos, servidos pela Cloudflare (Cloudflare Pages). Como qualquer servidor, a Cloudflare trata o endereço IP e os dados técnicos do pedido para entregar a página e proteger o serviço contra abusos; não os usamos para mais nada.</p>
+<p>Nós não guardamos nada sobre ti. Contamos quantas partidas tem cada jogo por dia, para os pôr por ordem: é só um número, sem saber de quem. Os Jogos rápidos, que se jogam aqui, guardam o progresso, o nível e os recordes só no teu navegador: não os recebemos. Nos Telhados podes desafiar um amigo com um link: leva o nome que escreveres e a tua corrida, vai só para quem o enviares, e nós não o recebemos. As páginas são ficheiros estáticos, servidos pela Cloudflare (Cloudflare Pages). Como qualquer servidor, a Cloudflare trata o endereço IP e os dados técnicos do pedido para entregar a página e proteger o serviço contra abusos; não os usamos para mais nada.</p>
 <h2>Os jogos</h2>
 <p>Cada jogo abre no seu próprio endereço e tem a sua política de privacidade, que é a que conta quando estás a jogar:</p>
 <ul>

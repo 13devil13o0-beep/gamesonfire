@@ -300,5 +300,7 @@
  "Não deu para copiar. Seleciona o link e copia-o.": "Gagal menyalin. Pilih tautannya lalu salin.",
  "Aponta a câmara para abrir": "Arahkan kamera untuk membuka",
  "Enviar": "Kirim",
- "Joga no telemóvel": "Main di ponsel"
+ "Joga no telemóvel": "Main di ponsel",
+ "<p>O teu navegador só deixa instalar depois de uns segundos no jogo. Podes já jogar: o botão para instalar aparece no início, assim que estiver pronto.</p>": "<p>Browser-mu baru mengizinkan pemasangan setelah beberapa detik di dalam game. Kamu sudah bisa bermain: tombol pasang akan muncul di layar awal begitu siap.</p>",
+ "Já podes instalar": "Siap dipasang"
 }

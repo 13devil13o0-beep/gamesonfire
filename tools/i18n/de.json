@@ -300,5 +300,7 @@
  "Não deu para copiar. Seleciona o link e copia-o.": "Kopieren ging nicht. Markiere den Link und kopiere ihn.",
  "Aponta a câmara para abrir": "Kamera draufhalten zum Öffnen",
  "Enviar": "Senden",
- "Joga no telemóvel": "Auf dem Handy spielen"
+ "Joga no telemóvel": "Auf dem Handy spielen",
+ "<p>O teu navegador só deixa instalar depois de uns segundos no jogo. Podes já jogar: o botão para instalar aparece no início, assim que estiver pronto.</p>": "<p>Dein Browser erlaubt das Installieren erst nach einigen Sekunden im Spiel. Du kannst schon spielen: Der Knopf erscheint auf der Startseite, sobald es so weit ist.</p>",
+ "Já podes instalar": "Jetzt installierbar"
 }
