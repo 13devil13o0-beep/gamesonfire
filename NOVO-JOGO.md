@@ -46,3 +46,4 @@ python3 tools/confere.py      # entrada, instalação, línguas, ecrã inteiro e
 2. Na Cloudflare, em **Pages → gamesonfire → Custom domains**, juntar `farol.gamesonfire.net` e esperar que fique ativo.
 3. Juntar `farol` a `SUBDOMINIOS` e tirar `'oculto': True` em `tools/gerar.py`.
 4. Correr os quatro comandos de cima, juntar o ramo ao `main` e abrir o jogo no site verdadeiro.
+- **Todos os jogos nascem com segredos**: pelo menos 4, em português e inglês, para quem paga uma rodada ao criador. Escrevem-se em `worker/src/segredos.js` do repositório Calor-Invictus, que é privado, e nunca aqui, que é público. Têm de ser verdade no código do jogo e ensinar a jogar melhor, sem dar pontos. A página da rodada passa a mostrar o jogo sozinha. A ligação «Paga uma rodada ao criador», no cartão de início, vem de `rapidos/casa.js`.

@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Paga uma rodada ao criador | Games on Fire</title>
+<meta name="description" content="Paga uma rodada ao criador dos jogos Games on Fire e leva segredos que os jogos nunca contam.">
+<link rel="canonical" href="https://gamesonfire.net/rodada/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Games on Fire">
+<meta property="og:title" content="Paga uma rodada ao criador | Games on Fire">
+<meta property="og:description" content="Paga uma rodada ao criador dos jogos Games on Fire e leva segredos que os jogos nunca contam.">
+<meta property="og:url" content="https://gamesonfire.net/rodada/">
+<meta property="og:image" content="https://gamesonfire.net/img/partilha.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#07091a">
+<script>/* os endereços dos jogos rápidos só servem o jogo; o resto está em https://gamesonfire.net */(function(){var h=location.hostname.match(/^([a-z]+)[.]gamesonfire[.]net$/),s=["blocos", "cartas", "planetas", "biberoes", "azulejos", "telhados"];if(h&&s.indexOf(h[1])>=0)location.replace(location.pathname==='/'?'/'+h[1]+'/jogar/':'https://gamesonfire.net'+location.pathname)})()</script>
+<script>/* tema: o escolhido no botão ou, sem escolha, o do aparelho */(function(){var t;try{t=localStorage.getItem("gof-tema")}catch(e){}if(t!=="claro"&&t!=="escuro")t=matchMedia("(prefers-color-scheme: light)").matches?"claro":"escuro";document.documentElement.dataset.tema=t;document.querySelector("meta[name=theme-color]").content=t==="claro"?"#f6f6fc":"#07091a"})()</script>
+<meta name="google-adsense-account" content="ca-pub-5194189885671918">
+<link rel="icon" type="image/png" href="../img/favicon.png?v=2">
+<link rel="apple-touch-icon" href="../img/icone-180.png?v=2">
+<link rel="manifest" href="../manifest.webmanifest">
+<meta name="apple-mobile-web-app-title" content="Games on Fire">
+<style>
+:root{color-scheme:dark;--bg:#07091a;--bg2:#0e1330;--ink:#eef1ff;--mut:#a3abcf;--line:rgba(160,175,240,.18);--ac:#ffb02e;--r:18px;--topo:rgba(7,9,26,.72);--etq:rgba(7,9,26,.85);--leve:rgba(255,255,255,.06);--leve2:rgba(255,255,255,.03);--luz1:#24184d;--luz2:#0f2a4a;--tinta:100%}
+:root[data-tema=claro]{color-scheme:light;--bg:#f6f6fc;--bg2:#fff;--ink:#15182e;--mut:#535b7c;--line:rgba(45,55,120,.17);--topo:rgba(255,255,255,.82);--etq:rgba(255,255,255,.93);--leve:rgba(45,55,120,.08);--leve2:rgba(45,55,120,.03);--luz1:#ffe3ef;--luz2:#e2edff;--tinta:52%}
+/* no claro, as cores vivas dos jogos escurecem quando são texto, para se lerem */
+.cartao,.caixa,.ceu,.rank,.jogo-hero,section{--ct:color-mix(in srgb,var(--c,var(--ac)) var(--tinta),#1b1030)}
+.tema{flex:none;width:40px;height:40px;display:grid;place-items:center;border-radius:12px;border:1px solid var(--line);background:none;color:var(--ink);cursor:pointer;padding:0}.tema svg{width:19px;height:19px}.tema .sol{display:none}[data-tema=claro] .tema .sol{display:block}[data-tema=claro] .tema .lua{display:none}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(1200px 600px at 80% -10%,var(--luz1) 0,transparent 60%),radial-gradient(900px 500px at -10% 20%,var(--luz2) 0,transparent 55%),var(--bg);
+  color:var(--ink);font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit}img{max-width:100%;display:block}
+.w{max-width:1120px;margin:0 auto;padding:0 20px}
+header.top{position:sticky;top:0;z-index:5;backdrop-filter:blur(10px);background:var(--topo);border-bottom:1px solid var(--line)}
+header.top .w{position:relative;display:flex;align-items:center;gap:18px;height:62px}
+.inst{flex:none;font:inherit;font-weight:700;font-size:15px;color:#fff;background:linear-gradient(90deg,#ff4fa3,#7b5cff);border:0;border-radius:999px;padding:8px 14px;cursor:pointer}
+.ios{position:fixed;inset:0;z-index:50;display:flex;align-items:flex-end;justify-content:center;background:rgba(3,4,12,.7);padding:16px}.ios>div{max-width:440px;width:100%;background:var(--bg2);border:1px solid var(--line);border-radius:18px;padding:20px}.ios ol{padding-left:22px;margin:10px 0 16px}
+.marca{position:relative;white-space:nowrap;display:flex;align-items:center;gap:10px;font:inherit;font-weight:800;font-size:19px;letter-spacing:-.01em;color:var(--ink);background:none;border:1px solid transparent;border-radius:13px;min-height:46px;padding:0 12px;margin-left:-13px;cursor:pointer}.marca:hover,.marca[aria-expanded=true]{background:var(--leve);border-color:var(--line)}
+.marca u{flex:none;line-height:0;text-decoration:none}[data-qr]{text-decoration:none;line-height:0}.pq{display:grid;justify-items:center;gap:8px;padding:8px 8px 10px;font-size:15px;line-height:1.3;color:var(--mut)}.part [hidden]{display:none}@media(max-width:380px){.marca u svg{width:25px;height:25px}}.qrp{display:none}@media(min-width:861px) and (pointer:fine){.qrp{display:flex;align-items:center;gap:14px;line-height:1.35}footer .qrp{flex-basis:100%}.jogo-hero .qrp{margin-top:20px;color:var(--mut);font-size:15px}.qrp b{color:var(--ink)}}
+.part{position:absolute;z-index:6;left:14px;top:calc(100% + 6px);display:grid;min-width:230px;padding:8px;background:var(--bg2);border:1px solid var(--line);border-radius:14px;box-shadow:0 14px 40px rgba(0,0,0,.35)}.part[hidden]{display:none}.part a,.part button{display:flex;align-items:center;min-height:46px;padding:0 14px;border-radius:10px;font:inherit;font-weight:650;color:var(--ink);background:none;border:0;text-decoration:none;text-align:left;cursor:pointer}.part a:hover,.part button:hover{background:var(--leve)}
+.marca i{display:flex;gap:4px}.marca i b{width:10px;height:10px;border-radius:50%}
+nav.m{margin-left:auto;display:flex;gap:4px}nav.m a{text-decoration:none;color:var(--mut);padding:8px 12px;border-radius:10px;font-size:15px}
+nav.m a:hover,nav.m a[aria-current]{color:var(--ink);background:var(--leve)}
+/* tablet e telemóvel: o cabeçalho cabe sempre em 320 ou mais, com o botão de instalar à vista. Num ecrã estreito, as bolinhas ficam por cima do nome, a começar no «a» */
+@media(max-width:960px){header.top .w{gap:8px}nav.m{gap:0}nav.m a{padding:8px 9px}.inst{padding:7px 10px}.inst span{display:none}}
+@media(max-width:800px){nav.m a.sec{display:none}}
+@media(max-width:560px){header.top .w{gap:4px;padding-left:14px;padding-right:14px}.marca{display:grid;grid-template-columns:auto auto;gap:3px 8px;align-content:center;font-size:17px;padding:0 8px;margin-left:-9px}.marca i{grid-area:1/1;margin-left:.78em}.marca i b{width:7px;height:7px}.marca span{grid-area:2/1;line-height:1.1}.marca u{grid-area:1/2/3/3;align-self:center}nav.m a{padding:8px 7px}}
+@media(max-width:430px){nav.m a.ini[aria-current],nav.m a.ini:not([aria-current])~a{display:none}}
+.pod{display:none}
+@media(max-width:345px){h1{font-size:30px}.ficha dd{overflow-wrap:anywhere}nav.m a{padding:8px 3px}nav.m a.rk{display:grid;place-items:center;width:42px;height:40px;padding:0}.pod{display:block;width:32px;height:22px}nav.m a.rk span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}
+h1,h2,h3{line-height:1.15;letter-spacing:-.02em;margin:0 0 .4em}
+h1{font-size:clamp(34px,6vw,58px);font-weight:850}h2{font-size:clamp(26px,3.6vw,36px);font-weight:800}h3{font-size:20px}
+p{margin:0 0 1em}.mut{color:var(--mut)}
+.hero{padding:64px 0 36px}.hero p.lead{font-size:clamp(18px,2.2vw,21px);color:var(--mut);max-width:640px}
+.pilulas{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0;padding:0;list-style:none}
+.pilulas li{border:1px solid var(--line);border-radius:999px;padding:5px 12px;font-size:14px;color:var(--mut)}
+.grelha{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(310px,100%),1fr));gap:20px;margin:10px 0 50px}
+@media(min-width:720px){.grelha.dois{grid-template-columns:1fr 1fr}}
+.cartao{position:relative;display:flex;flex-direction:column;background:var(--bg2);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;transition:transform .2s,border-color .2s}
+.cartao:hover{transform:translateY(-3px);border-color:var(--c)}
+.cartao .capa{aspect-ratio:1200/630;object-fit:cover;width:100%;height:auto;border-bottom:1px solid var(--line)}
+.cartao .corpo{padding:18px 18px 20px;display:flex;flex-direction:column;gap:8px;flex:1}
+.cartao .cab{display:flex;align-items:center;gap:12px}.cartao .cab img{width:46px;height:46px;border-radius:12px}
+.vivo{margin:0;font-weight:700;font-size:15px;color:color-mix(in srgb,#2f9e44 70%,var(--tinta))}.vivo::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;background:#40c057;margin-right:8px}
+.cartao h3{margin:0}.cartao .gen{font-size:13px;color:var(--ct);font-weight:700;text-transform:uppercase;letter-spacing:.06em}
+.cartao .acoes{display:flex;flex-wrap:wrap;gap:10px;margin-top:auto;padding-top:8px}.cartao .abre{color:inherit;text-decoration:none}.cartao .abre::after{content:"";position:absolute;inset:0;z-index:1;border-radius:inherit}.cartao .abre:focus-visible{outline:0}.cartao:has(.abre:focus-visible){outline:3px solid var(--ct);outline-offset:3px}.cartao:active{transform:scale(.985)}.cartao .mais{position:relative;z-index:2;color:var(--mut);font-size:15px;padding:10px 12px 10px 0;margin:-6px 0 -8px}.cartao .etq.tem{left:auto;right:14px}
+.etq{position:absolute;top:12px;left:12px;background:var(--etq);border:1px solid var(--c);color:var(--ink);font-size:13px;font-weight:700;padding:4px 10px;border-radius:999px}
+@media(max-width:960px){nav.m a.lg{display:none}}button.bt{font-family:inherit;cursor:pointer}.bt[hidden]{display:none}.bt{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 20px;border-radius:12px;font-weight:750;text-decoration:none;font-size:16px;border:1px solid transparent}
+.bt.p{background:var(--c,var(--ac));color:#140d00}.bt.p:hover{filter:brightness(1.08)}
+.bt.s{border-color:var(--line);color:var(--ink);background:var(--leve2)}.bt.s:hover{border-color:var(--c,var(--ac))}
+.bt.g{min-height:56px;font-size:18px;padding:0 28px}
+section.b{padding:46px 0;border-top:1px solid var(--line)}
+.tres{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:16px}
+.caixa{background:var(--bg2);border:1px solid var(--line);border-radius:var(--r);padding:20px}
+.caixa h3{color:var(--ct);font-size:17px;margin-bottom:6px}.caixa p{margin:0;color:var(--mut);font-size:15.5px}
+.facto{border-left:3px solid var(--ac);padding:2px 0 2px 16px;margin:0 0 18px}.facto b{display:block}
+.jogo-hero{padding:40px 0 30px;display:grid;grid-template-columns:1.05fr 1fr;gap:34px;align-items:center}
+@media(max-width:860px){.jogo-hero{grid-template-columns:1fr}}
+.jogo-hero img.capa{border-radius:var(--r);border:1px solid var(--line);width:100%;height:auto;aspect-ratio:1200/630;object-fit:cover}
+.jogo-hero .bt.s{margin-left:4px}.ficha{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;margin:18px 0 22px;font-size:15.5px}.ficha dt{color:var(--mut)}.ficha dd{margin:0;font-weight:650}
+table{width:100%;border-collapse:collapse;font-size:15.5px;background:var(--bg2);border-radius:var(--r);overflow:hidden}
+th,td{text-align:left;padding:11px 14px;border-bottom:1px solid var(--line)}th{color:var(--mut);font-weight:600;font-size:14px}
+.galeria{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));gap:14px}
+.galeria figure{margin:0}.galeria img{border-radius:14px;border:1px solid var(--line);width:100%;max-height:520px;object-fit:cover}
+.galeria figcaption{font-size:14px;color:var(--mut);margin-top:6px}
+.passos{counter-reset:p;list-style:none;padding:0;margin:0;display:grid;gap:12px}
+.passos li{counter-increment:p;position:relative;padding-left:44px}.passos li:before{content:counter(p);position:absolute;left:0;top:0;width:30px;height:30px;border-radius:50%;background:var(--c,var(--ac));color:#140d00;font-weight:800;display:grid;place-items:center;font-size:15px}
+.texto{max-width:760px}.texto p{font-size:17.5px}
+.ceu{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr));gap:14px}
+.ceu .caixa b{display:block;margin-bottom:4px;color:var(--ink)}.ceu .caixa small{color:var(--ct);font-weight:700;font-size:12.5px;text-transform:uppercase;letter-spacing:.05em}
+footer{border-top:1px solid var(--line);padding:34px 0 50px;color:var(--mut);font-size:15px}
+footer .w{display:flex;flex-wrap:wrap;gap:16px 28px;align-items:center}footer nav{display:flex;gap:18px;flex-wrap:wrap}footer a{text-decoration:none}footer a:hover{color:var(--ink)}
+.patro{margin:0 0 40px}.patro .rot{font-size:12.5px;color:var(--mut);margin:0 0 6px;letter-spacing:.02em}
+.patro a.ban img{width:100%;height:auto;aspect-ratio:4/1;object-fit:cover;border-radius:14px;border:1px solid var(--line)}
+.patro .conv{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;padding:22px 24px;border-radius:14px;border:1px dashed rgba(255,176,46,.55);background:linear-gradient(100deg,rgba(255,176,46,.10),rgba(255,79,163,.08) 50%,rgba(123,92,255,.10))}
+.patro .conv b{font-size:19px;display:block}.patro .conv span{color:var(--mut);font-size:15px}
+.precos{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(250px,100%),1fr));gap:16px}
+.rank{list-style:none;counter-reset:r;padding:0;margin:14px 0 0;display:grid;gap:8px;max-width:680px}.rank li{counter-increment:r;display:flex;gap:12px;align-items:baseline;flex-wrap:wrap;background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:10px 14px}.rank li:not(.mut)::before{content:counter(r)'.';font-weight:800;color:var(--ct);min-width:26px}.rank li span{color:var(--mut);font-size:15px}
+.precos .caixa ul{margin:10px 0 0;padding-left:18px;color:var(--mut);font-size:15px}
+footer button.lnk{background:none;border:0;color:inherit;font:inherit;padding:0;cursor:pointer}footer button.lnk:hover{color:var(--ink)}
+.migalhas{font-size:14px;color:var(--mut);padding-top:22px}.migalhas a{text-decoration:none}
+:focus-visible{outline:3px solid var(--ac);outline-offset:3px;border-radius:6px}
+</style>
+<style>.ficha-i{display:grid;gap:20px;max-width:720px}.ficha-i label,.ficha-i fieldset{display:grid;gap:7px;border:0;padding:0;margin:0;min-width:0}.ficha-i b{font-weight:700}.ficha-i small{color:var(--mut);font-size:15px;line-height:1.45}
+.ficha-i input:not([type=radio]):not([type=checkbox]),.ficha-i textarea{font:inherit;color:var(--ink);background:var(--bg2);border:1px solid color-mix(in srgb,var(--ink) 34%,transparent);border-radius:12px;padding:12px 14px;width:100%;min-width:0;box-sizing:border-box}.ficha-i textarea{resize:vertical;min-height:96px}.ficha-i :is(input,textarea):focus-visible{outline:3px solid var(--ac);outline-offset:1px}
+.esc{display:flex;flex-wrap:wrap;gap:8px}.esc label{display:block;position:relative}.esc input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}.esc span{display:flex;align-items:center;min-height:46px;padding:0 16px;border:1px solid var(--line);border-radius:12px;background:var(--leve2);font-weight:650}.esc input:checked+span{border-color:var(--ac);background:color-mix(in srgb,var(--ac) 20%,transparent)}.esc input:focus-visible+span{outline:3px solid var(--ac);outline-offset:2px}.esc input:disabled+span{opacity:.45}
+.ficha-i .ac{display:grid;grid-template-columns:24px 1fr;gap:12px;align-items:start}.ac input{width:22px;height:22px;margin:2px 0 0;accent-color:var(--ac)}.msg{margin:0;font-weight:650}.msg:empty{margin-top:-14px}.msg.mau{color:color-mix(in srgb,#ff5a6e 75%,var(--ink))}.mel{position:absolute;left:-9999px}
+.vals{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.vals label{position:relative;display:block}.vals input{position:absolute;inset:0;opacity:0;width:100%;height:100%;margin:0;cursor:pointer}.vals span{display:grid;place-items:center;align-content:center;text-align:center;min-height:104px;padding:10px 6px;border:1px solid var(--line);border-radius:16px;background:var(--bg2);line-height:1.3}.vals b{font-size:27px;font-weight:850}.vals small{font-size:14px;color:var(--mut)}.vals input:checked+span{border-color:var(--ac);background:color-mix(in srgb,var(--ac) 20%,var(--bg2))}.vals input:focus-visible+span{outline:3px solid var(--ac);outline-offset:2px}
+.seg{margin:0;padding:0;list-style:none;display:grid;gap:12px}.seg li{padding:0 0 12px;border-bottom:1px solid var(--line)}.seg li:last-child{border:0;padding:0}.dois-l{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr));gap:34px;align-items:start}[hidden]{display:none!important}</style>
+</head>
+<body>
+<header class="top"><div class="w">
+  <button class="marca" id="partilha" type="button" aria-label="Games on Fire: partilhar o site" aria-expanded="false"><i aria-hidden="true"><b style="background:#ffb02e"></b><b style="background:#ff4fa3"></b><b style="background:#7b5cff"></b></i><span>Games on Fire</span><u data-qr="https://gamesonfire.net" data-t="32" aria-hidden="true"></u></button>
+  <nav class="m" aria-label="Principal"><a class="ini" href="../">Jogos</a><a class="rk" href="../rankings/"><svg class="pod" viewBox="0 0 32 22" aria-hidden="true"><rect x="11" y="0" width="10" height="10" rx="2" fill="#ffb02e"/><rect x="11" y="11" width="10" height="10" rx="2" fill="#ffb02e" opacity=".45"/><rect x="0" y="11" width="10" height="10" rx="2" fill="#ff4fa3"/><rect x="22" y="11" width="10" height="10" rx="2" fill="#8f75ff"/><g fill="#07091a" font-family="system-ui,sans-serif" font-size="8.5" font-weight="900" text-anchor="middle"><text x="16" y="8">1</text><text x="5" y="19">2</text><text x="27" y="19">3</text></g></svg><span>Rankings</span></a><a class="sec" href="../aprender/">Aprender</a><a class="sec" href="../avenca/">Avença</a><a class="sec" href="../sobre/">Sobre</a><a class="sec lg" href="../ideias/">Ideias</a><a class="sec" href="../contacto/">Contacto</a></nav>
+  <button class="tema" id="tema" type="button" aria-label="Mudar para o tema claro"><svg class="lua" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.500A8.500 8.500 0 019.500 4a8.500 8.500 0 1010.500 10.500z"/></svg><svg class="sol" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.500"/><path d="M12 2v2.500M12 19.500V22M2 12h2.500M19.500 12H22M5 5l1.700 1.700M17.300 17.300L19 19M19 5l-1.700 1.700M6.700 17.300L5 19"/></svg></button>
+  <button class="inst" id="instalar" type="button" aria-label="Instalar a app" hidden>📲<span> Instalar</span></button>
+  <div class="part" id="partM" hidden><div class="pq"><u data-qr="https://gamesonfire.net" data-t="200"></u><span>Aponta a câmara para abrir</span></div><button id="partE" type="button" hidden>Enviar</button><a class="rd" href="https://wa.me/?text=Jogos%20gr%C3%A1tis%20no%20Games%20on%20Fire%3A%20https%3A%2F%2Fgamesonfire.net%2F" target="_blank" rel="noopener">WhatsApp</a><a class="rd" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fgamesonfire.net%2F" target="_blank" rel="noopener">Facebook</a><button id="partC" type="button">Copiar a ligação</button></div>
+</div></header>
+<main>
+<div class="w"><section class="hero" style="padding-bottom:26px">
+<h1 data-en="Buy the creator a round">Paga uma rodada ao criador</h1>
+<p class="lead" data-en="These games are made in Portugal by an independent creator. If you had fun, buy him a round and take home secrets the game never tells.">Os jogos são feitos em Portugal, por um criador independente. Se te divertiste, paga-lhe uma rodada e leva segredos que o jogo nunca conta.</p>
+</section><div class="dois-l" style="padding-bottom:46px"><form id="rod" class="ficha-i" style="gap:14px">
+<fieldset><legend class="mel"><span data-en="Amount">Valor</span></legend><div class="vals"><label><input type="radio" name="v" value="100"><span><b>1 €</b><small data-en="secrets of 1 game">segredos de 1 jogo</small></span></label><label><input type="radio" name="v" value="300" checked><span><b>3 €</b><small data-en="secrets of 3 games">segredos de 3 jogos</small></span></label><label><input type="radio" name="v" value="500"><span><b>5 €</b><small data-en="of every game">de todos os jogos</small></span></label></div></fieldset>
+<label><b data-en="Or another amount, in euros">Ou outro valor, em euros</b><input id="rodO" inputmode="decimal" autocomplete="off" maxlength="6" placeholder="7,50"></label>
+<button class="bt p g" id="rodB" type="submit"><span data-en="Buy the round">Pagar a rodada</span></button>
+<p class="msg" id="rodM" role="status"></p>
+<p class="mut" style="font-size:15px;margin:0" data-en="One-off payment handled by Stripe, with the methods available in your country. We never see your card details. &lt;a href=&quot;../rodada/#condicoes&quot;&gt;Conditions&lt;/a&gt;">Pagamento único, tratado pelo Stripe: MB WAY, cartão e o que houver no teu país. Não vemos os dados do teu cartão. <a href="../rodada/#condicoes">Condições</a></p>
+</form>
+<div class="caixa"><h2 data-en="What you get">O que levas</h2><ul style="padding-left:20px;margin:0">
+<li data-en="4 to 5 secrets per game: numbers from the rules, shortcuts and tricks, taken from the game itself.">Entre 4 e 5 segredos por jogo: números das regras, atalhos e truques, tirados do próprio jogo.</li>
+<li data-en="They show up as soon as the payment is confirmed, on a page of your own.">Aparecem mal o pagamento é confirmado, numa página só tua.</li>
+<li data-en="From €5 up, you get them for every game, and for the next ones too.">Com 5 € ou mais, são os de todos os jogos, e os dos próximos também.</li>
+<li data-en="They give no points or hidden advantages: winning is still up to you.">Não dão pontos nem vantagens escondidas: ganhar continua a ser contigo.</li></ul></div></div></div>
+<section class="b" id="condicoes" style="scroll-margin-top:70px"><div class="w texto"><h2 data-en="Conditions">Condições</h2>
+<p data-en="Sold by Francisco Guedes, suporte@gamesonfire.net. It is a single payment, between €1 and €100, in exchange for the secrets: not a subscription. If you do not pay in euros, you see the price in your currency before confirming.">Vendido por Francisco Guedes, suporte@gamesonfire.net. É um pagamento único, entre 1 € e 100 €, em troca dos segredos: não é uma assinatura. Quem não paga em euros vê o preço na sua moeda antes de confirmar.</p>
+<p data-en="They are digital content delivered immediately. By paying, you ask for that delivery and accept that you lose the 14-day right of withdrawal. If something goes wrong and you do not get them, write to us and we will fix it or refund you.">São conteúdos digitais entregues de imediato. Ao pagar, pedes essa entrega e reconheces que perdes o direito de livre resolução de 14 dias. Se algo correr mal e não os receberes, escreve-nos e resolvemos ou devolvemos o dinheiro.</p>
+<p data-en="If you are a minor, only with the agreement of a parent or guardian.">Se és menor, só com o acordo de quem toma conta de ti.</p></div></section>
+<script>const PT=/^pt/i.test(navigator.language||'pt'),$=i=>document.getElementById(i),C='https://contas.gamesonfire.net',tx=(p,n)=>PT?p:n;
+if(!PT){document.documentElement.lang='en';for(const x of document.querySelectorAll('main [data-en]'))x.innerHTML=x.dataset.en;for(const x of document.querySelectorAll('main [data-en-ph]'))x.placeholder=x.dataset.enPh}
+const pede=async(u,b)=>{const r=await fetch(C+u,b?{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(b)}:{}),d=await r.json().catch(()=>({}));if(!r.ok)throw Error(PT&&d.erro||tx('Não foi possível agora. Tenta daqui a pouco.','That did not work. Please try again in a moment.'));return d};
+{const f=$('rod'),o=$('rodO'),m=$('rodM'),b=$('rodB');o.oninput=()=>{if(o.value.trim())for(const x of f.v)x.checked=false};for(const x of f.v)x.onchange=()=>{o.value='';m.textContent=''};
+const diz=(t,mau)=>{m.textContent=t;m.classList.toggle('mau',!!mau)},fecha=()=>{b.disabled=true;b.style.opacity=.5;diz(tx('As rodadas abrem em breve.','Rounds open soon.'))};
+const ensaio=/[?&]ensaio/.test(location.search);pede('/rodada/jogos').then(d=>{if(ensaio&&d.ensaio)diz(tx('Ensaio: não se cobra nada.','Test: nothing is charged.'));else if(!d.aberta)fecha()}).catch(()=>{});
+f.onsubmit=async e=>{e.preventDefault();const c=o.value.trim()?Math.round(parseFloat(o.value.replace(',','.'))*100):+f.v.value;if(!(c>=100&&c<=10000)){diz(tx('Escolhe um valor entre 1 € e 100 €.','Choose an amount between €1 and €100.'),1);return}
+b.disabled=true;diz(tx('A abrir o pagamento…','Opening the payment…'));try{location.href=(await pede('/rodada/pagar',{cents:c,lingua:PT?'pt':'en',...(ensaio?{ensaio:1}:{})})).url}catch(x){diz(x.message,1);b.disabled=false}};
+addEventListener('pageshow',e=>{if(e.persisted){b.disabled=false;diz('')}})}
+</script>
+</main>
+<footer><div class="w">
+  <div class="qrp"><u data-qr="https://gamesonfire.net" data-t="116"></u><span><b>Leva os jogos no telemóvel</b><br>Aponta a câmara</span></div>
+  <span>© 2026 Games on Fire · Francisco Guedes</span>
+  <nav aria-label="Rodapé"><a href="../">Jogos</a><a href="../aprender/">Aprender</a><a href="../rankings/">Rankings</a><a href="../avenca/">Avença</a><a href="../ideias/">Dar uma ideia</a><a href="../rodada/">Pagar uma rodada</a><a href="../sobre/">Sobre</a><a href="../contacto/">Contacto</a><a href="../anunciar/">Anunciar</a><a href="../privacidade/">Privacidade</a><button class="lnk" id="privAds" type="button" hidden>Cookies e anúncios</button></nav>
+</div></footer>
+<script src="../rapidos/qr.js?v=bee3ea12"></script>
+<script>
+// Instalar o site como app: no Android e no computador o browser oferece-o (beforeinstallprompt);
+// no iPhone e no iPad mostram-se os passos do Safari. Nada aparece quando já está instalado.
+{const b=document.getElementById('instalar'),inst=matchMedia('(display-mode: standalone)').matches||navigator.standalone;let ev=null;
+if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('../sw.js').catch(()=>{}));
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();ev=e;if(!inst)b.hidden=false});
+addEventListener('appinstalled',()=>{b.hidden=true;ev=null});
+const ios=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+if(ios&&!inst)b.hidden=false;
+b.onclick=async()=>{if(ev){ev.prompt();await ev.userChoice;ev=null;b.hidden=true;return}
+  const o=document.createElement('div');o.className='ios';o.innerHTML='<div><h3 style="margin:0">Instalar o Games on Fire</h3><ol><li>Toca em <b>Partilhar</b> (o quadrado com a seta, em baixo ou em cima no Safari).</li><li>Escolhe <b>Adicionar ao ecrã principal</b>.</li><li>Toca em <b>Adicionar</b>.</li></ol><button class="bt p" style="--c:#ffb02e;border:0" type="button">Percebi</button></div>';
+  o.onclick=e=>{if(e.target===o||e.target.tagName==='BUTTON')o.remove()};document.body.appendChild(o)}}
+</script>
+<script>
+// Códigos QR: cada um leva ao seu site ou jogo. Feitos aqui, sem serviços de fora.
+for(const x of document.querySelectorAll('[data-qr]'))x.innerHTML=QR.svg(x.dataset.qr,+x.dataset.t,x.hasAttribute('aria-hidden')?'':'Código QR de '+x.dataset.qr.replace('https://',''));
+// Partilhar o site: o código para quem está ao lado, «Enviar» para quem está longe. Com o rato, abre só de passar por cima.
+{const b=document.getElementById('partilha'),m=document.getElementById('partM'),c=document.getElementById('partC'),U='https://gamesonfire.net/',abre=v=>{m.hidden=!v;b.setAttribute('aria-expanded',String(v))};
+let tm=0,preso=false;const fixa=v=>{preso=v;abre(v)};b.onclick=()=>fixa(!preso);
+if(matchMedia('(hover:hover) and (pointer:fine)').matches)for(const x of [b,m]){x.addEventListener('mouseenter',()=>{clearTimeout(tm);abre(true)});x.addEventListener('mouseleave',()=>{clearTimeout(tm);if(!preso)tm=setTimeout(()=>abre(false),220)})}
+const E=document.getElementById('partE');if(navigator.share){E.hidden=false;for(const a of m.querySelectorAll('.rd'))a.hidden=true;E.onclick=()=>navigator.share({title:'Games on Fire',text:'Jogos grátis no Games on Fire',url:U}).then(()=>fixa(false)).catch(()=>{})}
+c.onclick=async()=>{try{await navigator.clipboard.writeText(U);c.textContent='Ligação copiada'}catch(e){c.textContent=U}setTimeout(()=>{fixa(false);c.textContent='Copiar a ligação'},1400)};
+addEventListener('click',e=>{if(!m.hidden&&!m.contains(e.target)&&!b.contains(e.target))fixa(false)});addEventListener('keydown',e=>{if(e.key==='Escape'&&!m.hidden){fixa(false);b.focus()}})}
+</script>
+<script>
+// Tema claro ou escuro: fica guardado neste aparelho.
+{const b=document.getElementById('tema'),R=document.documentElement,rot=()=>b.setAttribute('aria-label','Mudar para o tema '+(R.dataset.tema==='claro'?'escuro':'claro'));rot();
+b.onclick=()=>{const t=R.dataset.tema==='claro'?'escuro':'claro';R.dataset.tema=t;document.querySelector('meta[name=theme-color]').content=t==='claro'?'#f6f6fc':'#07091a';try{localStorage.setItem('gof-tema',t)}catch(e){}rot()}}
+// Jogos instalados: no Android sabe-se daqui (o manifesto e os assetlinks de cada jogo ligam-nos a este site).
+// O cartão inteiro abre o jogo. Instalar e jogar escolhem-se no cartão seguinte, já dentro do jogo e na língua do aparelho.
+{const L=document.querySelectorAll('[data-jogo]');
+if(matchMedia('(display-mode: standalone)').matches)for(const a of L)if(a.pathname==='/')a.search='?site=1';
+if(L.length&&navigator.getInstalledRelatedApps)navigator.getInstalledRelatedApps().then(A=>{for(const a of L)if(A.some(x=>x.url&&x.url.startsWith(a.dataset.jogo+'/'))){const c=a.closest('.cartao');if(c){const t=document.createElement('span');t.className='etq tem';t.textContent='Instalado';c.append(t)}else a.textContent='Abrir a app'}}).catch(()=>{})}
+</script>
+<script>
+// Volta a abrir a mensagem de consentimento da Google (só existe depois de o AdSense a carregar).
+{// Last Round: só diz que há gente à espera quando há mesmo
+const V=document.querySelectorAll('[data-saloon]');if(V.length)fetch('https://salas.gamesonfire.net/lr/porta').then(r=>r.json()).then(d=>{if(d.n>0)for(const v of V){v.textContent=d.n===1?'1 pistoleiro à espera no Saloon':d.n+' pistoleiros à espera no Saloon';v.hidden=false}}).catch(()=>{})}
+{const b=document.getElementById('privAds');window.googlefc=window.googlefc||{};googlefc.callbackQueue=googlefc.callbackQueue||[];
+googlefc.callbackQueue.push({CONSENT_API_READY:()=>{b.hidden=false}});b.onclick=()=>{try{googlefc.showRevocationMessage()}catch(e){}}}
+</script>
+</body>
+</html>

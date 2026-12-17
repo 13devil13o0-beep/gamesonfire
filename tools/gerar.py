@@ -417,7 +417,7 @@ p{margin:0 0 1em}.mut{color:var(--mut)}
 .cartao h3{margin:0}.cartao .gen{font-size:13px;color:var(--ct);font-weight:700;text-transform:uppercase;letter-spacing:.06em}
 .cartao .acoes{display:flex;flex-wrap:wrap;gap:10px;margin-top:auto;padding-top:8px}.cartao .abre{color:inherit;text-decoration:none}.cartao .abre::after{content:"";position:absolute;inset:0;z-index:1;border-radius:inherit}.cartao .abre:focus-visible{outline:0}.cartao:has(.abre:focus-visible){outline:3px solid var(--ct);outline-offset:3px}.cartao:active{transform:scale(.985)}.cartao .mais{position:relative;z-index:2;color:var(--mut);font-size:15px;padding:10px 12px 10px 0;margin:-6px 0 -8px}.cartao .etq.tem{left:auto;right:14px}
 .etq{position:absolute;top:12px;left:12px;background:var(--etq);border:1px solid var(--c);color:var(--ink);font-size:13px;font-weight:700;padding:4px 10px;border-radius:999px}
-button.bt{font-family:inherit;cursor:pointer}.bt[hidden]{display:none}.bt{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 20px;border-radius:12px;font-weight:750;text-decoration:none;font-size:16px;border:1px solid transparent}
+@media(max-width:960px){nav.m a.lg{display:none}}button.bt{font-family:inherit;cursor:pointer}.bt[hidden]{display:none}.bt{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 20px;border-radius:12px;font-weight:750;text-decoration:none;font-size:16px;border:1px solid transparent}
 .bt.p{background:var(--c,var(--ac));color:#140d00}.bt.p:hover{filter:brightness(1.08)}
 .bt.s{border-color:var(--line);color:var(--ink);background:var(--leve2)}.bt.s:hover{border-color:var(--c,var(--ac))}
 .bt.g{min-height:56px;font-size:18px;padding:0 28px}
@@ -502,7 +502,7 @@ def pagina(caminho, titulo, descricao, corpo, ativo='', imagem='img/partilha.png
 <body>
 <header class="top"><div class="w">
   <button class="marca" id="partilha" type="button" aria-label="{e(NOME)}: partilhar o site" aria-expanded="false"><i aria-hidden="true">{cores}</i><span>{e(NOME)}</span><u data-qr="{BASE}" data-t="32" aria-hidden="true"></u></button>
-  <nav class="m" aria-label="Principal">{nav('', 'Jogos', 'inicio', 'ini')}{nav('rankings/', PODIO + '<span>Rankings</span>', 'rankings', 'rk')}{nav('aprender/', 'Aprender', 'aprender', 'sec')}{nav('avenca/', 'Avença', 'avenca', 'sec')}{nav('sobre/', 'Sobre', 'sobre', 'sec')}{nav('contacto/', 'Contacto', 'contacto', 'sec')}</nav>
+  <nav class="m" aria-label="Principal">{nav('', 'Jogos', 'inicio', 'ini')}{nav('rankings/', PODIO + '<span>Rankings</span>', 'rankings', 'rk')}{nav('aprender/', 'Aprender', 'aprender', 'sec')}{nav('avenca/', 'Avença', 'avenca', 'sec')}{nav('sobre/', 'Sobre', 'sobre', 'sec')}{nav('ideias/', 'Ideias', 'ideias', 'sec lg')}{nav('contacto/', 'Contacto', 'contacto', 'sec')}</nav>
   <button class="tema" id="tema" type="button" aria-label="Mudar para o tema claro"><svg class="lua" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.500A8.500 8.500 0 019.500 4a8.500 8.500 0 1010.500 10.500z"/></svg><svg class="sol" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.500"/><path d="M12 2v2.500M12 19.500V22M2 12h2.500M19.500 12H22M5 5l1.700 1.700M17.300 17.300L19 19M19 5l-1.700 1.700M6.700 17.300L5 19"/></svg></button>
   <button class="inst" id="instalar" type="button" aria-label="Instalar a app" hidden>📲<span> Instalar</span></button>
   <div class="part" id="partM" hidden><div class="pq"><u data-qr="{BASE}" data-t="200"></u><span>Aponta a câmara para abrir</span></div><button id="partE" type="button" hidden>Enviar</button><a class="rd" href="https://wa.me/?text=Jogos%20gr%C3%A1tis%20no%20Games%20on%20Fire%3A%20https%3A%2F%2Fgamesonfire.net%2F" target="_blank" rel="noopener">WhatsApp</a><a class="rd" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fgamesonfire.net%2F" target="_blank" rel="noopener">Facebook</a><button id="partC" type="button">Copiar a ligação</button></div>
@@ -513,7 +513,7 @@ def pagina(caminho, titulo, descricao, corpo, ativo='', imagem='img/partilha.png
 <footer><div class="w">
   <div class="qrp"><u data-qr="{BASE}" data-t="116"></u><span><b>Leva os jogos no telemóvel</b><br>Aponta a câmara</span></div>
   <span>© {HOJE.year} {e(NOME)} · {e(RESPONSAVEL)}</span>
-  <nav aria-label="Rodapé"><a href="{r}">Jogos</a><a href="{r}aprender/">Aprender</a><a href="{r}rankings/">Rankings</a><a href="{r}avenca/">Avença</a><a href="{r}sobre/">Sobre</a><a href="{r}contacto/">Contacto</a><a href="{r}anunciar/">Anunciar</a><a href="{r}privacidade/">Privacidade</a><button class="lnk" id="privAds" type="button" hidden>Cookies e anúncios</button></nav>
+  <nav aria-label="Rodapé"><a href="{r}">Jogos</a><a href="{r}aprender/">Aprender</a><a href="{r}rankings/">Rankings</a><a href="{r}avenca/">Avença</a><a href="{r}ideias/">Dar uma ideia</a><a href="{r}rodada/">Pagar uma rodada</a><a href="{r}sobre/">Sobre</a><a href="{r}contacto/">Contacto</a><a href="{r}anunciar/">Anunciar</a><a href="{r}privacidade/">Privacidade</a><button class="lnk" id="privAds" type="button" hidden>Cookies e anúncios</button></nav>
 </div></footer>
 <script src="{r}rapidos/qr.js?v={V_QR}"></script>
 <script>
@@ -718,6 +718,10 @@ let a='';try{{a=localStorage.getItem(K)||'';if(a)poe(a.split(','))}}catch(e){{}}
 fetch('https://salas.gamesonfire.net/jogos/top').then(r=>r.json()).then(d=>{{const L=d.jogos.map(x=>x.j),n=L.join();if(!n||n===a)return;try{{localStorage.setItem(K,n)}}catch(e){{}}if(!a||scrollY<80&&performance.now()<2500)poe(L)}}).catch(()=>{{}})}}</script>
 {espaco('inicio', '')}
 </div>
+<section class="b"><div class="w tres" style="grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr))">
+  <div class="caixa"><h2>Tens uma ideia para um jogo?</h2><p class="mut">Responde a umas perguntas curtas e nós vemos se dá para a fazer. Se der, o teu nome entra nos créditos.</p><a class="bt p" href="ideias/">Contar a ideia</a></div>
+  <div class="caixa"><h2>Paga uma rodada ao criador</h2><p class="mut">A partir de 1 €. Em troca levas segredos dos teus jogos preferidos que o jogo nunca conta.</p><a class="bt s" href="rodada/">Pagar uma rodada</a></div>
+</div></section>
 <section class="b"><div class="w" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:34px;align-items:start">
   <div><h2>Aprende enquanto jogas</h2><p class="mut">No Skytravellers cada estrela do mapa existe mesmo. O jogo separa sempre o que a ciência sabe daquilo que é ficção — e juntámos os factos todos numa página.</p>
   <a class="bt s" href="aprender/" style="--c:#ffb02e">Ver os factos do céu</a></div>
@@ -832,6 +836,7 @@ def contacto():
 <h1>Contacto</h1>
 <p class="lead">Encontraste um erro, tens uma ideia ou uma pergunta sobre um dos jogos? Escreve-nos.</p>
 </section>
+<p class="mut">É uma ideia para um jogo novo? Usa antes a <a href="../ideias/">página das ideias</a>: as perguntas ajudam-nos a fazê-la.</p>
 <p><a class="bt p" href="mailto:{EMAIL}">{EMAIL}</a></p>
 <p class="mut">Respondemos normalmente em poucos dias. Para ajudar a resolver um erro, diz-nos o jogo, o aparelho (por exemplo, «Android, Chrome» ou «iPhone, Safari») e o que estavas a fazer quando aconteceu.</p>
 <h2 style="margin-top:34px">Dados e privacidade</h2>
@@ -904,6 +909,130 @@ def avenca():
                   f'Os jogos {NOME} são grátis com anúncios. Uma só avença, a partir de 2,99 € por mês, tira os anúncios em todos e nunca ajuda a ganhar.', corpo, 'avenca')
 
 
+# ---------- ideias e rodada ao criador: escrevem-se em português, e a mesma página muda para inglês (data-en) num aparelho noutra língua
+FICHA_CSS = """<style>.ficha-i{display:grid;gap:20px;max-width:720px}.ficha-i label,.ficha-i fieldset{display:grid;gap:7px;border:0;padding:0;margin:0;min-width:0}.ficha-i b{font-weight:700}.ficha-i small{color:var(--mut);font-size:15px;line-height:1.45}
+.ficha-i input:not([type=radio]):not([type=checkbox]),.ficha-i textarea{font:inherit;color:var(--ink);background:var(--bg2);border:1px solid color-mix(in srgb,var(--ink) 34%,transparent);border-radius:12px;padding:12px 14px;width:100%;min-width:0;box-sizing:border-box}.ficha-i textarea{resize:vertical;min-height:96px}.ficha-i :is(input,textarea):focus-visible{outline:3px solid var(--ac);outline-offset:1px}
+.esc{display:flex;flex-wrap:wrap;gap:8px}.esc label{display:block;position:relative}.esc input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}.esc span{display:flex;align-items:center;min-height:46px;padding:0 16px;border:1px solid var(--line);border-radius:12px;background:var(--leve2);font-weight:650}.esc input:checked+span{border-color:var(--ac);background:color-mix(in srgb,var(--ac) 20%,transparent)}.esc input:focus-visible+span{outline:3px solid var(--ac);outline-offset:2px}.esc input:disabled+span{opacity:.45}
+.ficha-i .ac{display:grid;grid-template-columns:24px 1fr;gap:12px;align-items:start}.ac input{width:22px;height:22px;margin:2px 0 0;accent-color:var(--ac)}.msg{margin:0;font-weight:650}.msg:empty{margin-top:-14px}.msg.mau{color:color-mix(in srgb,#ff5a6e 75%,var(--ink))}.mel{position:absolute;left:-9999px}
+.vals{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.vals label{position:relative;display:block}.vals input{position:absolute;inset:0;opacity:0;width:100%;height:100%;margin:0;cursor:pointer}.vals span{display:grid;place-items:center;align-content:center;text-align:center;min-height:104px;padding:10px 6px;border:1px solid var(--line);border-radius:16px;background:var(--bg2);line-height:1.3}.vals b{font-size:27px;font-weight:850}.vals small{font-size:14px;color:var(--mut)}.vals input:checked+span{border-color:var(--ac);background:color-mix(in srgb,var(--ac) 20%,var(--bg2))}.vals input:focus-visible+span{outline:3px solid var(--ac);outline-offset:2px}
+.seg{margin:0;padding:0;list-style:none;display:grid;gap:12px}.seg li{padding:0 0 12px;border-bottom:1px solid var(--line)}.seg li:last-child{border:0;padding:0}.dois-l{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr));gap:34px;align-items:start}[hidden]{display:none!important}</style>
+"""
+LINGUA_JS = """const PT=/^pt/i.test(navigator.language||'pt'),$=i=>document.getElementById(i),C='""" + CONTAS + """',tx=(p,n)=>PT?p:n;
+if(!PT){document.documentElement.lang='en';for(const x of document.querySelectorAll('main [data-en]'))x.innerHTML=x.dataset.en;for(const x of document.querySelectorAll('main [data-en-ph]'))x.placeholder=x.dataset.enPh}
+const pede=async(u,b)=>{const r=await fetch(C+u,b?{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(b)}:{}),d=await r.json().catch(()=>({}));if(!r.ok)throw Error(PT&&d.erro||tx('Não foi possível agora. Tenta daqui a pouco.','That did not work. Please try again in a moment.'));return d};
+"""
+
+
+def t2(pt, en, tag='span', attrs=''):
+    return f'<{tag}{" " + attrs if attrs else ""} data-en="{e(en)}">{pt}</{tag}>'
+
+
+def rodada_bloco(r, curto=False):
+    """O cartão da rodada: valores, botão e para que serve. Usa-se na página da rodada e ao lado das ideias."""
+    vals = ''.join(f'<label><input type="radio" name="v" value="{v}"{" checked" if v == 300 else ""}><span><b>{v // 100} €</b>{t2(a, b, "small")}</span></label>'
+                   for v, a, b in [(100, 'segredos de 1 jogo', 'secrets of 1 game'), (300, 'segredos de 3 jogos', 'secrets of 3 games'), (500, 'de todos os jogos', 'of every game')])
+    return f"""<form id="rod" class="ficha-i" style="gap:14px">
+<fieldset><legend class="mel">{t2('Valor', 'Amount')}</legend><div class="vals">{vals}</div></fieldset>
+<label>{t2('Ou outro valor, em euros', 'Or another amount, in euros', 'b')}<input id="rodO" inputmode="decimal" autocomplete="off" maxlength="6" placeholder="7,50"></label>
+<button class="bt p g" id="rodB" type="submit">{t2('Pagar a rodada', 'Buy the round')}</button>
+<p class="msg" id="rodM" role="status"></p>
+{t2(f'Pagamento único, tratado pelo Stripe: MB WAY, cartão e o que houver no teu país. Não vemos os dados do teu cartão. <a href="{r}rodada/#condicoes">Condições</a>', f'One-off payment handled by Stripe, with the methods available in your country. We never see your card details. <a href="{r}rodada/#condicoes">Conditions</a>', 'p', 'class="mut" style="font-size:15px;margin:0"')}
+</form>"""
+
+
+RODADA_JS = """{const f=$('rod'),o=$('rodO'),m=$('rodM'),b=$('rodB');o.oninput=()=>{if(o.value.trim())for(const x of f.v)x.checked=false};for(const x of f.v)x.onchange=()=>{o.value='';m.textContent=''};
+const diz=(t,mau)=>{m.textContent=t;m.classList.toggle('mau',!!mau)},fecha=()=>{b.disabled=true;b.style.opacity=.5;diz(tx('As rodadas abrem em breve.','Rounds open soon.'))};
+const ensaio=/[?&]ensaio/.test(location.search);pede('/rodada/jogos').then(d=>{if(ensaio&&d.ensaio)diz(tx('Ensaio: não se cobra nada.','Test: nothing is charged.'));else if(!d.aberta)fecha()}).catch(()=>{});
+f.onsubmit=async e=>{e.preventDefault();const c=o.value.trim()?Math.round(parseFloat(o.value.replace(',','.'))*100):+f.v.value;if(!(c>=100&&c<=10000)){diz(tx('Escolhe um valor entre 1 € e 100 €.','Choose an amount between €1 and €100.'),1);return}
+b.disabled=true;diz(tx('A abrir o pagamento…','Opening the payment…'));try{location.href=(await pede('/rodada/pagar',{cents:c,lingua:PT?'pt':'en',...(ensaio?{ensaio:1}:{})})).url}catch(x){diz(x.message,1);b.disabled=false}};
+addEventListener('pageshow',e=>{if(e.persisted){b.disabled=false;diz('')}})}
+"""
+
+
+def ideias():
+    def campo(k, n, pt, en, dpt='', den='', area=False, obrig=False, ph=('', '')):
+        a = f'name="{k}" maxlength="{n}"{" required" if obrig else ""} placeholder="{e(ph[0])}" data-en-ph="{e(ph[1])}"'
+        return f'<label>{t2(pt + ("" if obrig else " <small>(se quiseres)</small>"), en + ("" if obrig else " <small>(optional)</small>"), "b")}{t2(dpt, den, "small") if dpt else ""}{f"<textarea {a}></textarea>" if area else f"<input {a}>"}</label>'
+    def escolhe(k, pt, en, L):
+        return f'<fieldset><legend style="padding:0;margin-bottom:7px">{t2(pt, en, "b")}</legend><div class="esc">' + ''.join(f'<label><input type="radio" name="{k}" value="{e(a)}">{t2(a, b)}</label>' for a, b in L) + '</div></fieldset>'
+    corpo = f"""<div class="w"><section class="hero" style="padding-bottom:26px">
+{t2('Tens uma ideia para um jogo?', 'Got an idea for a game?', 'h1')}
+{t2('Conta-nos. Não é preciso saber programar nem desenhar: respondes a umas perguntas curtas, e são elas que nos deixam transformar a ideia num jogo a sério.', 'Tell us. You do not need to code or draw: answer a few short questions, and they are what lets us turn an idea into a real game.', 'p', 'class="lead"')}
+</section>
+<form id="ide" class="ficha-i" novalidate>
+{campo('titulo', 60, 'Como se chama?', 'What is it called?', 'Pode ser provisório.', 'A working title is fine.', obrig=True)}
+{campo('frase', 200, 'O jogo numa frase', 'The game in one sentence', 'Como o dirias a um amigo no café.', 'As you would tell a friend.', True, True, ph=('Dois pistoleiros, um desenho com o dedo, e quem perder paga a rodada.', 'Two gunslingers, one finger pattern, and the loser buys the round.'))}
+{campo('faz', 800, 'O que faz quem joga?', 'What does the player do?', 'Os gestos que se repetem: toca, arrasta, escolhe, foge… É a pergunta mais importante.', 'The moves that repeat: tap, drag, choose, escape… This is the most important question.', True, True)}
+{campo('ganha', 500, 'Como se ganha? E como se perde?', 'How do you win? And lose?', area=True)}
+{campo('graca', 500, 'Porque é que apetece jogar outra vez?', 'Why would you play it again?', 'Um recorde, um amigo para vencer, uma história, uma surpresa…', 'A record, a friend to beat, a story, a surprise…', True)}
+{escolhe('jogadores', 'Joga-se como?', 'How is it played?', [('Sozinho', 'Alone'), ('A dois', 'Two players'), ('Em grupo', 'In a group'), ('Tanto faz', 'Any')])}
+{escolhe('aparelho', 'Onde?', 'Where?', [('Telemóvel', 'Phone'), ('Computador', 'Computer'), ('Nos dois', 'Both')])}
+{escolhe('tempo', 'Quanto dura uma partida?', 'How long is one game?', [('Um minuto', 'A minute'), ('5 a 10 minutos', '5 to 10 minutes'), ('Muito tempo', 'A long time')])}
+{campo('parecido', 200, 'Parece-se com algum jogo ou filme?', 'Does it resemble a game or film?', 'Serve só para percebermos o ambiente: o teu jogo será diferente.', 'Only to understand the mood: yours will be different.')}
+{campo('aspeto', 400, 'Como o imaginas?', 'How do you picture it?', 'O sítio, a época, as cores, a música.', 'The place, the era, the colours, the music.', True)}
+{campo('nome', 40, 'O teu nome ou alcunha', 'Your name or nickname', 'Para te pormos nos créditos, se o jogo for feito.', 'So we can credit you if the game gets made.')}
+<label>{t2('O teu email <small>(se quiseres)</small>', 'Your email <small>(optional)</small>', 'b')}{t2('Só para te fazermos uma pergunta ou dizermos que o jogo saiu.', 'Only to ask you a question or tell you the game is out.', 'small')}<input name="email" type="email" maxlength="120" autocomplete="email"></label>
+<label class="mel" aria-hidden="true">Site<input name="site" tabindex="-1" autocomplete="off"></label>
+<label class="ac"><input type="checkbox" name="aceito">{t2('A ideia é minha, e podem usá-la, mudá-la e publicá-la num jogo, sem pagamento. Se o jogo for feito a partir dela, o meu nome entra nos créditos. Podemos não a fazer, ou já ter uma parecida.', 'The idea is mine, and you may use, change and publish it in a game, without payment. If a game is made from it, my name goes in the credits. You may not make it, or may already have a similar one.')}</label>
+<button class="bt p g" id="ideB" type="submit">{t2('Enviar a ideia', 'Send the idea')}</button>
+<p class="msg" id="ideM" role="status"></p>
+{t2('Se és menor, pede a quem toma conta de ti antes de deixares o teu email. O que fazemos com os dados está em <a href="../privacidade/">Privacidade</a>.', 'If you are a minor, ask a parent or guardian before leaving your email. What we do with your data is under <a href="../privacidade/">Privacy</a>.', 'p', 'class="mut" style="font-size:15px;margin:0"')}
+</form>
+<div class="caixa" id="ideF" hidden tabindex="-1" style="max-width:720px">{t2('Recebida. Obrigado!', 'Got it. Thank you!', 'h2')}{t2('Lemos todas. Se deixaste o email e precisarmos de saber mais, escrevemos-te.', 'We read every one. If you left your email and we need to know more, we will write.', 'p')}<button class="bt s" id="ideO" type="button">{t2('Tenho outra', 'I have another one')}</button></div>
+</div>
+<section class="b" style="margin-top:46px"><div class="w dois-l"><div>{t2('Ou paga uma rodada ao criador', 'Or buy the creator a round', 'h2')}{t2('Em troca levas logo os segredos dos jogos de que mais gostas: coisas que estão nas regras e que o jogo nunca conta.', 'In return you get the secrets of the games you like most, right away: things built into the rules that the game never tells you.', 'p', 'class="mut"')}</div>
+{rodada_bloco('../')}</div></section>
+<script>{LINGUA_JS}{RODADA_JS}{{const K='gof-ideia',f=$('ide'),m=$('ideM'),b=$('ideB'),tira=()=>Object.fromEntries(new FormData(f)),diz=(t,mau)=>{{m.textContent=t;m.classList.toggle('mau',!!mau)}};
+// o rascunho fica neste aparelho, sem o email, para não se perder a meio
+try{{const g=JSON.parse(localStorage.getItem(K)||'{{}}');for(const k in g)if(f.elements[k])f.elements[k].value=g[k]}}catch(e){{}}
+f.oninput=()=>{{const d=tira();delete d.email;delete d.site;delete d.aceito;try{{localStorage.setItem(K,JSON.stringify(d))}}catch(e){{}}}};
+f.onsubmit=async e=>{{e.preventDefault();const d=tira();for(const k of ['titulo','frase','faz'])if((d[k]||'').trim().length<3){{diz(tx('Falta responder a esta pergunta.','This question still needs an answer.'),1);f.elements[k].focus();return}}
+if(!d.aceito){{diz(tx('Falta aceitar as condições.','Please accept the conditions.'),1);f.elements.aceito.focus();return}}if(d.email&&!f.elements.email.checkValidity()){{diz(tx('O email não parece certo.','That email does not look right.'),1);f.elements.email.focus();return}}
+b.disabled=true;diz(tx('A enviar…','Sending…'));try{{await pede('/ideias',{{...d,aceito:true}});try{{localStorage.removeItem(K)}}catch(x){{}}f.reset();diz('');f.hidden=true;$('ideF').hidden=false;$('ideF').focus();$('ideF').scrollIntoView({{block:'center'}})}}catch(x){{diz(x.message,1)}}b.disabled=false}};
+$('ideO').onclick=()=>{{f.hidden=false;$('ideF').hidden=true;f.elements.titulo.focus()}}}}</script>"""
+    return pagina('ideias/', f'Tens uma ideia para um jogo? | {NOME}', 'Conta-nos a tua ideia de jogo em poucas perguntas. Se a fizermos, o teu nome entra nos créditos.', corpo, 'ideias', extra_head=FICHA_CSS, anuncios=False)
+
+
+def rodada():
+    corpo = f"""<div class="w"><section class="hero" style="padding-bottom:26px">
+{t2('Paga uma rodada ao criador', 'Buy the creator a round', 'h1')}
+{t2('Os jogos são feitos em Portugal, por um criador independente. Se te divertiste, paga-lhe uma rodada e leva segredos que o jogo nunca conta.', 'These games are made in Portugal by an independent creator. If you had fun, buy him a round and take home secrets the game never tells.', 'p', 'class="lead"')}
+</section><div class="dois-l" style="padding-bottom:46px">{rodada_bloco('../')}
+<div class="caixa">{t2('O que levas', 'What you get', 'h2')}<ul style="padding-left:20px;margin:0">
+{t2('Entre 4 e 5 segredos por jogo: números das regras, atalhos e truques, tirados do próprio jogo.', '4 to 5 secrets per game: numbers from the rules, shortcuts and tricks, taken from the game itself.', 'li')}
+{t2('Aparecem mal o pagamento é confirmado, numa página só tua.', 'They show up as soon as the payment is confirmed, on a page of your own.', 'li')}
+{t2('Com 5 € ou mais, são os de todos os jogos, e os dos próximos também.', 'From €5 up, you get them for every game, and for the next ones too.', 'li')}
+{t2('Não dão pontos nem vantagens escondidas: ganhar continua a ser contigo.', 'They give no points or hidden advantages: winning is still up to you.', 'li')}</ul></div></div></div>
+<section class="b" id="condicoes" style="scroll-margin-top:70px"><div class="w texto">{t2('Condições', 'Conditions', 'h2')}
+{t2(f'Vendido por {e(RESPONSAVEL)}, {EMAIL}. É um pagamento único, entre 1 € e 100 €, em troca dos segredos: não é uma assinatura. Quem não paga em euros vê o preço na sua moeda antes de confirmar.', f'Sold by {e(RESPONSAVEL)}, {EMAIL}. It is a single payment, between €1 and €100, in exchange for the secrets: not a subscription. If you do not pay in euros, you see the price in your currency before confirming.', 'p')}
+{t2('São conteúdos digitais entregues de imediato. Ao pagar, pedes essa entrega e reconheces que perdes o direito de livre resolução de 14 dias. Se algo correr mal e não os receberes, escreve-nos e resolvemos ou devolvemos o dinheiro.', 'They are digital content delivered immediately. By paying, you ask for that delivery and accept that you lose the 14-day right of withdrawal. If something goes wrong and you do not get them, write to us and we will fix it or refund you.', 'p')}
+{t2('Se és menor, só com o acordo de quem toma conta de ti.', 'If you are a minor, only with the agreement of a parent or guardian.', 'p')}</div></section>
+<script>{LINGUA_JS}{RODADA_JS}</script>"""
+    return pagina('rodada/', f'Paga uma rodada ao criador | {NOME}', f'Paga uma rodada ao criador dos jogos {NOME} e leva segredos que os jogos nunca contam.', corpo, 'rodada', extra_head=FICHA_CSS, anuncios=False)
+
+
+def obrigado():
+    corpo = f"""<div class="w"><section class="hero" style="padding-bottom:20px"><h1 id="obT">{t2('À tua!', 'Cheers!')}</h1><p class="lead" id="obP" role="status">{t2('A confirmar o pagamento…', 'Confirming the payment…')}</p></section>
+<form id="esc" class="ficha-i" hidden style="max-width:900px"><fieldset><legend class="mel">{t2('Jogos', 'Games')}</legend><div class="esc" id="escL"></div></fieldset><button class="bt p g" id="escB" type="submit" disabled style="justify-self:start">{t2('Mostrar os segredos', 'Show the secrets')}</button></form>
+<div id="segs" class="dois-l" style="gap:18px;margin-top:8px"></div>
+<p class="mut" id="obN" hidden style="margin-top:22px">{t2('Guarda este endereço: é a tua página, e os segredos ficam cá. Se só tu os souberes, valem mais.', 'Keep this address: it is your page, and the secrets stay here. They are worth more if only you know them.')} <button class="bt s" id="obC" type="button" style="margin-top:10px">{t2('Copiar o endereço', 'Copy the address')}</button></p>
+<div style="height:46px"></div></div>
+<script>{LINGUA_JS}{{const K='gof-rodada';let s=new URLSearchParams(location.search).get('s')||'';try{{if(s)localStorage.setItem(K,s);else if(s=localStorage.getItem(K)||'')history.replaceState(null,'','?s='+encodeURIComponent(s))}}catch(e){{}}
+const P=$('obP'),diz=t=>{{P.textContent=t}},el=(t,x,c)=>{{const n=document.createElement(t);if(x)n.textContent=x;if(c)n.className=c;return n}};let n=0;
+function mostra(d){{const S=$('segs');S.replaceChildren(...d.segredos.map(j=>{{const c=el('div','','caixa'),u=el('ul','','seg');c.append(el('h2',j.nome));u.append(...j.s.map(x=>el('li',x)));c.append(u);return c}}));$('obN').hidden=!d.segredos.length;
+const f=$('esc');f.hidden=!d.faltam;if(!d.faltam){{diz(tx('Obrigado pela rodada. Aqui tens os teus segredos.','Thanks for the round. Here are your secrets.'));return}}
+const tem=d.segredos.map(x=>x.j);diz(d.faltam===1?tx('Obrigado pela rodada. Escolhe o jogo de que queres os segredos.','Thanks for the round. Pick the game whose secrets you want.'):tx('Obrigado pela rodada. Escolhe '+d.faltam+' jogos.','Thanks for the round. Pick '+d.faltam+' games.'));
+$('escL').replaceChildren(...d.jogos.filter(j=>!tem.includes(j.j)).map(j=>{{const l=el('label'),i=el('input');i.type='checkbox';i.value=j.j;l.append(i,el('span',j.nome));return l}}));
+const I=[...f.querySelectorAll('input')],v=()=>I.filter(i=>i.checked);f.onchange=()=>{{const k=v().length;for(const i of I)i.disabled=!i.checked&&k>=d.faltam;$('escB').disabled=k<1}};$('escB').disabled=true;
+f.onsubmit=async e=>{{e.preventDefault();$('escB').disabled=true;try{{mostra(await pede('/rodada/segredos',{{s,lingua:PT?'pt':'en',jogos:v().map(i=>i.value)}}))}}catch(x){{diz(x.message);$('escB').disabled=false}}}}}}
+async function ve(){{if(!s){{diz(tx('Esta página abre-se depois de pagares uma rodada.','This page opens after you buy a round.'));return}}
+try{{const d=await pede('/rodada/segredos',{{s,lingua:PT?'pt':'en'}});if(d.estado==='pago')return mostra(d);if(d.estado==='expirado')return diz(tx('Este pagamento não chegou ao fim. Nada foi cobrado.','This payment was not completed. Nothing was charged.'));
+diz(tx('A confirmar o pagamento… Se usaste MB WAY, aceita-o na app.','Confirming the payment… If it needs approval, accept it in your app.'));if(++n<60)setTimeout(ve,n<20?3000:8000);else diz(tx('Ainda não há confirmação. Volta a este endereço daqui a pouco.','No confirmation yet. Come back to this address in a while.'))}}
+catch(x){{if(++n<4)setTimeout(ve,2500);else diz(tx('Não encontrámos este pagamento. Se pagaste, escreve-nos para {EMAIL}.','We could not find this payment. If you paid, write to {EMAIL}.'))}}}}
+$('obC').onclick=async()=>{{try{{await navigator.clipboard.writeText(location.href);$('obC').textContent=tx('Copiado','Copied')}}catch(e){{$('obC').textContent=location.href}}}};ve()}}</script>"""
+    return pagina('rodada/obrigado/', f'À tua! | {NOME}', 'Os segredos dos jogos, para quem pagou uma rodada ao criador.', corpo, 'rodada', extra_head='<meta name="robots" content="noindex">\n<meta name="referrer" content="no-referrer">\n' + FICHA_CSS, anuncios=False)
+
+
 def rankings():
     corpo = f"""<div class="w"><section class="hero" style="padding-bottom:20px">
 <h1>Rankings</h1>
@@ -941,11 +1070,15 @@ encher('rkCasas','/casas/ranking',r=>'<li><b>'+esc(r.nome)+'</b><span>'+(MOD[r.m
 def privacidade():
     corpo = f"""<div class="w texto"><section class="hero">
 <h1>Privacidade</h1>
-<p class="lead">Este site mostra os jogos, leva-te até eles e tem alguns jogos rápidos. Não tem contas nem formulários. Os únicos cookies são os dos anúncios da Google, e só com o teu consentimento.</p>
+<p class="lead">Este site mostra os jogos, leva-te até eles e tem alguns jogos rápidos. Não tem contas. Só recebemos dados teus se nos enviares uma ideia ou pagares uma rodada. Os únicos cookies são os dos anúncios da Google, e só com o teu consentimento.</p>
 </section>
 <p class="mut">Versão de {HOJE.day} de dezembro de {HOJE.year}.</p>
 <h2>O que este site guarda</h2>
-<p>Nós não guardamos nada sobre ti. Contamos quantas partidas tem cada jogo por dia, para os pôr por ordem: é só um número, sem saber de quem. Os Jogos rápidos, que se jogam aqui, guardam o progresso, o nível e os recordes só no teu navegador: não os recebemos. Nos Telhados podes desafiar um amigo com um link: leva o nome que escreveres e a tua corrida, vai só para quem o enviares, e nós não o recebemos. As páginas são ficheiros estáticos, servidos pela Cloudflare (Cloudflare Pages). Como qualquer servidor, a Cloudflare trata o endereço IP e os dados técnicos do pedido para entregar a página e proteger o serviço contra abusos; não os usamos para mais nada.</p>
+<p>Nas visitas, não guardamos nada sobre ti. Contamos quantas partidas tem cada jogo por dia, para os pôr por ordem: é só um número, sem saber de quem. Os Jogos rápidos, que se jogam aqui, guardam o progresso, o nível e os recordes só no teu navegador: não os recebemos. Nos Telhados podes desafiar um amigo com um link: leva o nome que escreveres e a tua corrida, vai só para quem o enviares, e nós não o recebemos. As páginas são ficheiros estáticos, servidos pela Cloudflare (Cloudflare Pages). Como qualquer servidor, a Cloudflare trata o endereço IP e os dados técnicos do pedido para entregar a página e proteger o serviço contra abusos; não os usamos para mais nada.</p>
+<h2>Ideias de jogos</h2>
+<p>Se nos enviares uma ideia, guardamos as respostas e, se os deixares, o teu nome e email, na base de dados da Cloudflare. Usamo-los só para avaliar a ideia, falar contigo sobre ela e pôr-te nos créditos. Um aviso com a ideia, sem o teu contacto, chega-nos por email através do Resend. O nome e o email são apagados ao fim de 12 meses, ou 30 dias depois de fecharmos a ideia. Para os apagares antes, escreve-nos. O rascunho do formulário fica só no teu navegador.</p>
+<h2>Rodadas ao criador</h2>
+<p>O pagamento é feito na página do Stripe, que trata o teu nome, email e dados de pagamento segundo a <a href="https://stripe.com/pt-pt/privacy">política de privacidade dele</a>. Vemos no Stripe quem pagou e quanto, porque a lei obriga a guardar as contas, mas nunca os dados do cartão. No nosso servidor fica só a referência do pagamento, o valor e os jogos que escolheste, para os teus segredos continuarem lá.</p>
 <h2>Os jogos</h2>
 <p>Cada jogo abre no seu próprio endereço e tem a sua política de privacidade, que é a que conta quando estás a jogar:</p>
 <ul>
@@ -1073,8 +1206,11 @@ def main():
     escrever('anunciar/index.html', anunciar())
     escrever('avenca/index.html', avenca())
     escrever('rankings/index.html', rankings())
+    escrever('ideias/index.html', ideias())
+    escrever('rodada/index.html', rodada())
+    escrever('rodada/obrigado/index.html', obrigado())
     escrever('404.html', nao_encontrada())
-    urls = [''] + [f'jogos/{j["slug"]}/' for j in JOGOS] + [f'{j["slug"]}/' for j in VISIVEIS] + ['aprender/', 'sobre/', 'contacto/', 'anunciar/', 'avenca/', 'rankings/', 'privacidade/']
+    urls = [''] + [f'jogos/{j["slug"]}/' for j in JOGOS] + [f'{j["slug"]}/' for j in VISIVEIS] + ['aprender/', 'sobre/', 'contacto/', 'anunciar/', 'avenca/', 'rankings/', 'ideias/', 'rodada/', 'privacidade/']
     escrever('sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
              ''.join(f'  <url><loc>{BASE}/{u}</loc><lastmod>{HOJE.isoformat()}</lastmod></url>\n' for u in urls) + '</urlset>\n')
     escrever('robots.txt', f'User-agent: *\nAllow: /\n\nSitemap: {BASE}/sitemap.xml\n')
