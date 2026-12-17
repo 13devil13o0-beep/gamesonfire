@@ -21,7 +21,7 @@ A receita para um jogo já nascer com tudo o que os outros têm.
 | Língua do aparelho ou inglês, e a escolha da língua | `rapidos/lingua.js` |
 | Música com volume, que baixa com falas e sons | `rapidos/musica.js`: um tema por jogo |
 | Nível do perito, pausa, resultado, partilha, voz, vibração | `rapidos/base.js` e `rapidos/ecra.js` |
-| Botão de partilhar no cartão de entrada, no de início e na pausa | `rapidos/partilha.js`; o texto é «nome: frase», ou `convite` em `ECRA.monta` |
+| Código QR e botão de partilhar no cartão de entrada, no de início e na pausa | `rapidos/qr.js` e `rapidos/partilha.js`; o texto é «nome: frase», ou `convite` em `ECRA.monta` |
 | Progresso igual no site instalado e no endereço do jogo | `rapidos/ponte.html` |
 | Versão nova sem cache antiga (`?v=`) | `versoes()` em `tools/gerar.py` |
 
@@ -30,6 +30,7 @@ A receita para um jogo já nascer com tudo o que os outros têm.
 - O que se guarda chama-se sempre `farol-…` (`GOF.guardar('farol-heroi', 1)`), senão não passa entre endereços.
 - Comandos para dedo e para teclado. Testar a 320, 390 e 844 (deitado) e no computador.
 - Mapas reais: só ruas e monumentos, com `© OpenStreetMap` à vista. Nada de nomes de lojas verdadeiras.
+- **Todos os jogos e sites têm código QR** que leva ao seu próprio endereço: sempre preto em fundo branco, com margem, e com 2,5 cm ou mais quando é para ler (os pequenos são só o botão que abre o grande). «Enviar» fica sempre ao lado, para quem está longe. Nunca durante a partida. Sobre imagens que são a alma do jogo, só o ícone discreto: `PARTILHA.veste(botao, true)`.
 - Nada de personagens de outros: heróis e nomes inventados por nós.
 
 ## 4. Antes de cada publicação
