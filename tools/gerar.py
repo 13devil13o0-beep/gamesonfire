@@ -12,11 +12,11 @@ BASE = 'https://gamesonfire.net'
 LEMA = 'Jogos grátis para jogar no telemóvel e no computador, sem instalar nada.'
 # As línguas do Calor Invictus e dos Jogos rápidos. Os outros dois jogos e as páginas do site ainda são só em português.
 LINGUAS = ['pt', 'en', 'es', 'fr', 'it', 'de', 'nl', 'pl', 'ru', 'tr', 'hi', 'id', 'ja', 'zh', 'vi']
-COM_LINGUAS = {'calor-invictus', 'bellathor'}
+COM_LINGUAS = {'calor-invictus', 'bellathor', 'last-round'}
 EMAIL = 'suporte@gamesonfire.net'
 RESPONSAVEL = 'Francisco Guedes'
 ADSENSE = 'ca-pub-5194189885671918'
-HOJE = datetime.date(2026, 12, 16)
+HOJE = datetime.date(2026, 12, 17)
 
 # Anúncios da Google (AdSense, anúncios automáticos). O script entra em todas as páginas com conteúdo;
 # a Google só mostra anúncios depois de aprovar o site, e o pedido de consentimento (RGPD) é a
@@ -115,6 +115,46 @@ JOGOS = [
         'privacidade': None,
         'notas': 'Joga-se sem conta, e o progresso fica no teu aparelho. Nas salas com amigos, o nome que escreveres e os movimentos passam pelo nosso servidor só durante o jogo. '
                  'Mapas: © OpenStreetMap contributors.',
+    },
+    {
+        'slug': 'last-round', 'nome': 'Last Round', 'cor': '#f08a2c', 'cor2': '#ffe08a',
+        'url': 'https://lastround.gamesonfire.net', 'icone': 'img/last-round-icone.png', 'capa': 'img/last-round-capa.jpg',
+        'lema': 'Quem paga a última rodada? Resolve-se num duelo.',
+        'genero': 'Duelo para amigos', 'estado': 'Novo', 'idade': 'Maiores de 16 anos',
+        'preco': 'Grátis, sem conta',
+        'resumo': 'Um duelo do faroeste para jogar à mesa com os amigos. Quando a lanterna acende, ganha quem sacar mais depressa, '
+                  'e quem perde aparece no cartaz «Já foste! Vai na caixa»: é quem paga a rodada.',
+        'texto': [
+            'Antes do duelo, cada um vê o cartaz de procurado do rival, com a arma que calhou aos dois: são seis, todas do tempo do faroeste, e cada jogo novo traz outra. '
+            'Depois, o dedo espera no coldre enquanto os dois pistoleiros se olham nos olhos. A lanterna acende quando lhe apetece, e ninguém sabe quando. '
+            'A partir daí, cada mira do teu padrão é um momento do duelo: abrir o coldre, agarrar, sacar, erguer e apontar. Levantas o dedo, e o tiro sai.',
+            'Cada jogador tem o seu padrão, sorteado ou inventado por ele, e todos têm a mesma dificuldade: o mesmo número de pontos, de curvas e de diagonais. '
+            'Se os dois dispararem quase ao mesmo tempo, as balas batem uma na outra e repete-se. Quem sacar antes da luz fica de cuecas, '
+            'e quem levantar o dedo cedo de mais acerta no próprio pé.',
+            'Escolhe entre morte súbita, melhor de 3, melhor de 5 ou livre, até 15 duelos. Até ao último atira-se ao chapéu, que volta sempre com mais um furo. '
+            'Joga-se a dois com um só telemóvel deitado na mesa, ou numa sala até 6, cada um no seu: quem ganha está safo, e o último a perder paga. '
+            'A rodada pode ser de café, de sumo ou do que quiserem. É ficção de banda desenhada, sem sangue.',
+        ],
+        'destaques': [
+            ('Um telemóvel chega', 'Deitado na mesa, um em cada ponta, com a mesma luz no mesmo instante.'),
+            ('Salas até 6', 'Apontam a câmara ao código QR e entram, sem instalar nada.'),
+            ('Justo para todos', 'Padrões de igual dificuldade, e cada tempo conta desde a luz no próprio ecrã.'),
+            ('Alvo no chapéu', 'Morte súbita, melhor de 3, melhor de 5 ou livre até 15 duelos.'),
+            ('Cartazes de época', 'O de procurado, antes do duelo, e o «Já foste!», pronto a mandar ao grupo.'),
+            ('Em 15 línguas', 'Português, inglês, espanhol, francês e mais onze.'),
+        ],
+        'controlos': [
+            ('Pôr a mão no coldre', 'carregar na primeira mira', 'dedo na primeira mira'),
+            ('Sacar e apontar', 'arrastar o rato pelo padrão', 'arrastar o dedo pelo padrão'),
+            ('Disparar', 'largar o botão do rato', 'levantar o dedo'),
+            ('Pausa', 'Esc', 'botão de pausa'),
+        ],
+        'galeria': [('img/last-round-luz.jpg', 'A luz acendeu: cada mira acertada é um movimento do pistoleiro'),
+                    ('img/last-round-olhos.jpg', 'À espera da luz, olhos nos olhos'),
+                    ('img/last-round-cartaz.jpg', 'Antes do duelo, o cartaz do rival; no fim, o de quem paga a rodada')],
+        'privacidade': None,
+        'notas': 'Joga-se sem conta, e as tuas escolhas ficam no teu aparelho. Nas salas com amigos, o nome que escreveres e os disparos passam pelo nosso servidor só durante o jogo. '
+                 'O jogo não mede se alguém está em condições de conduzir: quem bebeu não conduz.',
     },
     {
         'slug': 'skytravellers', 'nome': 'Skytravellers', 'cor': '#ffb02e', 'cor2': '#5fd4ff',
@@ -640,7 +680,7 @@ def estrelas():
 SUBDOMINIOS = ['telhados', 'blocos', 'cartas', 'planetas', 'biberoes', 'azulejos']
 
 # Ordem dos jogos em destaque no início. Os Jogos rápidos que aqui entram saem da secção de baixo, para não aparecerem duas vezes.
-TOPO = ['calor-invictus', 'bellathor', 'telhados', 'skytravellers', 'human-kagoshico']
+TOPO = ['calor-invictus', 'bellathor', 'last-round', 'telhados', 'skytravellers', 'human-kagoshico']
 DESTAQUE = [next(x for x in JOGOS + VISIVEIS if x['slug'] == k) for k in TOPO]
 RESTO = [x for x in VISIVEIS if x['slug'] not in TOPO]
 
@@ -653,8 +693,8 @@ def inicio():
 <section class="hero">
   <h1>Escolhe um jogo e começa já.</h1>
   <p class="lead">{e(LEMA)} Todos abrem no navegador, e todos se podem instalar no telemóvel como uma app.</p>
-  <p class="mut">O Calor Invictus, o Bellathor e os Jogos rápidos falam {len(LINGUAS)} línguas: abrem na do teu aparelho ou, se não a tivermos, em inglês. O Skytravellers e o Human Kagoshico são em português.</p>
-  <p class="mut" lang="en">Free browser games in {len(LINGUAS)} languages. Calor Invictus, Bellathor and the quick games open in your device's language, or in English.</p>
+  <p class="mut">O Calor Invictus, o Bellathor, o Last Round e os Jogos rápidos falam {len(LINGUAS)} línguas: abrem na do teu aparelho ou, se não a tivermos, em inglês. O Skytravellers e o Human Kagoshico são em português.</p>
+  <p class="mut" lang="en">Free browser games in {len(LINGUAS)} languages. Calor Invictus, Bellathor, Last Round and the quick games open in your device's language, or in English.</p>
   <ul class="pilulas"><li>Telemóvel e computador</li><li>{len(LINGUAS)} línguas</li><li>Sem descarregar nada</li><li>{len(JOGOS) + len(VISIVEIS)} jogos</li></ul>
 </section>
 <div class="grelha dois">{''.join(cartao(j, '') if j in JOGOS else cartao_rapido(j, '', True) for j in DESTAQUE)}</div>
@@ -673,7 +713,7 @@ def inicio():
   <div class="tres" style="margin-top:18px">
     <div class="caixa"><h3>Android e computador</h3><p>No Chrome, Edge ou Samsung Internet, toca no jogo e depois em «Instalar».</p></div>
     <div class="caixa"><h3>iPhone e iPad</h3><p>No Safari, abre o jogo, toca em Partilhar e depois em «Adicionar ao ecrã principal».</p></div>
-    <div class="caixa"><h3>Sem conta, se quiseres</h3><p>O Calor Invictus, o Bellathor e o Skytravellers jogam-se sem criar conta. O progresso fica no teu aparelho.</p></div>
+    <div class="caixa"><h3>Sem conta, se quiseres</h3><p>O Calor Invictus, o Bellathor, o Last Round e o Skytravellers jogam-se sem criar conta. O progresso fica no teu aparelho.</p></div>
   </div>
 </div></section>"""
     ld = {"@context": "https://schema.org", "@type": "ItemList", "name": NOME,
@@ -762,7 +802,7 @@ def sobre():
 <h1>Sobre</h1>
 <p class="lead">{e(NOME)} junta os jogos que fazemos em Portugal: jogos para o telemóvel e o computador, que abrem no navegador e se instalam como uma app.</p>
 </section>
-<p>Cada jogo tem um mundo e um público diferentes. O <a href="../jogos/calor-invictus/">Calor Invictus</a> é ação em mundo aberto, na cidade que escolheres. O <a href="../jogos/bellathor/">Bellathor</a> é um filme de assalto pelos telhados de Lisboa, sozinho ou com amigos. O <a href="../jogos/skytravellers/">Skytravellers</a> é uma aventura espacial que ensina o céu verdadeiro. O <a href="../jogos/human-kagoshico/">Human Kagoshico</a> é uma simulação de vida, em que se cuida de um humano virtual até aos 21 anos.</p>
+<p>Cada jogo tem um mundo e um público diferentes. O <a href="../jogos/calor-invictus/">Calor Invictus</a> é ação em mundo aberto, na cidade que escolheres. O <a href="../jogos/bellathor/">Bellathor</a> é um filme de assalto pelos telhados de Lisboa, sozinho ou com amigos. O <a href="../jogos/last-round/">Last Round</a> é um duelo do faroeste para decidir, à mesa, quem paga a rodada. O <a href="../jogos/skytravellers/">Skytravellers</a> é uma aventura espacial que ensina o céu verdadeiro. O <a href="../jogos/human-kagoshico/">Human Kagoshico</a> é uma simulação de vida, em que se cuida de um humano virtual até aos 21 anos.</p>
 <p>O que os une é a forma de os fazer: escritos em português de Portugal, quase todos traduzidos em {len(LINGUAS)} línguas, sem obrigar a descarregar nada, com voz e som pensados para o telemóvel, e com a privacidade levada a sério. Nenhum dos jogos pede mais dados do que precisa, e os que se jogam sem conta guardam o progresso só no teu aparelho.</p>
 <p>Gostamos de jogos que deixam alguma coisa quando se fecham. No Skytravellers isso é literal: cada estrela visitada traz um facto real, sempre separado da ficção. Os factos estão também na página <a href="../aprender/">Aprender</a>.</p>
 <h2 style="margin-top:34px">Quem somos</h2>
@@ -890,6 +930,7 @@ def privacidade():
 <ul>
 <li><b>Calor Invictus</b>: <a href="https://calor.gamesonfire.net/privacidade.html">política de privacidade</a>.</li>
 <li><b>Bellathor</b>: sem conta; o progresso fica no teu navegador. Nas salas com amigos, o nome que escreveres, o aspeto do teu herói e os movimentos passam pelo nosso servidor (Cloudflare) para chegarem aos outros jogadores, e são apagados quando a sala fica vazia.</li>
+<li><b>Last Round</b>: sem conta; as tuas escolhas ficam no teu navegador. Nas salas com amigos, o nome que escreveres, a personagem e os disparos passam pelo nosso servidor (Cloudflare) para chegarem aos outros jogadores, e são apagados quando a sala fica vazia.</li>
 <li><b>Skytravellers</b>: sem conta; o progresso fica no teu navegador. As fotografias do céu carregam da Wikimedia Commons.</li>
 <li><b>Human Kagoshico</b>: <a href="https://kagoshico.gamesonfire.net/privacidade.html">política de privacidade</a>.</li>
 </ul>
@@ -949,7 +990,13 @@ def imagens():
     c.set_source_rgb(.94, .95, 1); c.set_font_size(96); c.move_to(80, 330); c.show_text(NOME)
     c.set_font_size(38); c.set_source_rgb(.68, .71, .86)
     c.move_to(80, 410); c.show_text('Jogos grátis no telemóvel e no computador')
-    c.move_to(80, 465); c.show_text(' · '.join(j['nome'] for j in JOGOS))
+    # os nomes partem-se em linhas que cabem na imagem
+    c.set_font_size(32); linhas = ['']
+    for j in JOGOS:
+        t = (linhas[-1] + ' · ' if linhas[-1] else '') + j['nome']
+        if c.text_extents(t)[2] > W - 160: linhas.append(j['nome'])
+        else: linhas[-1] = t
+    for k, t in enumerate(linhas): c.move_to(80, 458 + k * 42); c.show_text(t)
     c.set_font_size(30); c.set_source_rgb(1, .69, .18); c.move_to(80, 560); c.show_text(BASE.replace('https://', ''))
     s.write_to_png(os.path.join(RAIZ, 'img/partilha.png'))
 
@@ -958,7 +1005,7 @@ def app():
     """O site instala-se como app (PWA): manifesto e um service worker pequeno, que guarda as páginas para abrirem sem rede."""
     import json
     escrever('manifest.webmanifest', json.dumps({
-        'name': NOME, 'short_name': NOME, 'description': 'Jogos grátis no telemóvel e no computador, quase todos em 15 línguas: Calor Invictus, Bellathor, Telhados, Skytravellers, Human Kagoshico e mais.',
+        'name': NOME, 'short_name': NOME, 'description': 'Jogos grátis no telemóvel e no computador, quase todos em 15 línguas: Calor Invictus, Bellathor, Last Round, Telhados, Skytravellers, Human Kagoshico e mais.',
         'id': '/', 'lang': 'pt-PT', 'start_url': '/', 'scope': '/', 'display': 'standalone',
         # no computador, os jogos grandes abrem dentro do site instalado, sem barra (cada um confirma-o em /.well-known/web-app-origin-association)
         'scope_extensions': [{'type': 'origin', 'origin': j['url']} for j in JOGOS], 'background_color': '#07091a', 'theme_color': '#07091a',

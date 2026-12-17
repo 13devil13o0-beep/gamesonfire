@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Last Round — Quem paga a última rodada? Resolve-se num duelo. | Games on Fire</title>
+<meta name="description" content="Um duelo do faroeste para jogar à mesa com os amigos. Quando a lanterna acende, ganha quem sacar mais depressa, e quem perde aparece no cartaz «Já foste! Vai na caixa»: é quem paga a rodada.">
+<link rel="canonical" href="https://gamesonfire.net/jogos/last-round/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Games on Fire">
+<meta property="og:title" content="Last Round — Quem paga a última rodada? Resolve-se num duelo. | Games on Fire">
+<meta property="og:description" content="Um duelo do faroeste para jogar à mesa com os amigos. Quando a lanterna acende, ganha quem sacar mais depressa, e quem perde aparece no cartaz «Já foste! Vai na caixa»: é quem paga a rodada.">
+<meta property="og:url" content="https://gamesonfire.net/jogos/last-round/">
+<meta property="og:image" content="https://gamesonfire.net/img/last-round-capa.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#07091a">
+<script>/* os endereços dos jogos rápidos só servem o jogo; o resto está em https://gamesonfire.net */(function(){var h=location.hostname.match(/^([a-z]+)[.]gamesonfire[.]net$/),s=["blocos", "cartas", "planetas", "biberoes", "azulejos", "telhados"];if(h&&s.indexOf(h[1])>=0)location.replace(location.pathname==='/'?'/'+h[1]+'/jogar/':'https://gamesonfire.net'+location.pathname)})()</script>
+<script>/* tema: o escolhido no botão ou, sem escolha, o do aparelho */(function(){var t;try{t=localStorage.getItem("gof-tema")}catch(e){}if(t!=="claro"&&t!=="escuro")t=matchMedia("(prefers-color-scheme: light)").matches?"claro":"escuro";document.documentElement.dataset.tema=t;document.querySelector("meta[name=theme-color]").content=t==="claro"?"#f6f6fc":"#07091a"})()</script>
+<meta name="google-adsense-account" content="ca-pub-5194189885671918">
+<link rel="icon" type="image/png" href="../../img/favicon.png?v=2">
+<link rel="apple-touch-icon" href="../../img/icone-180.png?v=2">
+<link rel="manifest" href="../../manifest.webmanifest">
+<meta name="apple-mobile-web-app-title" content="Games on Fire">
+<style>
+:root{color-scheme:dark;--bg:#07091a;--bg2:#0e1330;--ink:#eef1ff;--mut:#a3abcf;--line:rgba(160,175,240,.18);--ac:#ffb02e;--r:18px;--topo:rgba(7,9,26,.72);--etq:rgba(7,9,26,.85);--leve:rgba(255,255,255,.06);--leve2:rgba(255,255,255,.03);--luz1:#24184d;--luz2:#0f2a4a;--tinta:100%}
+:root[data-tema=claro]{color-scheme:light;--bg:#f6f6fc;--bg2:#fff;--ink:#15182e;--mut:#535b7c;--line:rgba(45,55,120,.17);--topo:rgba(255,255,255,.82);--etq:rgba(255,255,255,.93);--leve:rgba(45,55,120,.08);--leve2:rgba(45,55,120,.03);--luz1:#ffe3ef;--luz2:#e2edff;--tinta:52%}
+/* no claro, as cores vivas dos jogos escurecem quando são texto, para se lerem */
+.cartao,.caixa,.ceu,.rank,.jogo-hero,section{--ct:color-mix(in srgb,var(--c,var(--ac)) var(--tinta),#1b1030)}
+.tema{flex:none;width:40px;height:40px;display:grid;place-items:center;border-radius:12px;border:1px solid var(--line);background:none;color:var(--ink);cursor:pointer;padding:0}.tema svg{width:19px;height:19px}.tema .sol{display:none}[data-tema=claro] .tema .sol{display:block}[data-tema=claro] .tema .lua{display:none}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(1200px 600px at 80% -10%,var(--luz1) 0,transparent 60%),radial-gradient(900px 500px at -10% 20%,var(--luz2) 0,transparent 55%),var(--bg);
+  color:var(--ink);font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit}img{max-width:100%;display:block}
+.w{max-width:1120px;margin:0 auto;padding:0 20px}
+header.top{position:sticky;top:0;z-index:5;backdrop-filter:blur(10px);background:var(--topo);border-bottom:1px solid var(--line)}
+header.top .w{position:relative;display:flex;align-items:center;gap:18px;height:62px}
+.inst{flex:none;font:inherit;font-weight:700;font-size:15px;color:#fff;background:linear-gradient(90deg,#ff4fa3,#7b5cff);border:0;border-radius:999px;padding:8px 14px;cursor:pointer}
+.ios{position:fixed;inset:0;z-index:50;display:flex;align-items:flex-end;justify-content:center;background:rgba(3,4,12,.7);padding:16px}.ios>div{max-width:440px;width:100%;background:var(--bg2);border:1px solid var(--line);border-radius:18px;padding:20px}.ios ol{padding-left:22px;margin:10px 0 16px}
+.marca{position:relative;white-space:nowrap;display:flex;align-items:center;gap:10px;font:inherit;font-weight:800;font-size:19px;letter-spacing:-.01em;color:var(--ink);background:none;border:1px solid transparent;border-radius:13px;min-height:46px;padding:0 12px;margin-left:-13px;cursor:pointer}.marca svg{width:19px;height:19px;color:var(--mut);flex:none}.marca:hover,.marca[aria-expanded=true]{background:var(--leve);border-color:var(--line)}.marca:hover svg{color:var(--ac)}
+.marca::after{content:attr(data-dica);position:absolute;left:12px;top:calc(100% + 6px);background:var(--ink);color:var(--bg);font-size:14px;font-weight:650;padding:6px 11px;border-radius:9px;opacity:0;pointer-events:none;transition:opacity .15s}@media(hover:hover){.marca:hover::after,.marca:focus-visible::after{opacity:1}}.marca[aria-expanded=true]::after{opacity:0!important}
+.part{position:absolute;z-index:6;left:14px;top:calc(100% + 6px);display:grid;min-width:230px;padding:8px;background:var(--bg2);border:1px solid var(--line);border-radius:14px;box-shadow:0 14px 40px rgba(0,0,0,.35)}.part[hidden]{display:none}.part a,.part button{display:flex;align-items:center;min-height:46px;padding:0 14px;border-radius:10px;font:inherit;font-weight:650;color:var(--ink);background:none;border:0;text-decoration:none;text-align:left;cursor:pointer}.part a:hover,.part button:hover{background:var(--leve)}
+.marca i{display:flex;gap:4px}.marca i b{width:10px;height:10px;border-radius:50%}
+nav.m{margin-left:auto;display:flex;gap:4px}nav.m a{text-decoration:none;color:var(--mut);padding:8px 12px;border-radius:10px;font-size:15px}
+nav.m a:hover,nav.m a[aria-current]{color:var(--ink);background:var(--leve)}
+/* tablet e telemóvel: o cabeçalho cabe sempre em 320 ou mais, com o botão de instalar à vista. Num ecrã estreito, as bolinhas ficam por cima do nome, a começar no «a» */
+@media(max-width:960px){header.top .w{gap:8px}nav.m{gap:0}nav.m a{padding:8px 9px}.inst{padding:7px 10px}.inst span{display:none}}
+@media(max-width:800px){nav.m a.sec{display:none}}
+@media(max-width:560px){header.top .w{gap:4px;padding-left:14px;padding-right:14px}.marca{display:grid;grid-template-columns:auto auto;gap:3px 8px;align-content:center;font-size:17px;padding:0 8px;margin-left:-9px}.marca i{grid-area:1/1;margin-left:.78em}.marca i b{width:7px;height:7px}.marca span{grid-area:2/1;line-height:1.1}.marca svg{grid-area:1/2/3/3;align-self:center}nav.m a{padding:8px 7px}}
+@media(max-width:430px){nav.m a.ini[aria-current],nav.m a.ini:not([aria-current])~a{display:none}}
+.pod{display:none}
+@media(max-width:345px){h1{font-size:30px}.ficha dd{overflow-wrap:anywhere}nav.m a{padding:8px 3px}nav.m a.rk{display:grid;place-items:center;width:42px;height:40px;padding:0}.pod{display:block;width:32px;height:22px}nav.m a.rk span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}
+h1,h2,h3{line-height:1.15;letter-spacing:-.02em;margin:0 0 .4em}
+h1{font-size:clamp(34px,6vw,58px);font-weight:850}h2{font-size:clamp(26px,3.6vw,36px);font-weight:800}h3{font-size:20px}
+p{margin:0 0 1em}.mut{color:var(--mut)}
+.hero{padding:64px 0 36px}.hero p.lead{font-size:clamp(18px,2.2vw,21px);color:var(--mut);max-width:640px}
+.pilulas{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0;padding:0;list-style:none}
+.pilulas li{border:1px solid var(--line);border-radius:999px;padding:5px 12px;font-size:14px;color:var(--mut)}
+.grelha{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(310px,100%),1fr));gap:20px;margin:10px 0 50px}
+@media(min-width:720px){.grelha.dois{grid-template-columns:1fr 1fr}}
+.cartao{position:relative;display:flex;flex-direction:column;background:var(--bg2);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;transition:transform .2s,border-color .2s}
+.cartao:hover{transform:translateY(-3px);border-color:var(--c)}
+.cartao .capa{aspect-ratio:1200/630;object-fit:cover;width:100%;height:auto;border-bottom:1px solid var(--line)}
+.cartao .corpo{padding:18px 18px 20px;display:flex;flex-direction:column;gap:8px;flex:1}
+.cartao .cab{display:flex;align-items:center;gap:12px}.cartao .cab img{width:46px;height:46px;border-radius:12px}
+.cartao h3{margin:0}.cartao .gen{font-size:13px;color:var(--ct);font-weight:700;text-transform:uppercase;letter-spacing:.06em}
+.cartao .acoes{display:flex;flex-wrap:wrap;gap:10px;margin-top:auto;padding-top:8px}.cartao .abre{color:inherit;text-decoration:none}.cartao .abre::after{content:"";position:absolute;inset:0;z-index:1;border-radius:inherit}.cartao .abre:focus-visible{outline:0}.cartao:has(.abre:focus-visible){outline:3px solid var(--ct);outline-offset:3px}.cartao:active{transform:scale(.985)}.cartao .mais{position:relative;z-index:2;color:var(--mut);font-size:15px;padding:10px 12px 10px 0;margin:-6px 0 -8px}.cartao .etq.tem{left:auto;right:14px}
+.etq{position:absolute;top:12px;left:12px;background:var(--etq);border:1px solid var(--c);color:var(--ink);font-size:13px;font-weight:700;padding:4px 10px;border-radius:999px}
+button.bt{font-family:inherit;cursor:pointer}.bt[hidden]{display:none}.bt{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 20px;border-radius:12px;font-weight:750;text-decoration:none;font-size:16px;border:1px solid transparent}
+.bt.p{background:var(--c,var(--ac));color:#140d00}.bt.p:hover{filter:brightness(1.08)}
+.bt.s{border-color:var(--line);color:var(--ink);background:var(--leve2)}.bt.s:hover{border-color:var(--c,var(--ac))}
+.bt.g{min-height:56px;font-size:18px;padding:0 28px}
+section.b{padding:46px 0;border-top:1px solid var(--line)}
+.tres{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:16px}
+.caixa{background:var(--bg2);border:1px solid var(--line);border-radius:var(--r);padding:20px}
+.caixa h3{color:var(--ct);font-size:17px;margin-bottom:6px}.caixa p{margin:0;color:var(--mut);font-size:15.5px}
+.facto{border-left:3px solid var(--ac);padding:2px 0 2px 16px;margin:0 0 18px}.facto b{display:block}
+.jogo-hero{padding:40px 0 30px;display:grid;grid-template-columns:1.05fr 1fr;gap:34px;align-items:center}
+@media(max-width:860px){.jogo-hero{grid-template-columns:1fr}}
+.jogo-hero img.capa{border-radius:var(--r);border:1px solid var(--line);width:100%;height:auto;aspect-ratio:1200/630;object-fit:cover}
+.jogo-hero .bt.s{margin-left:4px}.ficha{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;margin:18px 0 22px;font-size:15.5px}.ficha dt{color:var(--mut)}.ficha dd{margin:0;font-weight:650}
+table{width:100%;border-collapse:collapse;font-size:15.5px;background:var(--bg2);border-radius:var(--r);overflow:hidden}
+th,td{text-align:left;padding:11px 14px;border-bottom:1px solid var(--line)}th{color:var(--mut);font-weight:600;font-size:14px}
+.galeria{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));gap:14px}
+.galeria figure{margin:0}.galeria img{border-radius:14px;border:1px solid var(--line);width:100%;max-height:520px;object-fit:cover}
+.galeria figcaption{font-size:14px;color:var(--mut);margin-top:6px}
+.passos{counter-reset:p;list-style:none;padding:0;margin:0;display:grid;gap:12px}
+.passos li{counter-increment:p;position:relative;padding-left:44px}.passos li:before{content:counter(p);position:absolute;left:0;top:0;width:30px;height:30px;border-radius:50%;background:var(--c,var(--ac));color:#140d00;font-weight:800;display:grid;place-items:center;font-size:15px}
+.texto{max-width:760px}.texto p{font-size:17.5px}
+.ceu{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr));gap:14px}
+.ceu .caixa b{display:block;margin-bottom:4px;color:var(--ink)}.ceu .caixa small{color:var(--ct);font-weight:700;font-size:12.5px;text-transform:uppercase;letter-spacing:.05em}
+footer{border-top:1px solid var(--line);padding:34px 0 50px;color:var(--mut);font-size:15px}
+footer .w{display:flex;flex-wrap:wrap;gap:16px 28px;align-items:center}footer nav{display:flex;gap:18px;flex-wrap:wrap}footer a{text-decoration:none}footer a:hover{color:var(--ink)}
+.patro{margin:0 0 40px}.patro .rot{font-size:12.5px;color:var(--mut);margin:0 0 6px;letter-spacing:.02em}
+.patro a.ban img{width:100%;height:auto;aspect-ratio:4/1;object-fit:cover;border-radius:14px;border:1px solid var(--line)}
+.patro .conv{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;padding:22px 24px;border-radius:14px;border:1px dashed rgba(255,176,46,.55);background:linear-gradient(100deg,rgba(255,176,46,.10),rgba(255,79,163,.08) 50%,rgba(123,92,255,.10))}
+.patro .conv b{font-size:19px;display:block}.patro .conv span{color:var(--mut);font-size:15px}
+.precos{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(250px,100%),1fr));gap:16px}
+.rank{list-style:none;counter-reset:r;padding:0;margin:14px 0 0;display:grid;gap:8px;max-width:680px}.rank li{counter-increment:r;display:flex;gap:12px;align-items:baseline;flex-wrap:wrap;background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:10px 14px}.rank li:not(.mut)::before{content:counter(r)'.';font-weight:800;color:var(--ct);min-width:26px}.rank li span{color:var(--mut);font-size:15px}
+.precos .caixa ul{margin:10px 0 0;padding-left:18px;color:var(--mut);font-size:15px}
+footer button.lnk{background:none;border:0;color:inherit;font:inherit;padding:0;cursor:pointer}footer button.lnk:hover{color:var(--ink)}
+.migalhas{font-size:14px;color:var(--mut);padding-top:22px}.migalhas a{text-decoration:none}
+:focus-visible{outline:3px solid var(--ac);outline-offset:3px;border-radius:6px}
+</style>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5194189885671918" crossorigin="anonymous"></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoGame", "name": "Last Round", "url": "https://lastround.gamesonfire.net", "description": "Um duelo do faroeste para jogar à mesa com os amigos. Quando a lanterna acende, ganha quem sacar mais depressa, e quem perde aparece no cartaz «Já foste! Vai na caixa»: é quem paga a rodada.", "genre": "Duelo para amigos", "inLanguage": ["pt", "en", "es", "fr", "it", "de", "nl", "pl", "ru", "tr", "hi", "id", "ja", "zh", "vi"], "gamePlatform": ["Navegador", "Android", "iOS", "Windows", "macOS"], "applicationCategory": "Game", "operatingSystem": "Qualquer (navegador)", "image": "https://gamesonfire.net/img/last-round-capa.jpg", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}</script>
+</head>
+<body>
+<header class="top"><div class="w">
+  <button class="marca" id="partilha" type="button" aria-label="Games on Fire: partilhar o site" aria-expanded="false" data-dica="Partilhar o site"><i aria-hidden="true"><b style="background:#ffb02e"></b><b style="background:#ff4fa3"></b><b style="background:#7b5cff"></b></i><span>Games on Fire</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.600 10.500l6.800-4M8.600 13.500l6.800 4"/></svg></button>
+  <nav class="m" aria-label="Principal"><a class="ini" href="../../">Jogos</a><a class="rk" href="../../rankings/"><svg class="pod" viewBox="0 0 32 22" aria-hidden="true"><rect x="11" y="0" width="10" height="10" rx="2" fill="#ffb02e"/><rect x="11" y="11" width="10" height="10" rx="2" fill="#ffb02e" opacity=".45"/><rect x="0" y="11" width="10" height="10" rx="2" fill="#ff4fa3"/><rect x="22" y="11" width="10" height="10" rx="2" fill="#8f75ff"/><g fill="#07091a" font-family="system-ui,sans-serif" font-size="8.5" font-weight="900" text-anchor="middle"><text x="16" y="8">1</text><text x="5" y="19">2</text><text x="27" y="19">3</text></g></svg><span>Rankings</span></a><a class="sec" href="../../aprender/">Aprender</a><a class="sec" href="../../avenca/">Avença</a><a class="sec" href="../../sobre/">Sobre</a><a class="sec" href="../../contacto/">Contacto</a></nav>
+  <button class="tema" id="tema" type="button" aria-label="Mudar para o tema claro"><svg class="lua" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.500A8.500 8.500 0 019.500 4a8.500 8.500 0 1010.500 10.500z"/></svg><svg class="sol" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.500"/><path d="M12 2v2.500M12 19.500V22M2 12h2.500M19.500 12H22M5 5l1.700 1.700M17.300 17.300L19 19M19 5l-1.700 1.700M6.700 17.300L5 19"/></svg></button>
+  <button class="inst" id="instalar" type="button" aria-label="Instalar a app" hidden>📲<span> Instalar</span></button>
+  <div class="part" id="partM" hidden><a href="https://wa.me/?text=Jogos%20gr%C3%A1tis%20no%20Games%20on%20Fire%3A%20https%3A%2F%2Fgamesonfire.net%2F" target="_blank" rel="noopener">WhatsApp</a><a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fgamesonfire.net%2F" target="_blank" rel="noopener">Facebook</a><button id="partC" type="button">Copiar a ligação</button></div>
+</div></header>
+<main>
+<div class="w" style="--c:#f08a2c">
+<div class="migalhas"><a href="../../">Jogos</a> › Last Round</div>
+<section class="jogo-hero">
+  <div>
+    <div class="gen" style="color:var(--ct);font-weight:800;text-transform:uppercase;letter-spacing:.07em;font-size:14px">Duelo para amigos · Novo</div>
+    <h1>Last Round</h1>
+    <p class="lead mut" style="font-size:19px">Um duelo do faroeste para jogar à mesa com os amigos. Quando a lanterna acende, ganha quem sacar mais depressa, e quem perde aparece no cartaz «Já foste! Vai na caixa»: é quem paga a rodada.</p>
+    <dl class="ficha"><dt>Preço</dt><dd>Grátis, sem conta</dd><dt>Idade</dt><dd>Maiores de 16 anos</dd><dt>Línguas</dt><dd>15: abre na do teu aparelho ou em inglês</dd><dt>Onde</dt><dd>Telemóvel e computador, no navegador</dd><dt>Endereço</dt><dd>lastround.gamesonfire.net</dd></dl>
+    <a class="bt p g" data-jogo="https://lastround.gamesonfire.net" href="https://lastround.gamesonfire.net" rel="noopener">Jogar agora</a> 
+  </div>
+  <img class="capa" src="../../img/last-round-capa.jpg" alt="Last Round" width="1200" height="630">
+</section>
+</div>
+<section class="b" style="--c:#f08a2c"><div class="w"><h2>Sobre o jogo</h2><div class="texto"><p>Antes do duelo, cada um vê o cartaz de procurado do rival, com a arma que calhou aos dois: são seis, todas do tempo do faroeste, e cada jogo novo traz outra. Depois, o dedo espera no coldre enquanto os dois pistoleiros se olham nos olhos. A lanterna acende quando lhe apetece, e ninguém sabe quando. A partir daí, cada mira do teu padrão é um momento do duelo: abrir o coldre, agarrar, sacar, erguer e apontar. Levantas o dedo, e o tiro sai.</p><p>Cada jogador tem o seu padrão, sorteado ou inventado por ele, e todos têm a mesma dificuldade: o mesmo número de pontos, de curvas e de diagonais. Se os dois dispararem quase ao mesmo tempo, as balas batem uma na outra e repete-se. Quem sacar antes da luz fica de cuecas, e quem levantar o dedo cedo de mais acerta no próprio pé.</p><p>Escolhe entre morte súbita, melhor de 3, melhor de 5 ou livre, até 15 duelos. Até ao último atira-se ao chapéu, que volta sempre com mais um furo. Joga-se a dois com um só telemóvel deitado na mesa, ou numa sala até 6, cada um no seu: quem ganha está safo, e o último a perder paga. A rodada pode ser de café, de sumo ou do que quiserem. É ficção de banda desenhada, sem sangue.</p></div></div></section>
+<section class="b" style="--c:#f08a2c"><div class="w"><h2>O que tem de especial</h2><div class="tres"><div class="caixa"><h3>Um telemóvel chega</h3><p>Deitado na mesa, um em cada ponta, com a mesma luz no mesmo instante.</p></div><div class="caixa"><h3>Salas até 6</h3><p>Apontam a câmara ao código QR e entram, sem instalar nada.</p></div><div class="caixa"><h3>Justo para todos</h3><p>Padrões de igual dificuldade, e cada tempo conta desde a luz no próprio ecrã.</p></div><div class="caixa"><h3>Alvo no chapéu</h3><p>Morte súbita, melhor de 3, melhor de 5 ou livre até 15 duelos.</p></div><div class="caixa"><h3>Cartazes de época</h3><p>O de procurado, antes do duelo, e o «Já foste!», pronto a mandar ao grupo.</p></div><div class="caixa"><h3>Em 15 línguas</h3><p>Português, inglês, espanhol, francês e mais onze.</p></div></div></div></section>
+<div style="--c:#f08a2c"><section class="b"><div class="w"><h2>Como se joga</h2>
+<div style="overflow-x:auto"><table><thead><tr><th></th><th>Computador</th><th>Telemóvel</th></tr></thead><tbody><tr><td>Pôr a mão no coldre</td><td>carregar na primeira mira</td><td>dedo na primeira mira</td></tr><tr><td>Sacar e apontar</td><td>arrastar o rato pelo padrão</td><td>arrastar o dedo pelo padrão</td></tr><tr><td>Disparar</td><td>largar o botão do rato</td><td>levantar o dedo</td></tr><tr><td>Pausa</td><td>Esc</td><td>botão de pausa</td></tr></tbody></table></div></div></section></div>
+<section class="b"><div class="w"><h2>Imagens</h2><div class="galeria"><figure><img src="../../img/last-round-luz.jpg" alt="A luz acendeu: cada mira acertada é um movimento do pistoleiro" loading="lazy"><figcaption>A luz acendeu: cada mira acertada é um movimento do pistoleiro</figcaption></figure><figure><img src="../../img/last-round-olhos.jpg" alt="À espera da luz, olhos nos olhos" loading="lazy"><figcaption>À espera da luz, olhos nos olhos</figcaption></figure><figure><img src="../../img/last-round-cartaz.jpg" alt="Antes do duelo, o cartaz do rival; no fim, o de quem paga a rodada" loading="lazy"><figcaption>Antes do duelo, o cartaz do rival; no fim, o de quem paga a rodada</figcaption></figure></div></div></section>
+<section class="b" style="--c:#f08a2c"><div class="w" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:34px">
+  <div><h2>Instalar no telemóvel</h2><ol class="passos">
+    <li>Abre <a href="https://lastround.gamesonfire.net">lastround.gamesonfire.net</a> no navegador do telemóvel.</li>
+    <li><b>Android:</b> escolhe «Instalar e jogar» à entrada. <b>iPhone:</b> no Safari, toca em Partilhar e em «Adicionar ao ecrã principal».</li>
+    <li>O ícone fica no ecrã e o jogo abre em ecrã inteiro, como uma app.</li></ol></div>
+  <div><h2>Idade e privacidade</h2><p class="mut">Maiores de 16 anos. Joga-se sem conta, e as tuas escolhas ficam no teu aparelho. Nas salas com amigos, o nome que escreveres e os disparos passam pelo nosso servidor só durante o jogo. O jogo não mede se alguém está em condições de conduzir: quem bebeu não conduz.</p></div>
+</div></section>
+<section class="b"><div class="w"><aside class="patro" aria-label="Espaço publicitário"><div class="conv"><div><b>Este espaço pode ser teu</b><span>Anuncia a tua marca, a tua loja ou o teu jogo a quem joga em 15 línguas.</span></div><a class="bt p" style="--c:#ffb02e" href="../../anunciar/">Anunciar no Games on Fire</a></div></aside><h2>Outros jogos</h2><div class="grelha"><article class="cartao" style="--c:#ff4fa3">
+  <span class="etq">Disponível</span>
+  <img class="capa" src="../../img/calor-capa.jpg" alt="" loading="lazy" width="1200" height="630">
+  <div class="corpo">
+    <div class="cab"><img src="../../img/calor-icone.png" alt="" width="46" height="46"><div><div class="gen">Ação em mundo aberto</div><h3><a class="abre" data-jogo="https://calor.gamesonfire.net" href="https://calor.gamesonfire.net/" rel="noopener">Calor Invictus</a></h3></div></div>
+    <p class="mut" style="margin:0">Foge à polícia numa cidade inventada ou na tua cidade real.</p>
+    <ul class="pilulas" style="margin:4px 0 0"><li>15 línguas</li><li>Grátis, com compras opcionais</li><li>Maiores de 13 anos</li></ul>
+    <div class="acoes"><a class="mais" href="../../jogos/calor-invictus/">Saber mais</a></div>
+  </div>
+</article><article class="cartao" style="--c:#ff7a3d">
+  <span class="etq">Novo</span>
+  <img class="capa" src="../../img/bellathor-capa.jpg" alt="" loading="lazy" width="1200" height="630">
+  <div class="corpo">
+    <div class="cab"><img src="../../img/bellathor-icone.png" alt="" width="46" height="46"><div><div class="gen">Ação e plataformas</div><h3><a class="abre" data-jogo="https://bellathor.gamesonfire.net" href="https://bellathor.gamesonfire.net/" rel="noopener">Bellathor</a></h3></div></div>
+    <p class="mut" style="margin:0">Assaltos de cinema pelos telhados de Lisboa, sozinho ou com 5 amigos.</p>
+    <ul class="pilulas" style="margin:4px 0 0"><li>15 línguas</li><li>Grátis, sem conta</li><li>Maiores de 13 anos</li></ul>
+    <div class="acoes"><a class="mais" href="../../jogos/bellathor/">Saber mais</a></div>
+  </div>
+</article><article class="cartao" style="--c:#ffb02e">
+  <span class="etq">Novo</span>
+  <img class="capa" src="../../img/skytravellers-combate.jpg" alt="" loading="lazy" width="1200" height="630">
+  <div class="corpo">
+    <div class="cab"><img src="../../img/skytravellers-icone.png" alt="" width="46" height="46"><div><div class="gen">Aventura espacial</div><h3><a class="abre" data-jogo="https://skytravellers.gamesonfire.net" href="https://skytravellers.gamesonfire.net/" rel="noopener">Skytravellers</a></h3></div></div>
+    <p class="mut" style="margin:0">Viaja pelas estrelas verdadeiras e aprende o que lá existe.</p>
+    <ul class="pilulas" style="margin:4px 0 0"><li>Em português</li><li>Grátis, sem conta</li><li>Para todas as idades</li></ul>
+    <div class="acoes"><a class="mais" href="../../jogos/skytravellers/">Saber mais</a></div>
+  </div>
+</article><article class="cartao" style="--c:#7b5cff">
+  <span class="etq">Disponível</span>
+  <img class="capa" src="../../img/kagoshico-capa.jpg" alt="" loading="lazy" width="1200" height="630">
+  <div class="corpo">
+    <div class="cab"><img src="../../img/kagoshico-icone.png" alt="" width="46" height="46"><div><div class="gen">Simulação de vida</div><h3><a class="abre" data-jogo="https://kagoshico.gamesonfire.net" href="https://kagoshico.gamesonfire.net/" rel="noopener">Human Kagoshico</a></h3></div></div>
+    <p class="mut" style="margin:0">Cuida de um humano virtual desde o biberão até aos 21 anos.</p>
+    <ul class="pilulas" style="margin:4px 0 0"><li>Em português</li><li>Grátis, com Premium opcional</li><li>Maiores de 13 anos</li></ul>
+    <div class="acoes"><a class="mais" href="../../jogos/human-kagoshico/">Saber mais</a></div>
+  </div>
+</article></div></div></section>
+</main>
+<footer><div class="w">
+  <span>© 2026 Games on Fire · Francisco Guedes</span>
+  <nav aria-label="Rodapé"><a href="../../">Jogos</a><a href="../../aprender/">Aprender</a><a href="../../rankings/">Rankings</a><a href="../../avenca/">Avença</a><a href="../../sobre/">Sobre</a><a href="../../contacto/">Contacto</a><a href="../../anunciar/">Anunciar</a><a href="../../privacidade/">Privacidade</a><button class="lnk" id="privAds" type="button" hidden>Cookies e anúncios</button></nav>
+</div></footer>
+<script>
+// Instalar o site como app: no Android e no computador o browser oferece-o (beforeinstallprompt);
+// no iPhone e no iPad mostram-se os passos do Safari. Nada aparece quando já está instalado.
+{const b=document.getElementById('instalar'),inst=matchMedia('(display-mode: standalone)').matches||navigator.standalone;let ev=null;
+if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('../../sw.js').catch(()=>{}));
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();ev=e;if(!inst)b.hidden=false});
+addEventListener('appinstalled',()=>{b.hidden=true;ev=null});
+const ios=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+if(ios&&!inst)b.hidden=false;
+b.onclick=async()=>{if(ev){ev.prompt();await ev.userChoice;ev=null;b.hidden=true;return}
+  const o=document.createElement('div');o.className='ios';o.innerHTML='<div><h3 style="margin:0">Instalar o Games on Fire</h3><ol><li>Toca em <b>Partilhar</b> (o quadrado com a seta, em baixo ou em cima no Safari).</li><li>Escolhe <b>Adicionar ao ecrã principal</b>.</li><li>Toca em <b>Adicionar</b>.</li></ol><button class="bt p" style="--c:#ffb02e;border:0" type="button">Percebi</button></div>';
+  o.onclick=e=>{if(e.target===o||e.target.tagName==='BUTTON')o.remove()};document.body.appendChild(o)}}
+</script>
+<script>
+// Partilhar o site: no telemóvel abre a partilha do aparelho; no computador, um pequeno menu.
+{const b=document.getElementById('partilha'),m=document.getElementById('partM'),c=document.getElementById('partC'),U='https://gamesonfire.net/',abre=v=>{m.hidden=!v;b.setAttribute('aria-expanded',String(v))};
+b.onclick=()=>{if(navigator.share&&matchMedia('(pointer: coarse)').matches)return navigator.share({title:'Games on Fire',text:'Jogos grátis no Games on Fire',url:U}).catch(()=>{});abre(m.hidden)};
+c.onclick=async()=>{try{await navigator.clipboard.writeText(U);c.textContent='Ligação copiada'}catch(e){c.textContent=U}setTimeout(()=>{abre(false);c.textContent='Copiar a ligação'},1400)};
+addEventListener('click',e=>{if(!m.hidden&&!m.contains(e.target)&&!b.contains(e.target))abre(false)});addEventListener('keydown',e=>{if(e.key==='Escape'&&!m.hidden){abre(false);b.focus()}})}
+</script>
+<script>
+// Tema claro ou escuro: fica guardado neste aparelho.
+{const b=document.getElementById('tema'),R=document.documentElement,rot=()=>b.setAttribute('aria-label','Mudar para o tema '+(R.dataset.tema==='claro'?'escuro':'claro'));rot();
+b.onclick=()=>{const t=R.dataset.tema==='claro'?'escuro':'claro';R.dataset.tema=t;document.querySelector('meta[name=theme-color]').content=t==='claro'?'#f6f6fc':'#07091a';try{localStorage.setItem('gof-tema',t)}catch(e){}rot()}}
+// Jogos instalados: no Android sabe-se daqui (o manifesto e os assetlinks de cada jogo ligam-nos a este site).
+// O cartão inteiro abre o jogo. Instalar e jogar escolhem-se no cartão seguinte, já dentro do jogo e na língua do aparelho.
+{const L=document.querySelectorAll('[data-jogo]');
+if(matchMedia('(display-mode: standalone)').matches)for(const a of L)if(a.pathname==='/')a.search='?site=1';
+if(L.length&&navigator.getInstalledRelatedApps)navigator.getInstalledRelatedApps().then(A=>{for(const a of L)if(A.some(x=>x.url&&x.url.startsWith(a.dataset.jogo+'/'))){const c=a.closest('.cartao');if(c){const t=document.createElement('span');t.className='etq tem';t.textContent='Instalado';c.append(t)}else a.textContent='Abrir a app'}}).catch(()=>{})}
+</script>
+<script>
+// Volta a abrir a mensagem de consentimento da Google (só existe depois de o AdSense a carregar).
+{const b=document.getElementById('privAds');window.googlefc=window.googlefc||{};googlefc.callbackQueue=googlefc.callbackQueue||[];
+googlefc.callbackQueue.push({CONSENT_API_READY:()=>{b.hidden=false}});b.onclick=()=>{try{googlefc.showRevocationMessage()}catch(e){}}}
+</script>
+</body>
+</html>
