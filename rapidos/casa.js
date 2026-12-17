@@ -33,13 +33,13 @@ const CASA = (() => {
     : $t`<ol><li>Toca nos <b>três pontos ⋮</b> em cima, à direita</li><li>Escolhe <b>Instalar app</b> (ou <b>Adicionar ao ecrã principal</b> → <b>Instalar</b>)</li></ol>`;
   // ---- quem escolhe um jogo no site cai logo no cartão de início, que tem os modos e «Instalar». Não há cartão antes desse.
   // O QUE JÁ SE APRENDEU, para não repetir: 1) navigator.install() falha em silêncio quando o site não tem autorização: no computador usa-se o botão próprio do navegador, <install>;
-  // 2) as ligações intent:// também falham em silêncio: não usar; 3) no Android só o pedido do navegador (beforeinstallprompt) instala com um toque, e ele só o faz depois de
-  // algum uso e uma vez por cada abertura da página: por isso, com uso que chegue, recomeça-se a página uma vez; sem pedido, dão-se logo os passos do menu, que instalam sempre.
+  // 2) as ligações intent:// também falham em silêncio: não usar; 3) CONFIRMADO em dois Android a 17/12/2026: com o site instalado como app, os jogos abertos a partir dela vêm
+  // numa janela presa a essa app e o navegador nunca faz o pedido (beforeinstallprompt): só instalam pelo menu dos três pontos. Pelo site no Chrome, instalam com um toque.
+  // Não é cache, nem o manifesto, nem falta de uso: antes de mexer, perguntar se a app do site está instalada.
   let tem = false, quer = false, veio = 0, falha = '', rel = -1;
-  const INSTK = 'gof-inst-' + slug, USOK = 'gof-uso-' + slug, le = k => { try { return localStorage.getItem(k) } catch (e) { return null } }, jaFoi = () => le(INSTK) === '1', foi = v => { try { v ? localStorage.setItem(INSTK, '1') : localStorage.removeItem(INSTK) } catch (e) {} };
-  if (android && propria) { let toque = 0; addEventListener('pointerdown', () => toque = 1, { once: true, passive: true }); setInterval(() => { if (toque && !document.hidden && +le(USOK) < 60) try { localStorage.setItem(USOK, +le(USOK) + 5) } catch (e) {} }, 5000) }
+  const INSTK = 'gof-inst-' + slug, le = k => { try { return localStorage.getItem(k) } catch (e) { return null } }, jaFoi = () => le(INSTK) === '1', foi = v => { try { v ? localStorage.setItem(INSTK, '1') : localStorage.removeItem(INSTK) } catch (e) {} };
   // uma linha pequena com o estado, para quem pedir ajuda: versão do navegador, janela, pedido, instalado, falha
-  const codigo = () => [(UA.match(/SamsungBrowser\/\d+|Edg\w*\/\d+|Firefox\/\d+|Chrome\/\d+|Version\/\d+/) || ['?'])[0], android ? 'A' : ios ? 'i' : 'PC', noSite ? 'site' : naApp ? 'janela' : 'sep', 'p' + veio, 'i' + +tem + +jaFoi() + rel, Math.round(performance.now() / 1000) + 's', document.referrer.startsWith('android-app') ? 'app' : /[?&]site=1/.test(L.search) ? 'portal' : '', 'u' + (+le(USOK) || 0), 's' + +!!(navigator.serviceWorker && navigator.serviceWorker.controller), falha].filter(Boolean).join(' · ');
+  const codigo = () => [(UA.match(/SamsungBrowser\/\d+|Edg\w*\/\d+|Firefox\/\d+|Chrome\/\d+|Version\/\d+/) || ['?'])[0], android ? 'A' : ios ? 'i' : 'PC', noSite ? 'site' : naApp ? 'janela' : 'sep', 'p' + veio, 'i' + +tem + +jaFoi() + rel, Math.round(performance.now() / 1000) + 's', document.referrer.startsWith('android-app') ? 'app' : /[?&]site=1/.test(L.search) ? 'portal' : '', 's' + +!!(navigator.serviceWorker && navigator.serviceWorker.controller), falha].filter(Boolean).join(' · ');
   // ONDE ESTÁ O BOTÃO (não mudar sem ler): no cartão de entrada só aparece quando um toque instala mesmo. O Chrome só oferece a instalação depois de algum uso, e um
   // botão que ainda não funciona já nos custou dois dias. O lugar certo é o cartão de início, a seguir a «Jogar»: aí está sempre, e sem pedido do navegador dá logo os passos.
   const mostraPassos = () => quer && !C.pedido && !tem ? (jaFoi() ? `<b>${$t`Jogo instalado!`}</b>` + $t`<p>Abre-o pelo ícone, no ecrã principal ou na lista de apps. Assim não aparece a barra do navegador.</p>` : '') + passos() + `<small>${codigo()}</small>` + (noSite ? `<a class="bt" target="_blank" rel="noopener" href="${url(slug)}?instalar=app">${sitio}</a>` : '') : '';
@@ -51,8 +51,6 @@ const CASA = (() => {
     c.firstChild.classList.toggle('p', !!C.pedido && /[?&]instalar=/.test(L.search)); d.lastChild.innerHTML = mostraPassos() };
   const pede = async () => { const p = C.pedido; if (!p) return; C.pedido = null; let r = null; try { p.prompt(); r = (await p.userChoice).outcome } catch (e) { falha = e.name || 'erro' } quer = !!falha; if (r === 'accepted') feito(); else lembra() };
   const instala = () => { if (C.pedido) return pede(); if (noSite && !ios) { const a = document.createElement('a'); a.href = url(slug) + '?instalar=app'; a.target = '_blank'; a.rel = 'noopener'; return a.click() }
-    // Android com uso que chegue e sem pedido: abre a página outra vez, que é quando o Chrome volta a decidir. Uma vez por visita
-    let ja = 1; try { ja = sessionStorage.getItem('gof-denovo') } catch (e) {} if (propria && android && 'onbeforeinstallprompt' in window && !jaFoi() && !ja && +le(USOK) >= 30) { sessionStorage.setItem('gof-denovo', '1'); return L.replace(L.pathname + '?instalar=1') }
     passo() };
   addEventListener('beforeinstallprompt', e => { if (!propria) return; e.preventDefault(); C.pedido = e; veio++; tem = false; foi(0); lembra() }); addEventListener('appinstalled', () => { if (!propria) return; C.pedido = null; tem = true; foi(1); lembra() });
   if (propria && navigator.getInstalledRelatedApps) navigator.getInstalledRelatedApps().then(a => { rel = a.length; if (a.length && !C.pedido) { tem = true; lembra() } }).catch(() => {});
@@ -68,8 +66,7 @@ const CASA = (() => {
     const passa = () => { const n = performance.now(); if (!document.hidden) vis += (n - ant) / 1000; ant = n; pre.textContent = linhas(); b.textContent = C.pedido ? 'Instalar agora' : 'À espera do navegador…'; b.style.opacity = C.pedido ? 1 : .5 }; b.onclick = () => { if (C.pedido) pede() }; k.onclick = async () => { try { await navigator.clipboard.writeText(linhas()); k.textContent = 'Copiado' } catch (e) { k.textContent = 'Tira uma foto ao ecrã' } }; passa(); setInterval(passa, 500) };
   const m_ = () => document.querySelector('link[rel=manifest]').href;
   C.entrada = () => { if (/[?&]diag\b/.test(L.search)) return diag(); rodada(); const app = propria && C.instalada(); if (app) { const s = document.querySelector('.barra a.ic'); if (s) s.hidden = true } lembra();
-    // recomeçou para instalar: se o pedido não vier em 3 s, dão-se os passos
-    if (propria && !C.desafio && /[?&]instalar=/.test(L.search)) setTimeout(() => { if (!C.pedido && !tem) passo() }, 3000) };
+    try { localStorage.removeItem('gof-uso-' + slug) } catch (e) {} };
   // guarda já os ficheiros do jogo, para abrir sem rede logo depois da primeira visita
   addEventListener('load', () => { if (!('serviceWorker' in navigator) || !window.caches || C.movido) return; navigator.serviceWorker.ready.then(async () => { const n = (await caches.keys()).find(k => k.startsWith('gof-')); if (!n) return; const c = await caches.open(n); for (const u of [L.pathname, ...performance.getEntriesByType('resource').map(r => r.name)]) { const x = new URL(u, L.href); if (x.origin === L.origin && !(await c.match(x.href))) c.add(x.href).catch(() => {}) } }).catch(() => {}) });
   // conta uma partida por visita, para ordenar os jogos no site: depois de um toque e de 20 segundos à vista. Só vai o nome do jogo
