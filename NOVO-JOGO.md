@@ -15,7 +15,7 @@ A receita para um jogo já nascer com tudo o que os outros têm.
 ## 2. O que já vem feito (não repetir no jogo)
 | O quê | Onde |
 |---|---|
-| Cartão de entrada com **Instalar** e **Jogar**, e os passos de cada navegador | `rapidos/casa.js` |
+| Cartão de entrada com **Jogar**, e **Instalar** no cartão de início (na entrada só quando um toque instala mesmo), com os passos de cada navegador | `rapidos/casa.js` |
 | Cartão de início, com o que está a meio em destaque | `ECRA.monta`: cada modo diz `meio: () => …` |
 | Ecrã inteiro ao carregar em Jogar, em qualquer aparelho | `GOF.inteiro`, chamado por `casa.js` e `ecra.js` |
 | Língua do aparelho ou inglês, e a escolha da língua | `rapidos/lingua.js` |
